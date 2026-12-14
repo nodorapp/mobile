@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "689294501544",
+    "project_id": "nodorap-a1b67",
+    "storage_bucket": "nodorap-a1b67.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:689294501544:android:9d2474e5f73372d222c49d",
+        "android_client_info": {
+          "package_name": "com.nodorap.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "689294501544-oepelc1v8rrofncma10m21igtseidq2t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjoYTSiZRLLha28VV7S4CoSG8Owj3tND8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "689294501544-oepelc1v8rrofncma10m21igtseidq2t.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

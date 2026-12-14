@@ -1,0 +1,103 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
+
+// **************************************************************************
+// InjectableConfigGenerator
+// **************************************************************************
+
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'package:dio/dio.dart' as _i361;
+import 'package:firebase_auth/firebase_auth.dart' as _i59;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
+import 'package:get_it/get_it.dart' as _i174;
+import 'package:injectable/injectable.dart' as _i526;
+import 'package:nodorap/core/core.dart' as _i956;
+import 'package:nodorap/core/dependency_injection/flavors.dart' as _i599;
+import 'package:nodorap/core/dependency_injection/modules.dart' as _i986;
+import 'package:nodorap/core/router/auth_notifier.dart' as _i909;
+import 'package:nodorap/core/utils/helpers/app_info_helper.dart' as _i702;
+import 'package:nodorap/core/utils/services/network_service.dart' as _i612;
+import 'package:nodorap/core/utils/services/preferences_service.dart' as _i257;
+import 'package:nodorap/core/utils/services/secure_storage_service.dart'
+    as _i703;
+import 'package:nodorap/features/auth/data/datasources/auth_remote_datasource.dart'
+    as _i300;
+import 'package:nodorap/features/auth/data/datasources/firebase_google_auth_datasource.dart'
+    as _i294;
+import 'package:nodorap/features/auth/data/repositories/auth_repository_impl.dart'
+    as _i14;
+import 'package:nodorap/features/auth/domain/domain.dart' as _i842;
+import 'package:nodorap/features/auth/presentation/cubit/auth_cubit.dart'
+    as _i48;
+import 'package:package_info_plus/package_info_plus.dart' as _i655;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
+
+const String _staging = 'staging';
+const String _development = 'development';
+const String _production = 'production';
+
+extension GetItInjectableX on _i174.GetIt {
+// initializes the registration of main-scope dependencies inside of GetIt
+  Future<_i174.GetIt> init({
+    String? environment,
+    _i526.EnvironmentFilter? environmentFilter,
+  }) async {
+    final gh = _i526.GetItHelper(
+      this,
+      environment,
+      environmentFilter,
+    );
+    final modules = _$Modules();
+    await gh.lazySingletonAsync<_i655.PackageInfo>(
+      () => modules.packageInfo,
+      preResolve: true,
+    );
+    gh.lazySingleton<_i59.FirebaseAuth>(() => modules.firebaseAuth);
+    await gh.lazySingletonAsync<_i460.SharedPreferences>(
+      () => modules.prefs,
+      preResolve: true,
+    );
+    gh.lazySingleton<_i558.FlutterSecureStorage>(() => modules.secureStorage);
+    gh.lazySingleton<_i361.Dio>(() => modules.dio);
+    gh.lazySingleton<_i300.AuthRemoteDatasource>(
+        () => _i300.AuthRemoteDatasource());
+    gh.lazySingleton<_i612.INetworkService>(() => _i612.NetworkServiceImpl());
+    gh.lazySingleton<_i599.Flavor>(
+      () => _i599.Staging(),
+      registerFor: {_staging},
+    );
+    gh.lazySingleton<_i703.SecureStorageService>(
+        () => _i703.SecureStorageService(gh<_i558.FlutterSecureStorage>()));
+    gh.lazySingleton<_i257.PreferencesService>(
+        () => _i257.PreferencesService(gh<_i460.SharedPreferences>()));
+    gh.lazySingleton<_i702.AppInfoHelper>(
+        () => _i702.AppInfoHelper(gh<_i655.PackageInfo>()));
+    gh.lazySingleton<_i909.AuthNotifier>(
+        () => _i909.AuthNotifier(gh<_i703.SecureStorageService>()));
+    gh.lazySingleton<_i599.Flavor>(
+      () => _i599.Development(),
+      registerFor: {_development},
+    );
+    gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(
+        () => _i294.FirebaseGoogleAuthDatasource(gh<_i59.FirebaseAuth>()));
+    gh.lazySingleton<_i599.Flavor>(
+      () => _i599.Production(),
+      registerFor: {_production},
+    );
+    gh.lazySingleton<_i842.AuthRepository>(() => _i14.AuthRepositoryImpl(
+          gh<_i294.FirebaseGoogleAuthDatasource>(),
+          gh<_i300.AuthRemoteDatasource>(),
+          gh<_i956.SecureStorageService>(),
+          gh<_i956.AuthNotifier>(),
+        ));
+    gh.lazySingleton<_i48.AuthCubit>(
+        () => _i48.AuthCubit(gh<_i842.AuthRepository>()));
+    return this;
+  }
+}
+
+class _$Modules extends _i986.Modules {}
