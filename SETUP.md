@@ -123,6 +123,34 @@ dependencies {
 }
 ```
 
+Eso es el bytecode objetivo de la app. Gradle en sí (el wrapper, `gradle-wrapper.properties`) corre sobre su
+propia JVM y exige una versión más nueva para ejecutarse — Gradle 9.x requiere **JDK 17+** para correr,
+aparte de que la app compile a Java 11.
+
+### JDK por máquina — nunca lo fijes en `android/gradle.properties`
+
+`android/gradle.properties` se commitea y lo comparten mac y Windows: **nunca** le pongas
+`org.gradle.java.home` con una ruta absoluta (un path de macOS como
+`/Library/Java/JavaVirtualMachines/...` rompe el build en Windows, y viceversa — así se rompió una vez).
+
+En su lugar, cada desarrollador instala un JDK 17 (recomendado: [Eclipse Temurin
+17](https://adoptium.net/)) y expone `JAVA_HOME` apuntando a él, en su propia máquina:
+
+- **macOS/Linux** (`~/.zshrc` o `~/.bashrc`):
+  ```sh
+  export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+  ```
+- **Windows** (PowerShell, una vez, persiste entre sesiones):
+  ```powershell
+  setx JAVA_HOME "C:\Program Files\Eclipse Adoptium\jdk-17.0.6.10-hotspot"
+  ```
+
+Gradle usa `JAVA_HOME` automáticamente si `org.gradle.java.home` no está seteado en ningún
+`gradle.properties` — ni falta tocar ningún archivo del repo por SO. Si de verdad necesitas fijar un
+JDK distinto del de `JAVA_HOME` solo en tu máquina, hazlo en tu `gradle.properties` **de usuario**
+(`~/.gradle/gradle.properties` en mac/Linux, `%USERPROFILE%\.gradle\gradle.properties` en Windows),
+nunca en el del proyecto.
+
 ### Por qué minSdk 23
 
 - `flutter_secure_storage` requiere mínimo API 18
