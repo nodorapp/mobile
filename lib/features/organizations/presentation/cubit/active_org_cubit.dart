@@ -32,6 +32,10 @@ class ActiveOrgCubit extends Cubit<ActiveOrgState> {
     if (_authNotifier.isAuthenticated) {
       unawaited(initialize());
     } else {
+      // This device's next signed-in user must never land on a previous
+      // user's last-active-project (PreferencesService, local-only,
+      // ADR-0037).
+      getIt<PreferencesService>().lastActiveProjectId = null;
       emit(const ActiveOrgState.initial());
     }
   }

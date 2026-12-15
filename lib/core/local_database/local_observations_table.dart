@@ -17,9 +17,12 @@ class LocalObservations extends Table {
   RealColumn get longitude => real().nullable()();
   TextColumn get status => text().withDefault(const Constant('open'))();
   BoolColumn get isHidden => boolean().withDefault(const Constant(false))();
-  TextColumn get createdBy => text()();
+  // Nullable: an observation pulled from another member's device never
+  // carries these — the pull payload sends only id/project_id/kind/
+  // comment/status/created_at.
+  TextColumn get createdBy => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
-  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
   IntColumn get syncSeq => integer().nullable()();
 
   @override

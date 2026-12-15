@@ -19,6 +19,9 @@ import 'package:nodorap/core/core.dart' as _i956;
 import 'package:nodorap/core/dependency_injection/flavors.dart' as _i599;
 import 'package:nodorap/core/dependency_injection/modules.dart' as _i986;
 import 'package:nodorap/core/router/auth_notifier.dart' as _i909;
+import 'package:nodorap/core/sync/document_upload_service.dart' as _i437;
+import 'package:nodorap/core/sync/sync_engine.dart' as _i492;
+import 'package:nodorap/core/sync/sync_remote_datasource.dart' as _i922;
 import 'package:nodorap/core/utils/helpers/app_info_helper.dart' as _i702;
 import 'package:nodorap/core/utils/services/network_service.dart' as _i612;
 import 'package:nodorap/core/utils/services/preferences_service.dart' as _i257;
@@ -82,6 +85,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i703.SecureStorageService>(
         () => _i703.SecureStorageService(gh<_i558.FlutterSecureStorage>()));
+    gh.lazySingleton<_i437.IDocumentUploadService>(
+        () => _i437.DocumentUploadService());
+    gh.lazySingleton<_i922.ISyncRemoteDatasource>(
+        () => _i922.SyncRemoteDatasource());
     gh.lazySingleton<_i516.ProfileRepository>(
         () => _i522.ProfileRepositoryImpl(gh<_i355.ProfileRemoteDatasource>()));
     gh.lazySingleton<_i257.PreferencesService>(
@@ -100,6 +107,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
           gh<_i516.ProfileRepository>(),
+          gh<_i956.AuthNotifier>(),
+        ));
+    gh.lazySingleton<_i492.SyncEngine>(() => _i492.SyncEngine(
+          gh<_i956.AppDatabase>(),
+          gh<_i956.ISyncRemoteDatasource>(),
+          gh<_i956.IDocumentUploadService>(),
+          gh<_i956.PreferencesService>(),
+          gh<_i956.INetworkService>(),
           gh<_i956.AuthNotifier>(),
         ));
     gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(

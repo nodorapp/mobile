@@ -11,14 +11,18 @@ class LocalChecklists extends Table {
   TextColumn get serverId => text().nullable()();
   TextColumn get projectId => text()();
   TextColumn get checklistTemplateId => text()();
-  TextColumn get rootUuid => text()();
+  // Nullable: a checklist pulled from another member's device never
+  // carries root_uuid/created_by/is_archived either — the pull payload
+  // sends only id/project_id/checklist_template_id/version/is_current/
+  // location/is_finished/created_at.
+  TextColumn get rootUuid => text().nullable()();
   TextColumn get parentId => text().nullable()();
   IntColumn get version => integer().withDefault(const Constant(1))();
   BoolColumn get isCurrent => boolean().withDefault(const Constant(true))();
   TextColumn get location => text().nullable()();
   BoolColumn get isFinished => boolean().withDefault(const Constant(false))();
   BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
-  TextColumn get createdBy => text()();
+  TextColumn get createdBy => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get syncSeq => integer().nullable()();
 

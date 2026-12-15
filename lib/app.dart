@@ -36,6 +36,11 @@ Future<void> run(String environment) async {
   // otherwise wouldn't exist yet to see today's session-restore.
   getIt<ActiveOrgCubit>();
 
+  // Same reasoning: starts its 30s timer / connectivity listener and
+  // runs an initial sync right away if a session was just restored
+  // (Fase 4).
+  getIt<SyncEngine>();
+
   runApp(MyApp(router: AppRouter.create()));
 }
 

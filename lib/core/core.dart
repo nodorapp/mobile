@@ -5,4 +5,5 @@ export 'local_database/local_database.dart';
 export 'observers/observers.dart';
 export 'router/router.dart';
 export 'shared/shared.dart';
+export 'sync/sync.dart';
 export 'utils/utils.dart';

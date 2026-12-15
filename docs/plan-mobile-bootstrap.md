@@ -136,19 +136,65 @@ hardcodeado en español.
 
 ## Fase 4 — Motor de sync
 
-- [ ] Tabla de cola de mutaciones pendientes (patrón del app viejo: estados
+- [x] Tabla de cola de mutaciones pendientes (patrón del app viejo: estados
       `pending → processing → completed | failed`), con `idempotency_key` por mutación.
-- [ ] Triggers de disparo: pull-to-refresh, ícono de sync, timer cada 30s, reconexión de red,
+  - `LocalSyncMutations` (`lib/core/local_database/local_sync_mutations_table.dart`), separada
+    de las tablas de entidad — mismo split que el backend (`sync_mutations` vs. las tablas de
+    aggregate). `AppDatabase.schemaVersion` subió a 2 con su migración real (`onUpgrade`).
+- [x] Triggers de disparo: pull-to-refresh, ícono de sync, timer cada 30s, reconexión de red,
       post-captura de foto — igual que el app viejo.
-- [ ] `push`: batch de mutaciones contra `POST /sync/push`, **síncrono** (sin `sync_uuid`+polling
+  - `SyncEngine.triggerSync()` (`lib/core/sync/sync_engine.dart`) es el único punto de entrada;
+    ya están conectados el timer de 30s y `INetworkService.onConnectivityChanged` (nuevo método,
+    antes solo existía el check puntual `hasConnection`). Pull-to-refresh/ícono de
+    sync/post-captura de foto quedan para cuando la Fase 5 construya esas pantallas — llamarán
+    al mismo `triggerSync()`, no hace falta tocar el engine otra vez.
+- [x] `push`: batch de mutaciones contra `POST /sync/push`, **síncrono** (sin `sync_uuid`+polling
       — eso se elimina del todo, el backend nuevo responde `200` con el resultado completo).
       Mapear `ClientUUID → ServerID` para mutaciones subsecuentes del mismo batch.
-- [ ] `pull`: contra `GET /sync/pull`, usando el cursor de `sync_seq` que el backend expone.
-- [ ] Fotos: secuencia de 2 fases por foto (pedir URL firmada → `PUT` a Spaces → confirmar),
+  - El mapeo *dentro* de un mismo batch ya lo resuelve el backend (`sync.Service.Push`'s
+    `idMap`); lo que el cliente sí tiene que resolver es la referencia a un padre sincronizado
+    en una sesión *anterior* (ese `idMap` no sobrevive entre requests) — `SyncEngine` reescribe
+    cualquier campo del payload cuyo valor coincida con un id local propio por su `server_id`,
+    justo antes de enviarlo (`_resolveReferences`).
+  - **Gaps reales encontrados y cerrados en `nodorapp/api` al construir el cliente de pull**:
+    `sync.Entity`/`sync.PullPage` no tenían json tags — `GET /sync/pull` en realidad serializaba
+    en PascalCase (`"EntityType"`, `"NextCursor"`...), inconsistente con el resto de la API y
+    silenciosamente imposible de parsear para un cliente snake_case. Se agregaron los tags y un
+    test nuevo que falla si vuelve a pasar (`TestPullPage_MarshalsWithSnakeCaseFields`).
+- [x] `pull`: contra `GET /sync/pull`, usando el cursor de `sync_seq` que el backend expone.
+  - `PreferencesService.lastSyncCursor` (local, por-usuario, reseteado a 0 en logout).
+    `SyncEngine._pull()` pagina mientras una página venga llena, persistiendo el cursor después
+    de cada página (no solo al final) para no perder progreso ante un crash a mitad de paginado.
+- [x] Fotos: secuencia de 2 fases por foto (pedir URL firmada → `PUT` a Spaces → confirmar),
       **no** el endpoint multipart batched de a 20 del app viejo.
-- [ ] Reparar en el diseño, no heredar, los dos defectos que `docs/report.md` del app viejo
+  - `DocumentUploadService` (`lib/core/sync/document_upload_service.dart`): `PUT` con un `Dio`
+    completamente aparte del de la app (sin interceptors — la URL firmada no debe llevar nuestro
+    `Authorization`, y su firma ya fijó el `Content-Type` exacto), luego
+    `POST /documents/{id}/confirm`. `SyncEngine` dispara esto automáticamente cuando el
+    resultado de un mutation `"document"` trae `upload_url`.
+- [x] Reparar en el diseño, no heredar, los dos defectos que `docs/report.md` del app viejo
       documentaba en su propio motor de sync: reintentos sin límite y "retry storm" cuando
       fallaba el límite de fotos por mutación.
+  - `SyncEngine.maxAttempts = 5`: pasado ese límite una mutación queda `failed` para revisión
+    manual, nunca reintentada sola. Backoff exponencial (tope 5 min) entre intentos — un intento
+    fallido no se reintenta en el siguiente trigger inmediato, que es justo el "retry storm" que
+    se pedía no heredar.
+  - **Gap real encontrado y cerrado al construir `LocalChecklistItems`**: el adapter de sync del
+    backend (`checklistsSyncAdapter.CreateChecklist`) descartaba los items que sí sembraba desde
+    el template — sin eso, un checklist creado 100% offline no tenía forma de aprender los ids
+    de sus items para poder rellenarlos (`FillChecklistItem`'s `item_id` nunca se resuelve vía
+    `ClientUUID`, a diferencia de toda otra referencia del protocolo). Se agregó
+    `sync.MutationResult.Items`, y `SyncEngine._reconcileChecklistItems` los guarda localmente en
+    cuanto llegan.
+  - **Columnas de Fase 3 corregidas**: `created_by`/`updated_at`/`root_uuid`/`mime_type`/
+    `size_bytes` eran `NOT NULL` en varias tablas, pero el payload real de `pull` nunca las
+    manda para una fila creada por otro miembro del equipo — se hicieron nullable (revisado
+    contra el protocolo real, no asumido).
+  - Verificado con 6 tests nuevos (`test/core/sync/sync_engine_test.dart`): reconciliación de
+    `server_id`, backoff/tope de reintentos, resolución de referencia a un padre ya sincronizado
+    en una sesión previa, upsert de un `pull`, reconciliación de items de checklist, y disparo
+    del upload de un documento pendiente. `flutter analyze`/`flutter test` (10/10, incluye los 4
+    de Fase 1) y `go test ./...` en verde.
 
 ## Fase 5 — Módulos de negocio (uno por uno, offline-first)
 

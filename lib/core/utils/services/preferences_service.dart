@@ -36,5 +36,15 @@ class PreferencesService {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Sync cursor (Fase 4) — the highest `sync_seq` `SyncEngine` has pulled.
+  // Per-user bookkeeping, not one of ADR-0031's synced aggregates; reset
+  // on sign-out so the next signed-in user on this device pulls from 0.
+  // ---------------------------------------------------------------------------
+
+  int get lastSyncCursor => _prefs.getInt('last_sync_cursor') ?? 0;
+
+  set lastSyncCursor(int value) => _prefs.setInt('last_sync_cursor', value);
+
   Future<void> clear() => _prefs.clear();
 }

@@ -13,13 +13,20 @@ class LocalDocuments extends Table {
   TextColumn get projectId => text()();
   TextColumn get title => text()();
   TextColumn get category => text().withDefault(const Constant('general'))();
-  TextColumn get mimeType => text()();
-  IntColumn get sizeBytes => integer()();
-  // Set once the presigned-upload/confirm flow completes — null until then.
+  // Nullable: a document pulled from another member's device never
+  // carries mime_type/size_bytes/created_by either — the pull payload
+  // sends only id/project_id/title/category/created_at. Both are
+  // required for any document this device uploads itself.
+  TextColumn get mimeType => text().nullable()();
+  IntColumn get sizeBytes => integer().nullable()();
+  // Null until the presigned-upload/confirm flow completes.
   TextColumn get mediaAssetId => text().nullable()();
-  // On-device path to the file pending upload; cleared once uploaded.
+  // On-device path to the file pending upload; cleared once uploaded —
+  // this is the actual "upload done" signal (SyncEngine), since the
+  // confirm response never surfaces a distinct media asset id to compare
+  // mediaAssetId against.
   TextColumn get localFilePath => text().nullable()();
-  TextColumn get createdBy => text()();
+  TextColumn get createdBy => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get syncSeq => integer().nullable()();
 

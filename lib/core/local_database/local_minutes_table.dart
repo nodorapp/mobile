@@ -11,14 +11,18 @@ class LocalMinutes extends Table {
   TextColumn get id => text()();
   TextColumn get serverId => text().nullable()();
   TextColumn get projectId => text()();
-  TextColumn get rootUuid => text()();
+  // Nullable: a minute pulled from another member's device never
+  // carries root_uuid/created_by/is_archived either — the pull payload
+  // sends only id/project_id/topic/version/is_current/is_finished/
+  // created_at.
+  TextColumn get rootUuid => text().nullable()();
   TextColumn get parentId => text().nullable()();
   IntColumn get version => integer().withDefault(const Constant(1))();
   BoolColumn get isCurrent => boolean().withDefault(const Constant(true))();
   TextColumn get topic => text()();
   BoolColumn get isFinished => boolean().withDefault(const Constant(false))();
   BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
-  TextColumn get createdBy => text()();
+  TextColumn get createdBy => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get syncSeq => integer().nullable()();
 

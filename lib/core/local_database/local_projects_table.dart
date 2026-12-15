@@ -25,9 +25,12 @@ class LocalProjects extends Table {
   DateTimeColumn get startedAt => dateTime().nullable()();
   DateTimeColumn get finishedAt => dateTime().nullable()();
   BoolColumn get isFinished => boolean().withDefault(const Constant(false))();
-  TextColumn get createdBy => text()();
+  // Nullable: a project pulled from another member's device never
+  // carries these — the pull payload sends only id/organization_id/name/
+  // is_finished/created_at (`internal/sync/postgres/repository.go`).
+  TextColumn get createdBy => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
-  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
   DateTimeColumn get deletedAt => dateTime().nullable()();
   // The server's sync_seq as of the last pull/push that touched this
   // row — null until this row has synced at least once (ADR-0031).

@@ -8,6 +8,7 @@ import 'package:nodorap/core/local_database/local_documents_table.dart';
 import 'package:nodorap/core/local_database/local_minutes_table.dart';
 import 'package:nodorap/core/local_database/local_observations_table.dart';
 import 'package:nodorap/core/local_database/local_projects_table.dart';
+import 'package:nodorap/core/local_database/local_sync_mutations_table.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -28,6 +29,7 @@ part 'app_database.g.dart';
     LocalMinutes,
     LocalMinutePoints,
     LocalMinuteParticipants,
+    LocalSyncMutations,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -39,8 +41,34 @@ class AppDatabase extends _$AppDatabase {
   // ignore: use_super_parameters
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
+  // Fase 3 shipped schemaVersion 1 with no LocalSyncMutations table yet;
+  // Fase 4 (the sync engine) adds it here rather than folding it into
+  // version 1, to establish the real migration path from day one instead
+  // of rewriting history — the old app's version 10 is deliberately not
+  // carried over (plan-mobile-bootstrap.md, Fase 3).
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(localSyncMutations);
+          }
+        },
+      );
+
+  /// Wipes every local row — called on logout (`SyncEngine`), since this
+  /// device's next signed-in user must never see the previous user's
+  /// offline data.
+  Future<void> clearAll() {
+    return transaction(() async {
+      for (final table in allTables) {
+        await delete(table).go();
+      }
+    });
+  }
 }
 
 LazyDatabase _openConnection() {

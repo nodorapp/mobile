@@ -89,8 +89,8 @@ class $LocalProjectsTable extends LocalProjects
       const VerificationMeta('createdBy');
   @override
   late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
-      'created_by', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'created_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -101,8 +101,8 @@ class $LocalProjectsTable extends LocalProjects
       const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-      'updated_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+      'updated_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   static const VerificationMeta _deletedAtMeta =
       const VerificationMeta('deletedAt');
   @override
@@ -213,8 +213,6 @@ class $LocalProjectsTable extends LocalProjects
     if (data.containsKey('created_by')) {
       context.handle(_createdByMeta,
           createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
-    } else if (isInserting) {
-      context.missing(_createdByMeta);
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
@@ -225,8 +223,6 @@ class $LocalProjectsTable extends LocalProjects
     if (data.containsKey('updated_at')) {
       context.handle(_updatedAtMeta,
           updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
-    } else if (isInserting) {
-      context.missing(_updatedAtMeta);
     }
     if (data.containsKey('deleted_at')) {
       context.handle(_deletedAtMeta,
@@ -270,11 +266,11 @@ class $LocalProjectsTable extends LocalProjects
       isFinished: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_finished'])!,
       createdBy: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}created_by'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       updatedAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at']),
       deletedAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
       syncSeq: attachedDatabase.typeMapping
@@ -301,9 +297,9 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
   final DateTime? startedAt;
   final DateTime? finishedAt;
   final bool isFinished;
-  final String createdBy;
+  final String? createdBy;
   final DateTime createdAt;
-  final DateTime updatedAt;
+  final DateTime? updatedAt;
   final DateTime? deletedAt;
   final int? syncSeq;
   const LocalProject(
@@ -319,9 +315,9 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       this.startedAt,
       this.finishedAt,
       required this.isFinished,
-      required this.createdBy,
+      this.createdBy,
       required this.createdAt,
-      required this.updatedAt,
+      this.updatedAt,
       this.deletedAt,
       this.syncSeq});
   @override
@@ -353,9 +349,13 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       map['finished_at'] = Variable<DateTime>(finishedAt);
     }
     map['is_finished'] = Variable<bool>(isFinished);
-    map['created_by'] = Variable<String>(createdBy);
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
-    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || updatedAt != null) {
+      map['updated_at'] = Variable<DateTime>(updatedAt);
+    }
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
     }
@@ -393,9 +393,13 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           ? const Value.absent()
           : Value(finishedAt),
       isFinished: Value(isFinished),
-      createdBy: Value(createdBy),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
       createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
+      updatedAt: updatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedAt),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
@@ -421,9 +425,9 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       startedAt: serializer.fromJson<DateTime?>(json['startedAt']),
       finishedAt: serializer.fromJson<DateTime?>(json['finishedAt']),
       isFinished: serializer.fromJson<bool>(json['isFinished']),
-      createdBy: serializer.fromJson<String>(json['createdBy']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       syncSeq: serializer.fromJson<int?>(json['syncSeq']),
     );
@@ -444,9 +448,9 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       'startedAt': serializer.toJson<DateTime?>(startedAt),
       'finishedAt': serializer.toJson<DateTime?>(finishedAt),
       'isFinished': serializer.toJson<bool>(isFinished),
-      'createdBy': serializer.toJson<String>(createdBy),
+      'createdBy': serializer.toJson<String?>(createdBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
-      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'updatedAt': serializer.toJson<DateTime?>(updatedAt),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'syncSeq': serializer.toJson<int?>(syncSeq),
     };
@@ -465,9 +469,9 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           Value<DateTime?> startedAt = const Value.absent(),
           Value<DateTime?> finishedAt = const Value.absent(),
           bool? isFinished,
-          String? createdBy,
+          Value<String?> createdBy = const Value.absent(),
           DateTime? createdAt,
-          DateTime? updatedAt,
+          Value<DateTime?> updatedAt = const Value.absent(),
           Value<DateTime?> deletedAt = const Value.absent(),
           Value<int?> syncSeq = const Value.absent()}) =>
       LocalProject(
@@ -485,9 +489,9 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
         startedAt: startedAt.present ? startedAt.value : this.startedAt,
         finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
         isFinished: isFinished ?? this.isFinished,
-        createdBy: createdBy ?? this.createdBy,
+        createdBy: createdBy.present ? createdBy.value : this.createdBy,
         createdAt: createdAt ?? this.createdAt,
-        updatedAt: updatedAt ?? this.updatedAt,
+        updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
         deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
         syncSeq: syncSeq.present ? syncSeq.value : this.syncSeq,
       );
@@ -600,9 +604,9 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
   final Value<DateTime?> startedAt;
   final Value<DateTime?> finishedAt;
   final Value<bool> isFinished;
-  final Value<String> createdBy;
+  final Value<String?> createdBy;
   final Value<DateTime> createdAt;
-  final Value<DateTime> updatedAt;
+  final Value<DateTime?> updatedAt;
   final Value<DateTime?> deletedAt;
   final Value<int?> syncSeq;
   final Value<int> rowid;
@@ -639,18 +643,16 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
     this.startedAt = const Value.absent(),
     this.finishedAt = const Value.absent(),
     this.isFinished = const Value.absent(),
-    required String createdBy,
+    this.createdBy = const Value.absent(),
     required DateTime createdAt,
-    required DateTime updatedAt,
+    this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.syncSeq = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         organizationId = Value(organizationId),
         name = Value(name),
-        createdBy = Value(createdBy),
-        createdAt = Value(createdAt),
-        updatedAt = Value(updatedAt);
+        createdAt = Value(createdAt);
   static Insertable<LocalProject> custom({
     Expression<String>? id,
     Expression<String>? serverId,
@@ -706,9 +708,9 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
       Value<DateTime?>? startedAt,
       Value<DateTime?>? finishedAt,
       Value<bool>? isFinished,
-      Value<String>? createdBy,
+      Value<String?>? createdBy,
       Value<DateTime>? createdAt,
-      Value<DateTime>? updatedAt,
+      Value<DateTime?>? updatedAt,
       Value<DateTime?>? deletedAt,
       Value<int?>? syncSeq,
       Value<int>? rowid}) {
@@ -901,8 +903,8 @@ class $LocalObservationsTable extends LocalObservations
       const VerificationMeta('createdBy');
   @override
   late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
-      'created_by', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'created_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -913,8 +915,8 @@ class $LocalObservationsTable extends LocalObservations
       const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-      'updated_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+      'updated_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   static const VerificationMeta _syncSeqMeta =
       const VerificationMeta('syncSeq');
   @override
@@ -1003,8 +1005,6 @@ class $LocalObservationsTable extends LocalObservations
     if (data.containsKey('created_by')) {
       context.handle(_createdByMeta,
           createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
-    } else if (isInserting) {
-      context.missing(_createdByMeta);
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
@@ -1015,8 +1015,6 @@ class $LocalObservationsTable extends LocalObservations
     if (data.containsKey('updated_at')) {
       context.handle(_updatedAtMeta,
           updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
-    } else if (isInserting) {
-      context.missing(_updatedAtMeta);
     }
     if (data.containsKey('sync_seq')) {
       context.handle(_syncSeqMeta,
@@ -1054,11 +1052,11 @@ class $LocalObservationsTable extends LocalObservations
       isHidden: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_hidden'])!,
       createdBy: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}created_by'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       updatedAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at']),
       syncSeq: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}sync_seq']),
     );
@@ -1083,9 +1081,9 @@ class LocalObservation extends DataClass
   final double? longitude;
   final String status;
   final bool isHidden;
-  final String createdBy;
+  final String? createdBy;
   final DateTime createdAt;
-  final DateTime updatedAt;
+  final DateTime? updatedAt;
   final int? syncSeq;
   const LocalObservation(
       {required this.id,
@@ -1099,9 +1097,9 @@ class LocalObservation extends DataClass
       this.longitude,
       required this.status,
       required this.isHidden,
-      required this.createdBy,
+      this.createdBy,
       required this.createdAt,
-      required this.updatedAt,
+      this.updatedAt,
       this.syncSeq});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1129,9 +1127,13 @@ class LocalObservation extends DataClass
     }
     map['status'] = Variable<String>(status);
     map['is_hidden'] = Variable<bool>(isHidden);
-    map['created_by'] = Variable<String>(createdBy);
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
-    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || updatedAt != null) {
+      map['updated_at'] = Variable<DateTime>(updatedAt);
+    }
     if (!nullToAbsent || syncSeq != null) {
       map['sync_seq'] = Variable<int>(syncSeq);
     }
@@ -1163,9 +1165,13 @@ class LocalObservation extends DataClass
           : Value(longitude),
       status: Value(status),
       isHidden: Value(isHidden),
-      createdBy: Value(createdBy),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
       createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
+      updatedAt: updatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedAt),
       syncSeq: syncSeq == null && nullToAbsent
           ? const Value.absent()
           : Value(syncSeq),
@@ -1187,9 +1193,9 @@ class LocalObservation extends DataClass
       longitude: serializer.fromJson<double?>(json['longitude']),
       status: serializer.fromJson<String>(json['status']),
       isHidden: serializer.fromJson<bool>(json['isHidden']),
-      createdBy: serializer.fromJson<String>(json['createdBy']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
       syncSeq: serializer.fromJson<int?>(json['syncSeq']),
     );
   }
@@ -1208,9 +1214,9 @@ class LocalObservation extends DataClass
       'longitude': serializer.toJson<double?>(longitude),
       'status': serializer.toJson<String>(status),
       'isHidden': serializer.toJson<bool>(isHidden),
-      'createdBy': serializer.toJson<String>(createdBy),
+      'createdBy': serializer.toJson<String?>(createdBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
-      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'updatedAt': serializer.toJson<DateTime?>(updatedAt),
       'syncSeq': serializer.toJson<int?>(syncSeq),
     };
   }
@@ -1227,9 +1233,9 @@ class LocalObservation extends DataClass
           Value<double?> longitude = const Value.absent(),
           String? status,
           bool? isHidden,
-          String? createdBy,
+          Value<String?> createdBy = const Value.absent(),
           DateTime? createdAt,
-          DateTime? updatedAt,
+          Value<DateTime?> updatedAt = const Value.absent(),
           Value<int?> syncSeq = const Value.absent()}) =>
       LocalObservation(
         id: id ?? this.id,
@@ -1245,9 +1251,9 @@ class LocalObservation extends DataClass
         longitude: longitude.present ? longitude.value : this.longitude,
         status: status ?? this.status,
         isHidden: isHidden ?? this.isHidden,
-        createdBy: createdBy ?? this.createdBy,
+        createdBy: createdBy.present ? createdBy.value : this.createdBy,
         createdAt: createdAt ?? this.createdAt,
-        updatedAt: updatedAt ?? this.updatedAt,
+        updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
         syncSeq: syncSeq.present ? syncSeq.value : this.syncSeq,
       );
   LocalObservation copyWithCompanion(LocalObservationsCompanion data) {
@@ -1346,9 +1352,9 @@ class LocalObservationsCompanion extends UpdateCompanion<LocalObservation> {
   final Value<double?> longitude;
   final Value<String> status;
   final Value<bool> isHidden;
-  final Value<String> createdBy;
+  final Value<String?> createdBy;
   final Value<DateTime> createdAt;
-  final Value<DateTime> updatedAt;
+  final Value<DateTime?> updatedAt;
   final Value<int?> syncSeq;
   final Value<int> rowid;
   const LocalObservationsCompanion({
@@ -1381,16 +1387,14 @@ class LocalObservationsCompanion extends UpdateCompanion<LocalObservation> {
     this.longitude = const Value.absent(),
     this.status = const Value.absent(),
     this.isHidden = const Value.absent(),
-    required String createdBy,
+    this.createdBy = const Value.absent(),
     required DateTime createdAt,
-    required DateTime updatedAt,
+    this.updatedAt = const Value.absent(),
     this.syncSeq = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         projectId = Value(projectId),
-        createdBy = Value(createdBy),
-        createdAt = Value(createdAt),
-        updatedAt = Value(updatedAt);
+        createdAt = Value(createdAt);
   static Insertable<LocalObservation> custom({
     Expression<String>? id,
     Expression<String>? serverId,
@@ -1441,9 +1445,9 @@ class LocalObservationsCompanion extends UpdateCompanion<LocalObservation> {
       Value<double?>? longitude,
       Value<String>? status,
       Value<bool>? isHidden,
-      Value<String>? createdBy,
+      Value<String?>? createdBy,
       Value<DateTime>? createdAt,
-      Value<DateTime>? updatedAt,
+      Value<DateTime?>? updatedAt,
       Value<int?>? syncSeq,
       Value<int>? rowid}) {
     return LocalObservationsCompanion(
@@ -1584,14 +1588,14 @@ class $LocalDocumentsTable extends LocalDocuments
       const VerificationMeta('mimeType');
   @override
   late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
-      'mime_type', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'mime_type', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _sizeBytesMeta =
       const VerificationMeta('sizeBytes');
   @override
   late final GeneratedColumn<int> sizeBytes = GeneratedColumn<int>(
-      'size_bytes', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+      'size_bytes', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
   static const VerificationMeta _mediaAssetIdMeta =
       const VerificationMeta('mediaAssetId');
   @override
@@ -1608,8 +1612,8 @@ class $LocalDocumentsTable extends LocalDocuments
       const VerificationMeta('createdBy');
   @override
   late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
-      'created_by', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'created_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -1675,14 +1679,10 @@ class $LocalDocumentsTable extends LocalDocuments
     if (data.containsKey('mime_type')) {
       context.handle(_mimeTypeMeta,
           mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta));
-    } else if (isInserting) {
-      context.missing(_mimeTypeMeta);
     }
     if (data.containsKey('size_bytes')) {
       context.handle(_sizeBytesMeta,
           sizeBytes.isAcceptableOrUnknown(data['size_bytes']!, _sizeBytesMeta));
-    } else if (isInserting) {
-      context.missing(_sizeBytesMeta);
     }
     if (data.containsKey('media_asset_id')) {
       context.handle(
@@ -1699,8 +1699,6 @@ class $LocalDocumentsTable extends LocalDocuments
     if (data.containsKey('created_by')) {
       context.handle(_createdByMeta,
           createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
-    } else if (isInserting) {
-      context.missing(_createdByMeta);
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
@@ -1732,15 +1730,15 @@ class $LocalDocumentsTable extends LocalDocuments
       category: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}category'])!,
       mimeType: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}mime_type'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}mime_type']),
       sizeBytes: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}size_bytes'])!,
+          .read(DriftSqlType.int, data['${effectivePrefix}size_bytes']),
       mediaAssetId: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}media_asset_id']),
       localFilePath: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}local_file_path']),
       createdBy: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}created_by'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       syncSeq: attachedDatabase.typeMapping
@@ -1760,11 +1758,11 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
   final String projectId;
   final String title;
   final String category;
-  final String mimeType;
-  final int sizeBytes;
+  final String? mimeType;
+  final int? sizeBytes;
   final String? mediaAssetId;
   final String? localFilePath;
-  final String createdBy;
+  final String? createdBy;
   final DateTime createdAt;
   final int? syncSeq;
   const LocalDocument(
@@ -1773,11 +1771,11 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
       required this.projectId,
       required this.title,
       required this.category,
-      required this.mimeType,
-      required this.sizeBytes,
+      this.mimeType,
+      this.sizeBytes,
       this.mediaAssetId,
       this.localFilePath,
-      required this.createdBy,
+      this.createdBy,
       required this.createdAt,
       this.syncSeq});
   @override
@@ -1790,15 +1788,21 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
     map['project_id'] = Variable<String>(projectId);
     map['title'] = Variable<String>(title);
     map['category'] = Variable<String>(category);
-    map['mime_type'] = Variable<String>(mimeType);
-    map['size_bytes'] = Variable<int>(sizeBytes);
+    if (!nullToAbsent || mimeType != null) {
+      map['mime_type'] = Variable<String>(mimeType);
+    }
+    if (!nullToAbsent || sizeBytes != null) {
+      map['size_bytes'] = Variable<int>(sizeBytes);
+    }
     if (!nullToAbsent || mediaAssetId != null) {
       map['media_asset_id'] = Variable<String>(mediaAssetId);
     }
     if (!nullToAbsent || localFilePath != null) {
       map['local_file_path'] = Variable<String>(localFilePath);
     }
-    map['created_by'] = Variable<String>(createdBy);
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     if (!nullToAbsent || syncSeq != null) {
       map['sync_seq'] = Variable<int>(syncSeq);
@@ -1815,15 +1819,21 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
       projectId: Value(projectId),
       title: Value(title),
       category: Value(category),
-      mimeType: Value(mimeType),
-      sizeBytes: Value(sizeBytes),
+      mimeType: mimeType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mimeType),
+      sizeBytes: sizeBytes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sizeBytes),
       mediaAssetId: mediaAssetId == null && nullToAbsent
           ? const Value.absent()
           : Value(mediaAssetId),
       localFilePath: localFilePath == null && nullToAbsent
           ? const Value.absent()
           : Value(localFilePath),
-      createdBy: Value(createdBy),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
       createdAt: Value(createdAt),
       syncSeq: syncSeq == null && nullToAbsent
           ? const Value.absent()
@@ -1840,11 +1850,11 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
       projectId: serializer.fromJson<String>(json['projectId']),
       title: serializer.fromJson<String>(json['title']),
       category: serializer.fromJson<String>(json['category']),
-      mimeType: serializer.fromJson<String>(json['mimeType']),
-      sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
+      mimeType: serializer.fromJson<String?>(json['mimeType']),
+      sizeBytes: serializer.fromJson<int?>(json['sizeBytes']),
       mediaAssetId: serializer.fromJson<String?>(json['mediaAssetId']),
       localFilePath: serializer.fromJson<String?>(json['localFilePath']),
-      createdBy: serializer.fromJson<String>(json['createdBy']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       syncSeq: serializer.fromJson<int?>(json['syncSeq']),
     );
@@ -1858,11 +1868,11 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
       'projectId': serializer.toJson<String>(projectId),
       'title': serializer.toJson<String>(title),
       'category': serializer.toJson<String>(category),
-      'mimeType': serializer.toJson<String>(mimeType),
-      'sizeBytes': serializer.toJson<int>(sizeBytes),
+      'mimeType': serializer.toJson<String?>(mimeType),
+      'sizeBytes': serializer.toJson<int?>(sizeBytes),
       'mediaAssetId': serializer.toJson<String?>(mediaAssetId),
       'localFilePath': serializer.toJson<String?>(localFilePath),
-      'createdBy': serializer.toJson<String>(createdBy),
+      'createdBy': serializer.toJson<String?>(createdBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'syncSeq': serializer.toJson<int?>(syncSeq),
     };
@@ -1874,11 +1884,11 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
           String? projectId,
           String? title,
           String? category,
-          String? mimeType,
-          int? sizeBytes,
+          Value<String?> mimeType = const Value.absent(),
+          Value<int?> sizeBytes = const Value.absent(),
           Value<String?> mediaAssetId = const Value.absent(),
           Value<String?> localFilePath = const Value.absent(),
-          String? createdBy,
+          Value<String?> createdBy = const Value.absent(),
           DateTime? createdAt,
           Value<int?> syncSeq = const Value.absent()}) =>
       LocalDocument(
@@ -1887,13 +1897,13 @@ class LocalDocument extends DataClass implements Insertable<LocalDocument> {
         projectId: projectId ?? this.projectId,
         title: title ?? this.title,
         category: category ?? this.category,
-        mimeType: mimeType ?? this.mimeType,
-        sizeBytes: sizeBytes ?? this.sizeBytes,
+        mimeType: mimeType.present ? mimeType.value : this.mimeType,
+        sizeBytes: sizeBytes.present ? sizeBytes.value : this.sizeBytes,
         mediaAssetId:
             mediaAssetId.present ? mediaAssetId.value : this.mediaAssetId,
         localFilePath:
             localFilePath.present ? localFilePath.value : this.localFilePath,
-        createdBy: createdBy ?? this.createdBy,
+        createdBy: createdBy.present ? createdBy.value : this.createdBy,
         createdAt: createdAt ?? this.createdAt,
         syncSeq: syncSeq.present ? syncSeq.value : this.syncSeq,
       );
@@ -1975,11 +1985,11 @@ class LocalDocumentsCompanion extends UpdateCompanion<LocalDocument> {
   final Value<String> projectId;
   final Value<String> title;
   final Value<String> category;
-  final Value<String> mimeType;
-  final Value<int> sizeBytes;
+  final Value<String?> mimeType;
+  final Value<int?> sizeBytes;
   final Value<String?> mediaAssetId;
   final Value<String?> localFilePath;
-  final Value<String> createdBy;
+  final Value<String?> createdBy;
   final Value<DateTime> createdAt;
   final Value<int?> syncSeq;
   final Value<int> rowid;
@@ -2004,20 +2014,17 @@ class LocalDocumentsCompanion extends UpdateCompanion<LocalDocument> {
     required String projectId,
     required String title,
     this.category = const Value.absent(),
-    required String mimeType,
-    required int sizeBytes,
+    this.mimeType = const Value.absent(),
+    this.sizeBytes = const Value.absent(),
     this.mediaAssetId = const Value.absent(),
     this.localFilePath = const Value.absent(),
-    required String createdBy,
+    this.createdBy = const Value.absent(),
     required DateTime createdAt,
     this.syncSeq = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         projectId = Value(projectId),
         title = Value(title),
-        mimeType = Value(mimeType),
-        sizeBytes = Value(sizeBytes),
-        createdBy = Value(createdBy),
         createdAt = Value(createdAt);
   static Insertable<LocalDocument> custom({
     Expression<String>? id,
@@ -2057,11 +2064,11 @@ class LocalDocumentsCompanion extends UpdateCompanion<LocalDocument> {
       Value<String>? projectId,
       Value<String>? title,
       Value<String>? category,
-      Value<String>? mimeType,
-      Value<int>? sizeBytes,
+      Value<String?>? mimeType,
+      Value<int?>? sizeBytes,
       Value<String?>? mediaAssetId,
       Value<String?>? localFilePath,
-      Value<String>? createdBy,
+      Value<String?>? createdBy,
       Value<DateTime>? createdAt,
       Value<int?>? syncSeq,
       Value<int>? rowid}) {
@@ -2181,8 +2188,8 @@ class $LocalChecklistsTable extends LocalChecklists
       const VerificationMeta('rootUuid');
   @override
   late final GeneratedColumn<String> rootUuid = GeneratedColumn<String>(
-      'root_uuid', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'root_uuid', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _parentIdMeta =
       const VerificationMeta('parentId');
   @override
@@ -2237,8 +2244,8 @@ class $LocalChecklistsTable extends LocalChecklists
       const VerificationMeta('createdBy');
   @override
   late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
-      'created_by', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'created_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -2304,8 +2311,6 @@ class $LocalChecklistsTable extends LocalChecklists
     if (data.containsKey('root_uuid')) {
       context.handle(_rootUuidMeta,
           rootUuid.isAcceptableOrUnknown(data['root_uuid']!, _rootUuidMeta));
-    } else if (isInserting) {
-      context.missing(_rootUuidMeta);
     }
     if (data.containsKey('parent_id')) {
       context.handle(_parentIdMeta,
@@ -2338,8 +2343,6 @@ class $LocalChecklistsTable extends LocalChecklists
     if (data.containsKey('created_by')) {
       context.handle(_createdByMeta,
           createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
-    } else if (isInserting) {
-      context.missing(_createdByMeta);
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
@@ -2370,7 +2373,7 @@ class $LocalChecklistsTable extends LocalChecklists
           DriftSqlType.string,
           data['${effectivePrefix}checklist_template_id'])!,
       rootUuid: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}root_uuid'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}root_uuid']),
       parentId: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}parent_id']),
       version: attachedDatabase.typeMapping
@@ -2384,7 +2387,7 @@ class $LocalChecklistsTable extends LocalChecklists
       isArchived: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_archived'])!,
       createdBy: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}created_by'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       syncSeq: attachedDatabase.typeMapping
@@ -2403,14 +2406,14 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
   final String? serverId;
   final String projectId;
   final String checklistTemplateId;
-  final String rootUuid;
+  final String? rootUuid;
   final String? parentId;
   final int version;
   final bool isCurrent;
   final String? location;
   final bool isFinished;
   final bool isArchived;
-  final String createdBy;
+  final String? createdBy;
   final DateTime createdAt;
   final int? syncSeq;
   const LocalChecklist(
@@ -2418,14 +2421,14 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
       this.serverId,
       required this.projectId,
       required this.checklistTemplateId,
-      required this.rootUuid,
+      this.rootUuid,
       this.parentId,
       required this.version,
       required this.isCurrent,
       this.location,
       required this.isFinished,
       required this.isArchived,
-      required this.createdBy,
+      this.createdBy,
       required this.createdAt,
       this.syncSeq});
   @override
@@ -2437,7 +2440,9 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
     }
     map['project_id'] = Variable<String>(projectId);
     map['checklist_template_id'] = Variable<String>(checklistTemplateId);
-    map['root_uuid'] = Variable<String>(rootUuid);
+    if (!nullToAbsent || rootUuid != null) {
+      map['root_uuid'] = Variable<String>(rootUuid);
+    }
     if (!nullToAbsent || parentId != null) {
       map['parent_id'] = Variable<String>(parentId);
     }
@@ -2448,7 +2453,9 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
     }
     map['is_finished'] = Variable<bool>(isFinished);
     map['is_archived'] = Variable<bool>(isArchived);
-    map['created_by'] = Variable<String>(createdBy);
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     if (!nullToAbsent || syncSeq != null) {
       map['sync_seq'] = Variable<int>(syncSeq);
@@ -2464,7 +2471,9 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
           : Value(serverId),
       projectId: Value(projectId),
       checklistTemplateId: Value(checklistTemplateId),
-      rootUuid: Value(rootUuid),
+      rootUuid: rootUuid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rootUuid),
       parentId: parentId == null && nullToAbsent
           ? const Value.absent()
           : Value(parentId),
@@ -2475,7 +2484,9 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
           : Value(location),
       isFinished: Value(isFinished),
       isArchived: Value(isArchived),
-      createdBy: Value(createdBy),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
       createdAt: Value(createdAt),
       syncSeq: syncSeq == null && nullToAbsent
           ? const Value.absent()
@@ -2492,14 +2503,14 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
       projectId: serializer.fromJson<String>(json['projectId']),
       checklistTemplateId:
           serializer.fromJson<String>(json['checklistTemplateId']),
-      rootUuid: serializer.fromJson<String>(json['rootUuid']),
+      rootUuid: serializer.fromJson<String?>(json['rootUuid']),
       parentId: serializer.fromJson<String?>(json['parentId']),
       version: serializer.fromJson<int>(json['version']),
       isCurrent: serializer.fromJson<bool>(json['isCurrent']),
       location: serializer.fromJson<String?>(json['location']),
       isFinished: serializer.fromJson<bool>(json['isFinished']),
       isArchived: serializer.fromJson<bool>(json['isArchived']),
-      createdBy: serializer.fromJson<String>(json['createdBy']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       syncSeq: serializer.fromJson<int?>(json['syncSeq']),
     );
@@ -2512,14 +2523,14 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
       'serverId': serializer.toJson<String?>(serverId),
       'projectId': serializer.toJson<String>(projectId),
       'checklistTemplateId': serializer.toJson<String>(checklistTemplateId),
-      'rootUuid': serializer.toJson<String>(rootUuid),
+      'rootUuid': serializer.toJson<String?>(rootUuid),
       'parentId': serializer.toJson<String?>(parentId),
       'version': serializer.toJson<int>(version),
       'isCurrent': serializer.toJson<bool>(isCurrent),
       'location': serializer.toJson<String?>(location),
       'isFinished': serializer.toJson<bool>(isFinished),
       'isArchived': serializer.toJson<bool>(isArchived),
-      'createdBy': serializer.toJson<String>(createdBy),
+      'createdBy': serializer.toJson<String?>(createdBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'syncSeq': serializer.toJson<int?>(syncSeq),
     };
@@ -2530,14 +2541,14 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
           Value<String?> serverId = const Value.absent(),
           String? projectId,
           String? checklistTemplateId,
-          String? rootUuid,
+          Value<String?> rootUuid = const Value.absent(),
           Value<String?> parentId = const Value.absent(),
           int? version,
           bool? isCurrent,
           Value<String?> location = const Value.absent(),
           bool? isFinished,
           bool? isArchived,
-          String? createdBy,
+          Value<String?> createdBy = const Value.absent(),
           DateTime? createdAt,
           Value<int?> syncSeq = const Value.absent()}) =>
       LocalChecklist(
@@ -2545,14 +2556,14 @@ class LocalChecklist extends DataClass implements Insertable<LocalChecklist> {
         serverId: serverId.present ? serverId.value : this.serverId,
         projectId: projectId ?? this.projectId,
         checklistTemplateId: checklistTemplateId ?? this.checklistTemplateId,
-        rootUuid: rootUuid ?? this.rootUuid,
+        rootUuid: rootUuid.present ? rootUuid.value : this.rootUuid,
         parentId: parentId.present ? parentId.value : this.parentId,
         version: version ?? this.version,
         isCurrent: isCurrent ?? this.isCurrent,
         location: location.present ? location.value : this.location,
         isFinished: isFinished ?? this.isFinished,
         isArchived: isArchived ?? this.isArchived,
-        createdBy: createdBy ?? this.createdBy,
+        createdBy: createdBy.present ? createdBy.value : this.createdBy,
         createdAt: createdAt ?? this.createdAt,
         syncSeq: syncSeq.present ? syncSeq.value : this.syncSeq,
       );
@@ -2641,14 +2652,14 @@ class LocalChecklistsCompanion extends UpdateCompanion<LocalChecklist> {
   final Value<String?> serverId;
   final Value<String> projectId;
   final Value<String> checklistTemplateId;
-  final Value<String> rootUuid;
+  final Value<String?> rootUuid;
   final Value<String?> parentId;
   final Value<int> version;
   final Value<bool> isCurrent;
   final Value<String?> location;
   final Value<bool> isFinished;
   final Value<bool> isArchived;
-  final Value<String> createdBy;
+  final Value<String?> createdBy;
   final Value<DateTime> createdAt;
   final Value<int?> syncSeq;
   final Value<int> rowid;
@@ -2674,22 +2685,20 @@ class LocalChecklistsCompanion extends UpdateCompanion<LocalChecklist> {
     this.serverId = const Value.absent(),
     required String projectId,
     required String checklistTemplateId,
-    required String rootUuid,
+    this.rootUuid = const Value.absent(),
     this.parentId = const Value.absent(),
     this.version = const Value.absent(),
     this.isCurrent = const Value.absent(),
     this.location = const Value.absent(),
     this.isFinished = const Value.absent(),
     this.isArchived = const Value.absent(),
-    required String createdBy,
+    this.createdBy = const Value.absent(),
     required DateTime createdAt,
     this.syncSeq = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         projectId = Value(projectId),
         checklistTemplateId = Value(checklistTemplateId),
-        rootUuid = Value(rootUuid),
-        createdBy = Value(createdBy),
         createdAt = Value(createdAt);
   static Insertable<LocalChecklist> custom({
     Expression<String>? id,
@@ -2733,14 +2742,14 @@ class LocalChecklistsCompanion extends UpdateCompanion<LocalChecklist> {
       Value<String?>? serverId,
       Value<String>? projectId,
       Value<String>? checklistTemplateId,
-      Value<String>? rootUuid,
+      Value<String?>? rootUuid,
       Value<String?>? parentId,
       Value<int>? version,
       Value<bool>? isCurrent,
       Value<String?>? location,
       Value<bool>? isFinished,
       Value<bool>? isArchived,
-      Value<String>? createdBy,
+      Value<String?>? createdBy,
       Value<DateTime>? createdAt,
       Value<int?>? syncSeq,
       Value<int>? rowid}) {
@@ -3234,8 +3243,8 @@ class $LocalMinutesTable extends LocalMinutes
       const VerificationMeta('rootUuid');
   @override
   late final GeneratedColumn<String> rootUuid = GeneratedColumn<String>(
-      'root_uuid', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'root_uuid', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _parentIdMeta =
       const VerificationMeta('parentId');
   @override
@@ -3289,8 +3298,8 @@ class $LocalMinutesTable extends LocalMinutes
       const VerificationMeta('createdBy');
   @override
   late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
-      'created_by', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+      'created_by', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -3347,8 +3356,6 @@ class $LocalMinutesTable extends LocalMinutes
     if (data.containsKey('root_uuid')) {
       context.handle(_rootUuidMeta,
           rootUuid.isAcceptableOrUnknown(data['root_uuid']!, _rootUuidMeta));
-    } else if (isInserting) {
-      context.missing(_rootUuidMeta);
     }
     if (data.containsKey('parent_id')) {
       context.handle(_parentIdMeta,
@@ -3383,8 +3390,6 @@ class $LocalMinutesTable extends LocalMinutes
     if (data.containsKey('created_by')) {
       context.handle(_createdByMeta,
           createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
-    } else if (isInserting) {
-      context.missing(_createdByMeta);
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
@@ -3412,7 +3417,7 @@ class $LocalMinutesTable extends LocalMinutes
       projectId: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}project_id'])!,
       rootUuid: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}root_uuid'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}root_uuid']),
       parentId: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}parent_id']),
       version: attachedDatabase.typeMapping
@@ -3426,7 +3431,7 @@ class $LocalMinutesTable extends LocalMinutes
       isArchived: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_archived'])!,
       createdBy: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}created_by'])!,
+          .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       syncSeq: attachedDatabase.typeMapping
@@ -3444,28 +3449,28 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
   final String id;
   final String? serverId;
   final String projectId;
-  final String rootUuid;
+  final String? rootUuid;
   final String? parentId;
   final int version;
   final bool isCurrent;
   final String topic;
   final bool isFinished;
   final bool isArchived;
-  final String createdBy;
+  final String? createdBy;
   final DateTime createdAt;
   final int? syncSeq;
   const LocalMinute(
       {required this.id,
       this.serverId,
       required this.projectId,
-      required this.rootUuid,
+      this.rootUuid,
       this.parentId,
       required this.version,
       required this.isCurrent,
       required this.topic,
       required this.isFinished,
       required this.isArchived,
-      required this.createdBy,
+      this.createdBy,
       required this.createdAt,
       this.syncSeq});
   @override
@@ -3476,7 +3481,9 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
       map['server_id'] = Variable<String>(serverId);
     }
     map['project_id'] = Variable<String>(projectId);
-    map['root_uuid'] = Variable<String>(rootUuid);
+    if (!nullToAbsent || rootUuid != null) {
+      map['root_uuid'] = Variable<String>(rootUuid);
+    }
     if (!nullToAbsent || parentId != null) {
       map['parent_id'] = Variable<String>(parentId);
     }
@@ -3485,7 +3492,9 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
     map['topic'] = Variable<String>(topic);
     map['is_finished'] = Variable<bool>(isFinished);
     map['is_archived'] = Variable<bool>(isArchived);
-    map['created_by'] = Variable<String>(createdBy);
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     if (!nullToAbsent || syncSeq != null) {
       map['sync_seq'] = Variable<int>(syncSeq);
@@ -3500,7 +3509,9 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
           ? const Value.absent()
           : Value(serverId),
       projectId: Value(projectId),
-      rootUuid: Value(rootUuid),
+      rootUuid: rootUuid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rootUuid),
       parentId: parentId == null && nullToAbsent
           ? const Value.absent()
           : Value(parentId),
@@ -3509,7 +3520,9 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
       topic: Value(topic),
       isFinished: Value(isFinished),
       isArchived: Value(isArchived),
-      createdBy: Value(createdBy),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
       createdAt: Value(createdAt),
       syncSeq: syncSeq == null && nullToAbsent
           ? const Value.absent()
@@ -3524,14 +3537,14 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
       id: serializer.fromJson<String>(json['id']),
       serverId: serializer.fromJson<String?>(json['serverId']),
       projectId: serializer.fromJson<String>(json['projectId']),
-      rootUuid: serializer.fromJson<String>(json['rootUuid']),
+      rootUuid: serializer.fromJson<String?>(json['rootUuid']),
       parentId: serializer.fromJson<String?>(json['parentId']),
       version: serializer.fromJson<int>(json['version']),
       isCurrent: serializer.fromJson<bool>(json['isCurrent']),
       topic: serializer.fromJson<String>(json['topic']),
       isFinished: serializer.fromJson<bool>(json['isFinished']),
       isArchived: serializer.fromJson<bool>(json['isArchived']),
-      createdBy: serializer.fromJson<String>(json['createdBy']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       syncSeq: serializer.fromJson<int?>(json['syncSeq']),
     );
@@ -3543,14 +3556,14 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
       'id': serializer.toJson<String>(id),
       'serverId': serializer.toJson<String?>(serverId),
       'projectId': serializer.toJson<String>(projectId),
-      'rootUuid': serializer.toJson<String>(rootUuid),
+      'rootUuid': serializer.toJson<String?>(rootUuid),
       'parentId': serializer.toJson<String?>(parentId),
       'version': serializer.toJson<int>(version),
       'isCurrent': serializer.toJson<bool>(isCurrent),
       'topic': serializer.toJson<String>(topic),
       'isFinished': serializer.toJson<bool>(isFinished),
       'isArchived': serializer.toJson<bool>(isArchived),
-      'createdBy': serializer.toJson<String>(createdBy),
+      'createdBy': serializer.toJson<String?>(createdBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'syncSeq': serializer.toJson<int?>(syncSeq),
     };
@@ -3560,28 +3573,28 @@ class LocalMinute extends DataClass implements Insertable<LocalMinute> {
           {String? id,
           Value<String?> serverId = const Value.absent(),
           String? projectId,
-          String? rootUuid,
+          Value<String?> rootUuid = const Value.absent(),
           Value<String?> parentId = const Value.absent(),
           int? version,
           bool? isCurrent,
           String? topic,
           bool? isFinished,
           bool? isArchived,
-          String? createdBy,
+          Value<String?> createdBy = const Value.absent(),
           DateTime? createdAt,
           Value<int?> syncSeq = const Value.absent()}) =>
       LocalMinute(
         id: id ?? this.id,
         serverId: serverId.present ? serverId.value : this.serverId,
         projectId: projectId ?? this.projectId,
-        rootUuid: rootUuid ?? this.rootUuid,
+        rootUuid: rootUuid.present ? rootUuid.value : this.rootUuid,
         parentId: parentId.present ? parentId.value : this.parentId,
         version: version ?? this.version,
         isCurrent: isCurrent ?? this.isCurrent,
         topic: topic ?? this.topic,
         isFinished: isFinished ?? this.isFinished,
         isArchived: isArchived ?? this.isArchived,
-        createdBy: createdBy ?? this.createdBy,
+        createdBy: createdBy.present ? createdBy.value : this.createdBy,
         createdAt: createdAt ?? this.createdAt,
         syncSeq: syncSeq.present ? syncSeq.value : this.syncSeq,
       );
@@ -3663,14 +3676,14 @@ class LocalMinutesCompanion extends UpdateCompanion<LocalMinute> {
   final Value<String> id;
   final Value<String?> serverId;
   final Value<String> projectId;
-  final Value<String> rootUuid;
+  final Value<String?> rootUuid;
   final Value<String?> parentId;
   final Value<int> version;
   final Value<bool> isCurrent;
   final Value<String> topic;
   final Value<bool> isFinished;
   final Value<bool> isArchived;
-  final Value<String> createdBy;
+  final Value<String?> createdBy;
   final Value<DateTime> createdAt;
   final Value<int?> syncSeq;
   final Value<int> rowid;
@@ -3694,22 +3707,20 @@ class LocalMinutesCompanion extends UpdateCompanion<LocalMinute> {
     required String id,
     this.serverId = const Value.absent(),
     required String projectId,
-    required String rootUuid,
+    this.rootUuid = const Value.absent(),
     this.parentId = const Value.absent(),
     this.version = const Value.absent(),
     this.isCurrent = const Value.absent(),
     required String topic,
     this.isFinished = const Value.absent(),
     this.isArchived = const Value.absent(),
-    required String createdBy,
+    this.createdBy = const Value.absent(),
     required DateTime createdAt,
     this.syncSeq = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         projectId = Value(projectId),
-        rootUuid = Value(rootUuid),
         topic = Value(topic),
-        createdBy = Value(createdBy),
         createdAt = Value(createdAt);
   static Insertable<LocalMinute> custom({
     Expression<String>? id,
@@ -3749,14 +3760,14 @@ class LocalMinutesCompanion extends UpdateCompanion<LocalMinute> {
       {Value<String>? id,
       Value<String?>? serverId,
       Value<String>? projectId,
-      Value<String>? rootUuid,
+      Value<String?>? rootUuid,
       Value<String?>? parentId,
       Value<int>? version,
       Value<bool>? isCurrent,
       Value<String>? topic,
       Value<bool>? isFinished,
       Value<bool>? isArchived,
-      Value<String>? createdBy,
+      Value<String?>? createdBy,
       Value<DateTime>? createdAt,
       Value<int?>? syncSeq,
       Value<int>? rowid}) {
@@ -4481,6 +4492,571 @@ class LocalMinuteParticipantsCompanion
   }
 }
 
+class $LocalSyncMutationsTable extends LocalSyncMutations
+    with TableInfo<$LocalSyncMutationsTable, LocalSyncMutation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalSyncMutationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _clientUuidMeta =
+      const VerificationMeta('clientUuid');
+  @override
+  late final GeneratedColumn<String> clientUuid = GeneratedColumn<String>(
+      'client_uuid', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _entityTypeMeta =
+      const VerificationMeta('entityType');
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+      'entity_type', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _idempotencyKeyMeta =
+      const VerificationMeta('idempotencyKey');
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+      'idempotency_key', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _payloadJsonMeta =
+      const VerificationMeta('payloadJson');
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+      'payload_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+      'status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('pending'));
+  static const VerificationMeta _serverIdMeta =
+      const VerificationMeta('serverId');
+  @override
+  late final GeneratedColumn<String> serverId = GeneratedColumn<String>(
+      'server_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _errorMessageMeta =
+      const VerificationMeta('errorMessage');
+  @override
+  late final GeneratedColumn<String> errorMessage = GeneratedColumn<String>(
+      'error_message', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _attemptCountMeta =
+      const VerificationMeta('attemptCount');
+  @override
+  late final GeneratedColumn<int> attemptCount = GeneratedColumn<int>(
+      'attempt_count', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        clientUuid,
+        entityType,
+        idempotencyKey,
+        payloadJson,
+        status,
+        serverId,
+        errorMessage,
+        attemptCount,
+        createdAt,
+        updatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_sync_mutations';
+  @override
+  VerificationContext validateIntegrity(Insertable<LocalSyncMutation> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('client_uuid')) {
+      context.handle(
+          _clientUuidMeta,
+          clientUuid.isAcceptableOrUnknown(
+              data['client_uuid']!, _clientUuidMeta));
+    } else if (isInserting) {
+      context.missing(_clientUuidMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+          _entityTypeMeta,
+          entityType.isAcceptableOrUnknown(
+              data['entity_type']!, _entityTypeMeta));
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+          _idempotencyKeyMeta,
+          idempotencyKey.isAcceptableOrUnknown(
+              data['idempotency_key']!, _idempotencyKeyMeta));
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+          _payloadJsonMeta,
+          payloadJson.isAcceptableOrUnknown(
+              data['payload_json']!, _payloadJsonMeta));
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta,
+          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('server_id')) {
+      context.handle(_serverIdMeta,
+          serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
+    }
+    if (data.containsKey('error_message')) {
+      context.handle(
+          _errorMessageMeta,
+          errorMessage.isAcceptableOrUnknown(
+              data['error_message']!, _errorMessageMeta));
+    }
+    if (data.containsKey('attempt_count')) {
+      context.handle(
+          _attemptCountMeta,
+          attemptCount.isAcceptableOrUnknown(
+              data['attempt_count']!, _attemptCountMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalSyncMutation map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalSyncMutation(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      clientUuid: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}client_uuid'])!,
+      entityType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}entity_type'])!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}idempotency_key'])!,
+      payloadJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}payload_json'])!,
+      status: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      serverId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}server_id']),
+      errorMessage: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}error_message']),
+      attemptCount: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}attempt_count'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $LocalSyncMutationsTable createAlias(String alias) {
+    return $LocalSyncMutationsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalSyncMutation extends DataClass
+    implements Insertable<LocalSyncMutation> {
+  final int id;
+  final String clientUuid;
+  final String entityType;
+  final String idempotencyKey;
+  final String payloadJson;
+  final String status;
+  final String? serverId;
+  final String? errorMessage;
+  final int attemptCount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const LocalSyncMutation(
+      {required this.id,
+      required this.clientUuid,
+      required this.entityType,
+      required this.idempotencyKey,
+      required this.payloadJson,
+      required this.status,
+      this.serverId,
+      this.errorMessage,
+      required this.attemptCount,
+      required this.createdAt,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['client_uuid'] = Variable<String>(clientUuid);
+    map['entity_type'] = Variable<String>(entityType);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || serverId != null) {
+      map['server_id'] = Variable<String>(serverId);
+    }
+    if (!nullToAbsent || errorMessage != null) {
+      map['error_message'] = Variable<String>(errorMessage);
+    }
+    map['attempt_count'] = Variable<int>(attemptCount);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  LocalSyncMutationsCompanion toCompanion(bool nullToAbsent) {
+    return LocalSyncMutationsCompanion(
+      id: Value(id),
+      clientUuid: Value(clientUuid),
+      entityType: Value(entityType),
+      idempotencyKey: Value(idempotencyKey),
+      payloadJson: Value(payloadJson),
+      status: Value(status),
+      serverId: serverId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverId),
+      errorMessage: errorMessage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(errorMessage),
+      attemptCount: Value(attemptCount),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory LocalSyncMutation.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalSyncMutation(
+      id: serializer.fromJson<int>(json['id']),
+      clientUuid: serializer.fromJson<String>(json['clientUuid']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      status: serializer.fromJson<String>(json['status']),
+      serverId: serializer.fromJson<String?>(json['serverId']),
+      errorMessage: serializer.fromJson<String?>(json['errorMessage']),
+      attemptCount: serializer.fromJson<int>(json['attemptCount']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'clientUuid': serializer.toJson<String>(clientUuid),
+      'entityType': serializer.toJson<String>(entityType),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'status': serializer.toJson<String>(status),
+      'serverId': serializer.toJson<String?>(serverId),
+      'errorMessage': serializer.toJson<String?>(errorMessage),
+      'attemptCount': serializer.toJson<int>(attemptCount),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  LocalSyncMutation copyWith(
+          {int? id,
+          String? clientUuid,
+          String? entityType,
+          String? idempotencyKey,
+          String? payloadJson,
+          String? status,
+          Value<String?> serverId = const Value.absent(),
+          Value<String?> errorMessage = const Value.absent(),
+          int? attemptCount,
+          DateTime? createdAt,
+          DateTime? updatedAt}) =>
+      LocalSyncMutation(
+        id: id ?? this.id,
+        clientUuid: clientUuid ?? this.clientUuid,
+        entityType: entityType ?? this.entityType,
+        idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+        payloadJson: payloadJson ?? this.payloadJson,
+        status: status ?? this.status,
+        serverId: serverId.present ? serverId.value : this.serverId,
+        errorMessage:
+            errorMessage.present ? errorMessage.value : this.errorMessage,
+        attemptCount: attemptCount ?? this.attemptCount,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  LocalSyncMutation copyWithCompanion(LocalSyncMutationsCompanion data) {
+    return LocalSyncMutation(
+      id: data.id.present ? data.id.value : this.id,
+      clientUuid:
+          data.clientUuid.present ? data.clientUuid.value : this.clientUuid,
+      entityType:
+          data.entityType.present ? data.entityType.value : this.entityType,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      payloadJson:
+          data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
+      status: data.status.present ? data.status.value : this.status,
+      serverId: data.serverId.present ? data.serverId.value : this.serverId,
+      errorMessage: data.errorMessage.present
+          ? data.errorMessage.value
+          : this.errorMessage,
+      attemptCount: data.attemptCount.present
+          ? data.attemptCount.value
+          : this.attemptCount,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalSyncMutation(')
+          ..write('id: $id, ')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('entityType: $entityType, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('status: $status, ')
+          ..write('serverId: $serverId, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('attemptCount: $attemptCount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      clientUuid,
+      entityType,
+      idempotencyKey,
+      payloadJson,
+      status,
+      serverId,
+      errorMessage,
+      attemptCount,
+      createdAt,
+      updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalSyncMutation &&
+          other.id == this.id &&
+          other.clientUuid == this.clientUuid &&
+          other.entityType == this.entityType &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.payloadJson == this.payloadJson &&
+          other.status == this.status &&
+          other.serverId == this.serverId &&
+          other.errorMessage == this.errorMessage &&
+          other.attemptCount == this.attemptCount &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class LocalSyncMutationsCompanion extends UpdateCompanion<LocalSyncMutation> {
+  final Value<int> id;
+  final Value<String> clientUuid;
+  final Value<String> entityType;
+  final Value<String> idempotencyKey;
+  final Value<String> payloadJson;
+  final Value<String> status;
+  final Value<String?> serverId;
+  final Value<String?> errorMessage;
+  final Value<int> attemptCount;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const LocalSyncMutationsCompanion({
+    this.id = const Value.absent(),
+    this.clientUuid = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.status = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    this.attemptCount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  LocalSyncMutationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String clientUuid,
+    required String entityType,
+    required String idempotencyKey,
+    required String payloadJson,
+    this.status = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    this.attemptCount = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  })  : clientUuid = Value(clientUuid),
+        entityType = Value(entityType),
+        idempotencyKey = Value(idempotencyKey),
+        payloadJson = Value(payloadJson),
+        createdAt = Value(createdAt),
+        updatedAt = Value(updatedAt);
+  static Insertable<LocalSyncMutation> custom({
+    Expression<int>? id,
+    Expression<String>? clientUuid,
+    Expression<String>? entityType,
+    Expression<String>? idempotencyKey,
+    Expression<String>? payloadJson,
+    Expression<String>? status,
+    Expression<String>? serverId,
+    Expression<String>? errorMessage,
+    Expression<int>? attemptCount,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (clientUuid != null) 'client_uuid': clientUuid,
+      if (entityType != null) 'entity_type': entityType,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (status != null) 'status': status,
+      if (serverId != null) 'server_id': serverId,
+      if (errorMessage != null) 'error_message': errorMessage,
+      if (attemptCount != null) 'attempt_count': attemptCount,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  LocalSyncMutationsCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? clientUuid,
+      Value<String>? entityType,
+      Value<String>? idempotencyKey,
+      Value<String>? payloadJson,
+      Value<String>? status,
+      Value<String?>? serverId,
+      Value<String?>? errorMessage,
+      Value<int>? attemptCount,
+      Value<DateTime>? createdAt,
+      Value<DateTime>? updatedAt}) {
+    return LocalSyncMutationsCompanion(
+      id: id ?? this.id,
+      clientUuid: clientUuid ?? this.clientUuid,
+      entityType: entityType ?? this.entityType,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      payloadJson: payloadJson ?? this.payloadJson,
+      status: status ?? this.status,
+      serverId: serverId ?? this.serverId,
+      errorMessage: errorMessage ?? this.errorMessage,
+      attemptCount: attemptCount ?? this.attemptCount,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (clientUuid.present) {
+      map['client_uuid'] = Variable<String>(clientUuid.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (serverId.present) {
+      map['server_id'] = Variable<String>(serverId.value);
+    }
+    if (errorMessage.present) {
+      map['error_message'] = Variable<String>(errorMessage.value);
+    }
+    if (attemptCount.present) {
+      map['attempt_count'] = Variable<int>(attemptCount.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalSyncMutationsCompanion(')
+          ..write('id: $id, ')
+          ..write('clientUuid: $clientUuid, ')
+          ..write('entityType: $entityType, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('status: $status, ')
+          ..write('serverId: $serverId, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('attemptCount: $attemptCount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4497,6 +5073,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $LocalMinutePointsTable(this);
   late final $LocalMinuteParticipantsTable localMinuteParticipants =
       $LocalMinuteParticipantsTable(this);
+  late final $LocalSyncMutationsTable localSyncMutations =
+      $LocalSyncMutationsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4509,7 +5087,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         localChecklistItems,
         localMinutes,
         localMinutePoints,
-        localMinuteParticipants
+        localMinuteParticipants,
+        localSyncMutations
       ];
 }
 
@@ -4527,9 +5106,9 @@ typedef $$LocalProjectsTableCreateCompanionBuilder = LocalProjectsCompanion
   Value<DateTime?> startedAt,
   Value<DateTime?> finishedAt,
   Value<bool> isFinished,
-  required String createdBy,
+  Value<String?> createdBy,
   required DateTime createdAt,
-  required DateTime updatedAt,
+  Value<DateTime?> updatedAt,
   Value<DateTime?> deletedAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -4548,9 +5127,9 @@ typedef $$LocalProjectsTableUpdateCompanionBuilder = LocalProjectsCompanion
   Value<DateTime?> startedAt,
   Value<DateTime?> finishedAt,
   Value<bool> isFinished,
-  Value<String> createdBy,
+  Value<String?> createdBy,
   Value<DateTime> createdAt,
-  Value<DateTime> updatedAt,
+  Value<DateTime?> updatedAt,
   Value<DateTime?> deletedAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -4781,9 +5360,9 @@ class $$LocalProjectsTableTableManager extends RootTableManager<
             Value<DateTime?> startedAt = const Value.absent(),
             Value<DateTime?> finishedAt = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
-            Value<String> createdBy = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
-            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> updatedAt = const Value.absent(),
             Value<DateTime?> deletedAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -4821,9 +5400,9 @@ class $$LocalProjectsTableTableManager extends RootTableManager<
             Value<DateTime?> startedAt = const Value.absent(),
             Value<DateTime?> finishedAt = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
-            required String createdBy,
+            Value<String?> createdBy = const Value.absent(),
             required DateTime createdAt,
-            required DateTime updatedAt,
+            Value<DateTime?> updatedAt = const Value.absent(),
             Value<DateTime?> deletedAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -4883,9 +5462,9 @@ typedef $$LocalObservationsTableCreateCompanionBuilder
   Value<double?> longitude,
   Value<String> status,
   Value<bool> isHidden,
-  required String createdBy,
+  Value<String?> createdBy,
   required DateTime createdAt,
-  required DateTime updatedAt,
+  Value<DateTime?> updatedAt,
   Value<int?> syncSeq,
   Value<int> rowid,
 });
@@ -4902,9 +5481,9 @@ typedef $$LocalObservationsTableUpdateCompanionBuilder
   Value<double?> longitude,
   Value<String> status,
   Value<bool> isHidden,
-  Value<String> createdBy,
+  Value<String?> createdBy,
   Value<DateTime> createdAt,
-  Value<DateTime> updatedAt,
+  Value<DateTime?> updatedAt,
   Value<int?> syncSeq,
   Value<int> rowid,
 });
@@ -5117,9 +5696,9 @@ class $$LocalObservationsTableTableManager extends RootTableManager<
             Value<double?> longitude = const Value.absent(),
             Value<String> status = const Value.absent(),
             Value<bool> isHidden = const Value.absent(),
-            Value<String> createdBy = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
-            Value<DateTime> updatedAt = const Value.absent(),
+            Value<DateTime?> updatedAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
@@ -5153,9 +5732,9 @@ class $$LocalObservationsTableTableManager extends RootTableManager<
             Value<double?> longitude = const Value.absent(),
             Value<String> status = const Value.absent(),
             Value<bool> isHidden = const Value.absent(),
-            required String createdBy,
+            Value<String?> createdBy = const Value.absent(),
             required DateTime createdAt,
-            required DateTime updatedAt,
+            Value<DateTime?> updatedAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
@@ -5206,11 +5785,11 @@ typedef $$LocalDocumentsTableCreateCompanionBuilder = LocalDocumentsCompanion
   required String projectId,
   required String title,
   Value<String> category,
-  required String mimeType,
-  required int sizeBytes,
+  Value<String?> mimeType,
+  Value<int?> sizeBytes,
   Value<String?> mediaAssetId,
   Value<String?> localFilePath,
-  required String createdBy,
+  Value<String?> createdBy,
   required DateTime createdAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -5222,11 +5801,11 @@ typedef $$LocalDocumentsTableUpdateCompanionBuilder = LocalDocumentsCompanion
   Value<String> projectId,
   Value<String> title,
   Value<String> category,
-  Value<String> mimeType,
-  Value<int> sizeBytes,
+  Value<String?> mimeType,
+  Value<int?> sizeBytes,
   Value<String?> mediaAssetId,
   Value<String?> localFilePath,
-  Value<String> createdBy,
+  Value<String?> createdBy,
   Value<DateTime> createdAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -5404,11 +5983,11 @@ class $$LocalDocumentsTableTableManager extends RootTableManager<
             Value<String> projectId = const Value.absent(),
             Value<String> title = const Value.absent(),
             Value<String> category = const Value.absent(),
-            Value<String> mimeType = const Value.absent(),
-            Value<int> sizeBytes = const Value.absent(),
+            Value<String?> mimeType = const Value.absent(),
+            Value<int?> sizeBytes = const Value.absent(),
             Value<String?> mediaAssetId = const Value.absent(),
             Value<String?> localFilePath = const Value.absent(),
-            Value<String> createdBy = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -5434,11 +6013,11 @@ class $$LocalDocumentsTableTableManager extends RootTableManager<
             required String projectId,
             required String title,
             Value<String> category = const Value.absent(),
-            required String mimeType,
-            required int sizeBytes,
+            Value<String?> mimeType = const Value.absent(),
+            Value<int?> sizeBytes = const Value.absent(),
             Value<String?> mediaAssetId = const Value.absent(),
             Value<String?> localFilePath = const Value.absent(),
-            required String createdBy,
+            Value<String?> createdBy = const Value.absent(),
             required DateTime createdAt,
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -5486,14 +6065,14 @@ typedef $$LocalChecklistsTableCreateCompanionBuilder = LocalChecklistsCompanion
   Value<String?> serverId,
   required String projectId,
   required String checklistTemplateId,
-  required String rootUuid,
+  Value<String?> rootUuid,
   Value<String?> parentId,
   Value<int> version,
   Value<bool> isCurrent,
   Value<String?> location,
   Value<bool> isFinished,
   Value<bool> isArchived,
-  required String createdBy,
+  Value<String?> createdBy,
   required DateTime createdAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -5504,14 +6083,14 @@ typedef $$LocalChecklistsTableUpdateCompanionBuilder = LocalChecklistsCompanion
   Value<String?> serverId,
   Value<String> projectId,
   Value<String> checklistTemplateId,
-  Value<String> rootUuid,
+  Value<String?> rootUuid,
   Value<String?> parentId,
   Value<int> version,
   Value<bool> isCurrent,
   Value<String?> location,
   Value<bool> isFinished,
   Value<bool> isArchived,
-  Value<String> createdBy,
+  Value<String?> createdBy,
   Value<DateTime> createdAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -5706,14 +6285,14 @@ class $$LocalChecklistsTableTableManager extends RootTableManager<
             Value<String?> serverId = const Value.absent(),
             Value<String> projectId = const Value.absent(),
             Value<String> checklistTemplateId = const Value.absent(),
-            Value<String> rootUuid = const Value.absent(),
+            Value<String?> rootUuid = const Value.absent(),
             Value<String?> parentId = const Value.absent(),
             Value<int> version = const Value.absent(),
             Value<bool> isCurrent = const Value.absent(),
             Value<String?> location = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
             Value<bool> isArchived = const Value.absent(),
-            Value<String> createdBy = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -5740,14 +6319,14 @@ class $$LocalChecklistsTableTableManager extends RootTableManager<
             Value<String?> serverId = const Value.absent(),
             required String projectId,
             required String checklistTemplateId,
-            required String rootUuid,
+            Value<String?> rootUuid = const Value.absent(),
             Value<String?> parentId = const Value.absent(),
             Value<int> version = const Value.absent(),
             Value<bool> isCurrent = const Value.absent(),
             Value<String?> location = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
             Value<bool> isArchived = const Value.absent(),
-            required String createdBy,
+            Value<String?> createdBy = const Value.absent(),
             required DateTime createdAt,
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -5991,14 +6570,14 @@ typedef $$LocalMinutesTableCreateCompanionBuilder = LocalMinutesCompanion
   required String id,
   Value<String?> serverId,
   required String projectId,
-  required String rootUuid,
+  Value<String?> rootUuid,
   Value<String?> parentId,
   Value<int> version,
   Value<bool> isCurrent,
   required String topic,
   Value<bool> isFinished,
   Value<bool> isArchived,
-  required String createdBy,
+  Value<String?> createdBy,
   required DateTime createdAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -6008,14 +6587,14 @@ typedef $$LocalMinutesTableUpdateCompanionBuilder = LocalMinutesCompanion
   Value<String> id,
   Value<String?> serverId,
   Value<String> projectId,
-  Value<String> rootUuid,
+  Value<String?> rootUuid,
   Value<String?> parentId,
   Value<int> version,
   Value<bool> isCurrent,
   Value<String> topic,
   Value<bool> isFinished,
   Value<bool> isArchived,
-  Value<String> createdBy,
+  Value<String?> createdBy,
   Value<DateTime> createdAt,
   Value<int?> syncSeq,
   Value<int> rowid,
@@ -6197,14 +6776,14 @@ class $$LocalMinutesTableTableManager extends RootTableManager<
             Value<String> id = const Value.absent(),
             Value<String?> serverId = const Value.absent(),
             Value<String> projectId = const Value.absent(),
-            Value<String> rootUuid = const Value.absent(),
+            Value<String?> rootUuid = const Value.absent(),
             Value<String?> parentId = const Value.absent(),
             Value<int> version = const Value.absent(),
             Value<bool> isCurrent = const Value.absent(),
             Value<String> topic = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
             Value<bool> isArchived = const Value.absent(),
-            Value<String> createdBy = const Value.absent(),
+            Value<String?> createdBy = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -6229,14 +6808,14 @@ class $$LocalMinutesTableTableManager extends RootTableManager<
             required String id,
             Value<String?> serverId = const Value.absent(),
             required String projectId,
-            required String rootUuid,
+            Value<String?> rootUuid = const Value.absent(),
             Value<String?> parentId = const Value.absent(),
             Value<int> version = const Value.absent(),
             Value<bool> isCurrent = const Value.absent(),
             required String topic,
             Value<bool> isFinished = const Value.absent(),
             Value<bool> isArchived = const Value.absent(),
-            required String createdBy,
+            Value<String?> createdBy = const Value.absent(),
             required DateTime createdAt,
             Value<int?> syncSeq = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -6636,6 +7215,269 @@ typedef $$LocalMinuteParticipantsTableProcessedTableManager
         ),
         LocalMinuteParticipant,
         PrefetchHooks Function()>;
+typedef $$LocalSyncMutationsTableCreateCompanionBuilder
+    = LocalSyncMutationsCompanion Function({
+  Value<int> id,
+  required String clientUuid,
+  required String entityType,
+  required String idempotencyKey,
+  required String payloadJson,
+  Value<String> status,
+  Value<String?> serverId,
+  Value<String?> errorMessage,
+  Value<int> attemptCount,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+});
+typedef $$LocalSyncMutationsTableUpdateCompanionBuilder
+    = LocalSyncMutationsCompanion Function({
+  Value<int> id,
+  Value<String> clientUuid,
+  Value<String> entityType,
+  Value<String> idempotencyKey,
+  Value<String> payloadJson,
+  Value<String> status,
+  Value<String?> serverId,
+  Value<String?> errorMessage,
+  Value<int> attemptCount,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+
+class $$LocalSyncMutationsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalSyncMutationsTable> {
+  $$LocalSyncMutationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get clientUuid => $composableBuilder(
+      column: $table.clientUuid, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+      column: $table.entityType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+      column: $table.idempotencyKey,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get serverId => $composableBuilder(
+      column: $table.serverId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get errorMessage => $composableBuilder(
+      column: $table.errorMessage, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get attemptCount => $composableBuilder(
+      column: $table.attemptCount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$LocalSyncMutationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalSyncMutationsTable> {
+  $$LocalSyncMutationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get clientUuid => $composableBuilder(
+      column: $table.clientUuid, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+      column: $table.entityType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+      column: $table.idempotencyKey,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(
+      column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get serverId => $composableBuilder(
+      column: $table.serverId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get errorMessage => $composableBuilder(
+      column: $table.errorMessage,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get attemptCount => $composableBuilder(
+      column: $table.attemptCount,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$LocalSyncMutationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalSyncMutationsTable> {
+  $$LocalSyncMutationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get clientUuid => $composableBuilder(
+      column: $table.clientUuid, builder: (column) => column);
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+      column: $table.entityType, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+      column: $table.idempotencyKey, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => column);
+
+  GeneratedColumn<String> get errorMessage => $composableBuilder(
+      column: $table.errorMessage, builder: (column) => column);
+
+  GeneratedColumn<int> get attemptCount => $composableBuilder(
+      column: $table.attemptCount, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$LocalSyncMutationsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $LocalSyncMutationsTable,
+    LocalSyncMutation,
+    $$LocalSyncMutationsTableFilterComposer,
+    $$LocalSyncMutationsTableOrderingComposer,
+    $$LocalSyncMutationsTableAnnotationComposer,
+    $$LocalSyncMutationsTableCreateCompanionBuilder,
+    $$LocalSyncMutationsTableUpdateCompanionBuilder,
+    (
+      LocalSyncMutation,
+      BaseReferences<_$AppDatabase, $LocalSyncMutationsTable, LocalSyncMutation>
+    ),
+    LocalSyncMutation,
+    PrefetchHooks Function()> {
+  $$LocalSyncMutationsTableTableManager(
+      _$AppDatabase db, $LocalSyncMutationsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalSyncMutationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalSyncMutationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalSyncMutationsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> clientUuid = const Value.absent(),
+            Value<String> entityType = const Value.absent(),
+            Value<String> idempotencyKey = const Value.absent(),
+            Value<String> payloadJson = const Value.absent(),
+            Value<String> status = const Value.absent(),
+            Value<String?> serverId = const Value.absent(),
+            Value<String?> errorMessage = const Value.absent(),
+            Value<int> attemptCount = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              LocalSyncMutationsCompanion(
+            id: id,
+            clientUuid: clientUuid,
+            entityType: entityType,
+            idempotencyKey: idempotencyKey,
+            payloadJson: payloadJson,
+            status: status,
+            serverId: serverId,
+            errorMessage: errorMessage,
+            attemptCount: attemptCount,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String clientUuid,
+            required String entityType,
+            required String idempotencyKey,
+            required String payloadJson,
+            Value<String> status = const Value.absent(),
+            Value<String?> serverId = const Value.absent(),
+            Value<String?> errorMessage = const Value.absent(),
+            Value<int> attemptCount = const Value.absent(),
+            required DateTime createdAt,
+            required DateTime updatedAt,
+          }) =>
+              LocalSyncMutationsCompanion.insert(
+            id: id,
+            clientUuid: clientUuid,
+            entityType: entityType,
+            idempotencyKey: idempotencyKey,
+            payloadJson: payloadJson,
+            status: status,
+            serverId: serverId,
+            errorMessage: errorMessage,
+            attemptCount: attemptCount,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$LocalSyncMutationsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $LocalSyncMutationsTable,
+    LocalSyncMutation,
+    $$LocalSyncMutationsTableFilterComposer,
+    $$LocalSyncMutationsTableOrderingComposer,
+    $$LocalSyncMutationsTableAnnotationComposer,
+    $$LocalSyncMutationsTableCreateCompanionBuilder,
+    $$LocalSyncMutationsTableUpdateCompanionBuilder,
+    (
+      LocalSyncMutation,
+      BaseReferences<_$AppDatabase, $LocalSyncMutationsTable, LocalSyncMutation>
+    ),
+    LocalSyncMutation,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6657,4 +7499,6 @@ class $AppDatabaseManager {
   $$LocalMinuteParticipantsTableTableManager get localMinuteParticipants =>
       $$LocalMinuteParticipantsTableTableManager(
           _db, _db.localMinuteParticipants);
+  $$LocalSyncMutationsTableTableManager get localSyncMutations =>
+      $$LocalSyncMutationsTableTableManager(_db, _db.localSyncMutations);
 }
