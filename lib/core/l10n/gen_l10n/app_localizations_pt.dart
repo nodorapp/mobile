@@ -318,4 +318,61 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get documentSaveButton => 'Salvar';
+
+  @override
+  String get ticketsTitle => 'Chamados de suporte';
+
+  @override
+  String get ticketsEmpty => 'Ainda não há chamados — toque em + para abrir um';
+
+  @override
+  String get ticketClosedBadge => 'Encerrado';
+
+  @override
+  String get ticketCreateTitle => 'Novo chamado';
+
+  @override
+  String get ticketTitleLabel => 'Título';
+
+  @override
+  String get ticketCreateCancel => 'Cancelar';
+
+  @override
+  String get ticketCreateConfirm => 'Criar';
+
+  @override
+  String get ticketMessagesEmpty => 'Ainda não há mensagens';
+
+  @override
+  String get ticketMessageHint => 'Escreva uma mensagem…';
+
+  @override
+  String get ticketTakePhoto => 'Tirar foto';
+
+  @override
+  String get ticketChooseFromGallery => 'Escolher da galeria';
+
+  @override
+  String ticketAttachmentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anexos',
+      one: '1 anexo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticketCloseConfirmTitle => 'Encerrar chamado?';
+
+  @override
+  String get ticketCloseConfirmMessage =>
+      'Você não poderá enviar novas mensagens nele depois.';
+
+  @override
+  String get ticketCloseCancel => 'Cancelar';
+
+  @override
+  String get ticketCloseConfirm => 'Encerrar';
 }

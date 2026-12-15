@@ -6,3 +6,4 @@ export 'minutes/minutes.dart';
 export 'observations/observations.dart';
 export 'organizations/organizations.dart';
 export 'projects/projects.dart';
+export 'tickets/tickets.dart';

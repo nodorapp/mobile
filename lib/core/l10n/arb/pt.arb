@@ -97,5 +97,21 @@
     "documentCategoryTechnical": "Técnico",
     "documentCategoryAdministrative": "Administrativo",
     "documentCategoryOther": "Outro",
-    "documentSaveButton": "Salvar"
+    "documentSaveButton": "Salvar",
+    "ticketsTitle": "Chamados de suporte",
+    "ticketsEmpty": "Ainda não há chamados — toque em + para abrir um",
+    "ticketClosedBadge": "Encerrado",
+    "ticketCreateTitle": "Novo chamado",
+    "ticketTitleLabel": "Título",
+    "ticketCreateCancel": "Cancelar",
+    "ticketCreateConfirm": "Criar",
+    "ticketMessagesEmpty": "Ainda não há mensagens",
+    "ticketMessageHint": "Escreva uma mensagem…",
+    "ticketTakePhoto": "Tirar foto",
+    "ticketChooseFromGallery": "Escolher da galeria",
+    "ticketAttachmentsCount": "{count, plural, one {1 anexo} other {{count} anexos}}",
+    "ticketCloseConfirmTitle": "Encerrar chamado?",
+    "ticketCloseConfirmMessage": "Você não poderá enviar novas mensagens nele depois.",
+    "ticketCloseCancel": "Cancelar",
+    "ticketCloseConfirm": "Encerrar"
 }

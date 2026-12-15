@@ -401,5 +401,74 @@
     "documentSaveButton": "Save",
     "@documentSaveButton": {
         "description": "Label on the document form's submit button"
+    },
+    "ticketsTitle": "Support tickets",
+    "@ticketsTitle": {
+        "description": "Title of the tickets list screen, and the button on the home screen that opens it"
+    },
+    "ticketsEmpty": "No tickets yet — tap + to open one",
+    "@ticketsEmpty": {
+        "description": "Shown on the tickets screen when the organization has no tickets"
+    },
+    "ticketClosedBadge": "Closed",
+    "@ticketClosedBadge": {
+        "description": "Shown next to a closed ticket in the list"
+    },
+    "ticketCreateTitle": "New ticket",
+    "@ticketCreateTitle": {
+        "description": "Title of the ticket creation dialog"
+    },
+    "ticketTitleLabel": "Title",
+    "@ticketTitleLabel": {
+        "description": "Label on the ticket title field"
+    },
+    "ticketCreateCancel": "Cancel",
+    "@ticketCreateCancel": {
+        "description": "Cancel button on the ticket creation dialog"
+    },
+    "ticketCreateConfirm": "Create",
+    "@ticketCreateConfirm": {
+        "description": "Confirm button on the ticket creation dialog"
+    },
+    "ticketMessagesEmpty": "No messages yet",
+    "@ticketMessagesEmpty": {
+        "description": "Shown on the ticket detail screen when the thread has no messages"
+    },
+    "ticketMessageHint": "Write a message…",
+    "@ticketMessageHint": {
+        "description": "Hint text on the ticket message composer"
+    },
+    "ticketTakePhoto": "Take photo",
+    "@ticketTakePhoto": {
+        "description": "Option to take a photo to attach to a ticket message"
+    },
+    "ticketChooseFromGallery": "Choose from gallery",
+    "@ticketChooseFromGallery": {
+        "description": "Option to pick a gallery photo to attach to a ticket message"
+    },
+    "ticketAttachmentsCount": "{count, plural, one {1 attachment} other {{count} attachments}}",
+    "@ticketAttachmentsCount": {
+        "description": "Count of attachments on a ticket message",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ticketCloseConfirmTitle": "Close ticket?",
+    "@ticketCloseConfirmTitle": {
+        "description": "Title of the close-ticket confirmation dialog"
+    },
+    "ticketCloseConfirmMessage": "You won't be able to send new messages on it afterward.",
+    "@ticketCloseConfirmMessage": {
+        "description": "Body of the close-ticket confirmation dialog"
+    },
+    "ticketCloseCancel": "Cancel",
+    "@ticketCloseCancel": {
+        "description": "Cancel button on the close-ticket dialog"
+    },
+    "ticketCloseConfirm": "Close",
+    "@ticketCloseConfirm": {
+        "description": "Confirm button on the close-ticket dialog, and the button that opens it"
     }
 }

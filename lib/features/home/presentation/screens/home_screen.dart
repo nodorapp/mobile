@@ -56,14 +56,28 @@ class HomeScreen extends StatelessWidget {
                     final organizationId = activeOrgState.whenOrNull(
                       loaded: (organizationId) => organizationId,
                     );
-                    return OutlinedButton(
-                      onPressed: organizationId == null
-                          ? null
-                          : () => context.push(
-                                AppRoutes.projects,
-                                extra: organizationId,
-                              ),
-                      child: Text(context.l10n.projectsTitle),
+                    return Column(
+                      children: [
+                        OutlinedButton(
+                          onPressed: organizationId == null
+                              ? null
+                              : () => context.push(
+                                    AppRoutes.projects,
+                                    extra: organizationId,
+                                  ),
+                          child: Text(context.l10n.projectsTitle),
+                        ),
+                        const SizedBox(height: 8),
+                        OutlinedButton(
+                          onPressed: organizationId == null
+                              ? null
+                              : () => context.push(
+                                    AppRoutes.tickets,
+                                    extra: organizationId,
+                                  ),
+                          child: Text(context.l10n.ticketsTitle),
+                        ),
+                      ],
                     );
                   },
                 ),

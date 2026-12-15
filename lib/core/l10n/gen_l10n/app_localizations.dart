@@ -684,6 +684,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get documentSaveButton;
+
+  /// Title of the tickets list screen, and the button on the home screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Support tickets'**
+  String get ticketsTitle;
+
+  /// Shown on the tickets screen when the organization has no tickets
+  ///
+  /// In en, this message translates to:
+  /// **'No tickets yet — tap + to open one'**
+  String get ticketsEmpty;
+
+  /// Shown next to a closed ticket in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get ticketClosedBadge;
+
+  /// Title of the ticket creation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'New ticket'**
+  String get ticketCreateTitle;
+
+  /// Label on the ticket title field
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get ticketTitleLabel;
+
+  /// Cancel button on the ticket creation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get ticketCreateCancel;
+
+  /// Confirm button on the ticket creation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get ticketCreateConfirm;
+
+  /// Shown on the ticket detail screen when the thread has no messages
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get ticketMessagesEmpty;
+
+  /// Hint text on the ticket message composer
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get ticketMessageHint;
+
+  /// Option to take a photo to attach to a ticket message
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get ticketTakePhoto;
+
+  /// Option to pick a gallery photo to attach to a ticket message
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get ticketChooseFromGallery;
+
+  /// Count of attachments on a ticket message
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one {1 attachment} other {{count} attachments}}'**
+  String ticketAttachmentsCount(int count);
+
+  /// Title of the close-ticket confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Close ticket?'**
+  String get ticketCloseConfirmTitle;
+
+  /// Body of the close-ticket confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t be able to send new messages on it afterward.'**
+  String get ticketCloseConfirmMessage;
+
+  /// Cancel button on the close-ticket dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get ticketCloseCancel;
+
+  /// Confirm button on the close-ticket dialog, and the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get ticketCloseConfirm;
 }
 
 class _AppLocalizationsDelegate

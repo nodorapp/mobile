@@ -108,6 +108,17 @@ import 'package:nodorap/features/projects/presentation/cubit/project_members_cub
     as _i155;
 import 'package:nodorap/features/projects/presentation/cubit/projects_list_cubit.dart'
     as _i782;
+import 'package:nodorap/features/tickets/data/datasources/tickets_remote_datasource.dart'
+    as _i89;
+import 'package:nodorap/features/tickets/data/repositories/tickets_repository_impl.dart'
+    as _i642;
+import 'package:nodorap/features/tickets/domain/domain.dart' as _i16;
+import 'package:nodorap/features/tickets/presentation/cubit/ticket_detail_cubit.dart'
+    as _i943;
+import 'package:nodorap/features/tickets/presentation/cubit/ticket_form_cubit.dart'
+    as _i748;
+import 'package:nodorap/features/tickets/presentation/cubit/tickets_list_cubit.dart'
+    as _i948;
 import 'package:package_info_plus/package_info_plus.dart' as _i655;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -153,6 +164,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i355.ProfileRemoteDatasource());
     gh.lazySingleton<_i981.ProjectsRemoteDatasource>(
         () => _i981.ProjectsRemoteDatasource());
+    gh.lazySingleton<_i89.TicketsRemoteDatasource>(
+        () => _i89.TicketsRemoteDatasource());
     gh.lazySingleton<_i612.INetworkService>(() => _i612.NetworkServiceImpl());
     gh.lazySingleton<_i599.Flavor>(
       () => _i599.Staging(),
@@ -175,6 +188,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i702.AppInfoHelper(gh<_i655.PackageInfo>()));
     gh.lazySingleton<_i909.AuthNotifier>(
         () => _i909.AuthNotifier(gh<_i703.SecureStorageService>()));
+    gh.lazySingleton<_i16.TicketsRepository>(
+        () => _i642.TicketsRepositoryImpl(gh<_i89.TicketsRemoteDatasource>()));
     gh.lazySingleton<_i599.Flavor>(
       () => _i599.Development(),
       registerFor: {_development},
@@ -202,6 +217,12 @@ extension GetItInjectableX on _i174.GetIt {
               gh<_i956.SyncEngine>(),
               gh<_i981.ProjectsRemoteDatasource>(),
             ));
+    gh.lazySingleton<_i943.TicketDetailCubit>(
+        () => _i943.TicketDetailCubit(gh<_i16.TicketsRepository>()));
+    gh.lazySingleton<_i748.TicketFormCubit>(
+        () => _i748.TicketFormCubit(gh<_i16.TicketsRepository>()));
+    gh.lazySingleton<_i948.TicketsListCubit>(
+        () => _i948.TicketsListCubit(gh<_i16.TicketsRepository>()));
     gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
           gh<_i516.ProfileRepository>(),
           gh<_i956.AuthNotifier>(),

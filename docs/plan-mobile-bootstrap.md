@@ -381,8 +381,38 @@ Orden sugerido (de menor a mayor dependencia entre sí):
 
 ## Fase 6 — Tickets de soporte
 
-- [ ] Listado + creación + mensajes, con adjuntos reusando el mismo flujo presigned
+- [x] Listado + creación + mensajes, con adjuntos reusando el mismo flujo presigned
       (`owner_type='ticket_message'` del lado backend).
+  - **Primer módulo totalmente REST-only del bootstrap**: `tickets` no tiene entrada en
+    `api/internal/sync/domain.go`'s `EntityType*` (confirmado leyendo esa lista completa) — ni
+    crear un ticket, ni un mensaje, ni un adjunto pasa por `SyncEngine`. Es el límite del propio
+    alcance de ADR-0031 (el comentario de `tickets.Service` dice que el módulo es anterior a
+    cualquier ADR de soporte), no un recorte de esta fase: por eso no hay tabla Drift ni
+    repositorio offline-first para esta feature — todo exige conexión, a diferencia de Fase 5
+    entera.
+  - **Alcance de organización, no de proyecto**: a diferencia de `observations`/`checklists`/
+    `minutes`/`documents` (todas bajo un `Project`), los tickets cuelgan de una organización
+    (`POST /organizations/{id}/tickets`), así que el entrypoint vive en `HomeScreen` junto al
+    botón de "Projects", reusando `ActiveOrgCubit` para el `organizationId` en vez de pasar un
+    `Project`.
+  - **Los adjuntos de un mensaje sí se pueden ver** (a diferencia del gap de `documents`):
+    `GET /ticket-messages/{messageId}/media` expone el `id` de cada adjunto, así que
+    `GET /ticket-media/{mediaId}/download-url` sí funciona — confirmado leyendo
+    `attachmentResponse` en `api/internal/tickets/http/handlers.go`. No hay un solo endpoint para
+    "todos los adjuntos del ticket"; solo por mensaje, así que `TicketDetailCubit.load` pide los
+    adjuntos de cada mensaje por separado tras cargar la lista de mensajes.
+  - **Un mensaje debe existir antes de poder adjuntarle algo** (mismo patrón que
+    `RequestObservationMediaUpload`): el flujo de la pantalla de detalle es enviar el texto
+    primero, y solo entonces aparece el botón de adjuntar en esa fila. Fotos vía `image_picker`
+    (cámara/galería), mismo widget que `observations`, no `file_picker`.
+  - Entrypoint: botón "Support tickets" en `HomeScreen`, rutas `/tickets`, `/tickets/detail`.
+  - Verificado con 7 tests nuevos (`test/features/tickets/tickets_cubits_test.dart`):
+    `TicketsListCubit` carga y falla, `TicketFormCubit.createTicket` llega a éxito con el ticket
+    creado, `TicketDetailCubit.load` reparte una consulta de adjuntos por mensaje, `sendMessage`
+    recarga el hilo al tener éxito, `attachMedia` reenvía el id del mensaje correcto y refresca
+    solo esa fila, y `closeTicket` propaga una falla del repositorio. `flutter analyze`
+    (0 errores) y `flutter test` (50/50) en verde; build APK de desarrollo verificado. Sin
+    cambios en `api/`.
 
 ## Fase 7 — Billing (sin RevenueCat)
 
