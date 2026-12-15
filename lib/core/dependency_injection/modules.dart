@@ -93,24 +93,28 @@ class TokenInterceptor extends Interceptor {
 /// is really over and the user is logged out locally so the router sends
 /// them back to `/login`.
 ///
+/// This hooks [onResponse], not [onError]: [Dio]'s own `validateStatus`
+/// (above) accepts any status up to 500 as a normal response, so a 401
+/// never becomes a [DioException] in the first place — an earlier version
+/// of this class hooked `onError` and, as a result, never actually ran.
+///
 /// The refresh call is made on a bare [Dio] with no interceptors of its
 /// own, to avoid recursing back into this interceptor.
 class TokenRefreshInterceptor extends Interceptor {
   Future<String>? _refreshing;
 
   @override
-  Future<void> onError(
-    DioException err,
-    ErrorInterceptorHandler handler,
+  Future<void> onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
   ) async {
-    final response = err.response;
-    final options = err.requestOptions;
+    final options = response.requestOptions;
 
     final isRetry = options.extra['retriedAfterRefresh'] == true;
     final isUnauthenticatedRoute = _unauthenticatedPaths.contains(options.path);
 
-    if (response?.statusCode != 401 || isRetry || isUnauthenticatedRoute) {
-      return handler.next(err);
+    if (response.statusCode != 401 || isRetry || isUnauthenticatedRoute) {
+      return handler.next(response);
     }
 
     final String newAccessToken;
@@ -120,7 +124,7 @@ class TokenRefreshInterceptor extends Interceptor {
       _refreshing = null;
       // The refresh token itself was rejected — the session is over.
       await getIt<AuthNotifier>().logout();
-      return handler.next(err);
+      return handler.next(response);
     }
     _refreshing = null;
 
@@ -128,11 +132,13 @@ class TokenRefreshInterceptor extends Interceptor {
       options.extra['retriedAfterRefresh'] = true;
       options.headers['Authorization'] = 'Bearer $newAccessToken';
       final retried = await getIt<Dio>().fetch<dynamic>(options);
-      return handler.resolve(retried);
+      return handler.next(retried);
     } on DioException catch (retryError) {
       // The new access token worked; whatever failed now is unrelated to
       // auth, so surface that failure instead of the original 401.
-      return handler.next(retryError);
+      final errorResponse = retryError.response;
+      if (errorResponse != null) return handler.next(errorResponse);
+      return handler.reject(retryError);
     }
   }
 

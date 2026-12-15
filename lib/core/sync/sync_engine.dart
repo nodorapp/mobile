@@ -408,18 +408,25 @@ class SyncEngine {
 
   Future<void> _pull() async {
     var cursor = _prefs.lastSyncCursor;
-    while (true) {
-      final raw = await _remote.pull(cursor: cursor, limit: _pullPageLimit);
-      final entities =
-          (raw['entities'] as List? ?? const []).cast<Map<String, dynamic>>();
-      for (final entity in entities) {
-        await _applyPulledEntity(entity);
-      }
+    try {
+      while (true) {
+        final raw = await _remote.pull(cursor: cursor, limit: _pullPageLimit);
+        final entities =
+            (raw['entities'] as List? ?? const []).cast<Map<String, dynamic>>();
+        for (final entity in entities) {
+          await _applyPulledEntity(entity);
+        }
 
-      final nextCursor = (raw['next_cursor'] as num).toInt();
-      _prefs.lastSyncCursor = nextCursor;
-      if (entities.length < _pullPageLimit || nextCursor == cursor) break;
-      cursor = nextCursor;
+        final nextCursor = (raw['next_cursor'] as num).toInt();
+        _prefs.lastSyncCursor = nextCursor;
+        if (entities.length < _pullPageLimit || nextCursor == cursor) break;
+        cursor = nextCursor;
+      }
+    } catch (_) {
+      // Couldn't reach the server, or the session died mid-pull (e.g. the
+      // refresh token itself was rejected) — leave the cursor where it
+      // is and let the next trigger pick pulling back up from there,
+      // same as a failed push leaves its mutations pending.
     }
   }
 
