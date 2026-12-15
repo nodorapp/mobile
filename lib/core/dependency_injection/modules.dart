@@ -24,6 +24,9 @@ abstract class Modules {
   Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 
   @lazySingleton
+  AppDatabase get appDatabase => AppDatabase();
+
+  @lazySingleton
   FlutterSecureStorage get secureStorage => const FlutterSecureStorage(
         aOptions: AndroidOptions(encryptedSharedPreferences: true),
         iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),

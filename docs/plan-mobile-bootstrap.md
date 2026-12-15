@@ -94,11 +94,45 @@ hardcodeado en español.
 
 ## Fase 3 — Base local (`drift`)
 
-- [ ] Esquema `drift` para las 5 entidades que ADR-0031 define como sincronizables offline:
+- [x] Esquema `drift` para las 5 entidades que ADR-0031 define como sincronizables offline:
       `projects`, `observations`, `documents` (solo metadata), `checklists` (+ items),
       `minutes`. Diseño informado por el del app viejo, pero revisado contra el schema real de
       Postgres (no asumir 1:1).
-  - [ ] migraciones `drift` desde `schemaVersion` 1 (no arrastrar la versión 10 del app viejo).
+  - [x] migraciones `drift` desde `schemaVersion` 1 (no arrastrar la versión 10 del app viejo).
+  - `lib/core/local_database/` (nuevo): 8 tablas — `LocalProjects`, `LocalObservations`,
+    `LocalDocuments`, `LocalChecklists` + `LocalChecklistItems`, `LocalMinutes` +
+    `LocalMinutePoints` + `LocalMinuteParticipants` — una por cada aggregate que ADR-0031 marca
+    como sincronizable (checklists agrupa sus items, minutes sus points/participants).
+    Columnas revisadas directamente contra `internal/migrations/*.sql` de `nodorapp/api` (no
+    copiadas del app viejo a ciegas): cada fila tiene `id` (UUID generado por el cliente al
+    crearla, identidad local permanente) y `serverId` (null hasta el primer sync) por
+    separado — nunca se reemplaza el id local al sincronizar, siguiendo el mismo patrón
+    `ClientUUID`/`ServerID` que ya usa el protocolo del backend (ADR-0003/0031). `documents`
+    suma `mediaAssetId`/`localFilePath`, sin columna equivalente en Postgres — necesarios solo
+    en el cliente para recordar qué archivo local falta subir vía el flujo presigned (fuera de
+    scope del sync en sí, por diseño de ADR-0031).
+  - **Gap real encontrado y cerrado en `nodorapp/api` al diseñar `LocalChecklistItems`**: el
+    adapter de sync (`cmd/api/main.go`'s `checklistsSyncAdapter.CreateChecklist`) descartaba los
+    items que el backend sí sembraba desde el template (`checklists.Service.CreateChecklist`
+    devuelve `(Checklist, []ChecklistItem, error)`, pero el puerto `sync.ChecklistCreator` solo
+    exponía el id del checklist) — sin esto, un checklist creado 100% offline no tenía forma de
+    aprender los ids de sus items para poder rellenarlos (`FillChecklistItem`'s `item_id`, a
+    diferencia de toda otra referencia de entidad en el protocolo, nunca se resuelve vía
+    `ClientUUID`), a pesar de que ADR-0031 incluye explícitamente "filling/finishing items" en
+    el alcance offline. Se agregó `sync.MutationResult.Items []ChecklistItemResult` para que el
+    resultado de una mutación `"checklist"` devuelva los items sembrados (id, concept,
+    checklist_template_item_id). `go build`/`go vet`/`go test ./...` en verde, incluye test
+    nuevo cubriendo el round-trip de items.
+  - Se agregaron `path_provider`/`path`/`meta` a `pubspec.yaml` (requeridos por `drift` para
+    abrir el archivo SQLite vía `NativeDatabase`, ninguno estaba ya declarado). `AppDatabase` se
+    registra como `@lazySingleton` en `modules.dart`. Verificado con un test de humo (insertar y
+    leer una fila real contra `NativeDatabase.memory()`, luego removido — no se deja como test
+    permanente porque cubrir el esquema entero no es el objetivo de esta fase, eso vendrá con
+    cada feature en la Fase 5) y con `flutter build apk --flavor development --debug` real.
+  - **Explícitamente diferido, no resuelto aquí**: la cache local de solo-lectura de
+    `checklist_templates`/`checklist_template_items` (necesaria para que un checklist offline
+    muestre el template antes de llenarlo) no es una de las 5 entidades sincronizables de
+    ADR-0031 — queda para cuando la Fase 5 construya el feature real de `checklists`.
 
 ## Fase 4 — Motor de sync
 

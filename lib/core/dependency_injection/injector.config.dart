@@ -68,6 +68,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => modules.prefs,
       preResolve: true,
     );
+    gh.lazySingleton<_i956.AppDatabase>(() => modules.appDatabase);
     gh.lazySingleton<_i558.FlutterSecureStorage>(() => modules.secureStorage);
     gh.lazySingleton<_i361.Dio>(() => modules.dio);
     gh.lazySingleton<_i300.AuthRemoteDatasource>(
