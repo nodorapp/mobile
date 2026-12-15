@@ -1,4 +1,9 @@
 {
     "@@locale": "es",
-    "helloWorld": "Hola mundo"
+    "helloWorld": "Hola mundo",
+    "loginWelcomeTitle": "Bienvenido",
+    "loginSignInWithGoogle": "Iniciar sesión con Google",
+    "homeSignedIn": "Sesión iniciada",
+    "homeSignedInAs": "Sesión iniciada como {email}",
+    "homeSignOut": "Cerrar sesión"
 }

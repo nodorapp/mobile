@@ -102,6 +102,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hello World'**
   String get helloWorld;
+
+  /// Headline on the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get loginWelcomeTitle;
+
+  /// Label on the Google sign-in button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get loginSignInWithGoogle;
+
+  /// Shown on the home screen when the signed-in user has no email to display
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get homeSignedIn;
+
+  /// Shown on the home screen with the signed-in user's email
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String homeSignedInAs(String email);
+
+  /// Label on the sign-out button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get homeSignOut;
 }
 
 class _AppLocalizationsDelegate

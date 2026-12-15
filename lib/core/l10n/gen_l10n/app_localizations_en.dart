@@ -10,4 +10,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helloWorld => 'Hello World';
+
+  @override
+  String get loginWelcomeTitle => 'Welcome';
+
+  @override
+  String get loginSignInWithGoogle => 'Sign in with Google';
+
+  @override
+  String get homeSignedIn => 'Signed in';
+
+  @override
+  String homeSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get homeSignOut => 'Sign out';
 }

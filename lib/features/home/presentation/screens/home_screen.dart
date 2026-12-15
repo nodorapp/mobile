@@ -27,22 +27,15 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Text(
                   signedInEmail == null
-                      ? 'Signed in'
-                      : 'Signed in as $signedInEmail',
+                      ? context.l10n.homeSignedIn
+                      : context.l10n.homeSignedInAs(signedInEmail),
                   style: context.titleMedium,
                 ),
                 const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: isLoggingOut
-                      ? null
-                      : () => getIt<AuthCubit>().logout(),
-                  child: isLoggingOut
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Sign out'),
+                AppPrimaryButton(
+                  label: context.l10n.homeSignOut,
+                  isLoading: isLoggingOut,
+                  onPressed: () => getIt<AuthCubit>().logout(),
                 ),
               ],
             );

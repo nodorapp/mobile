@@ -35,23 +35,16 @@ class LoginScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Welcome',
+                    context.l10n.loginWelcomeTitle,
                     style: context.headlineLarge,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 48),
-                  ElevatedButton.icon(
-                    onPressed: isLoading
-                        ? null
-                        : () => getIt<AuthCubit>().signInWithGoogle(),
-                    icon: isLoading
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.login),
-                    label: const Text('Sign in with Google'),
+                  AppPrimaryButton(
+                    label: context.l10n.loginSignInWithGoogle,
+                    icon: Icons.login,
+                    isLoading: isLoading,
+                    onPressed: () => getIt<AuthCubit>().signInWithGoogle(),
                   ),
                 ],
               );

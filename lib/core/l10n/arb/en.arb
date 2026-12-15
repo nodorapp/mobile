@@ -3,5 +3,30 @@
     "helloWorld": "Hello World",
     "@helloWorld": {
         "description": "The ubiquitous hello world example"
+    },
+    "loginWelcomeTitle": "Welcome",
+    "@loginWelcomeTitle": {
+        "description": "Headline on the login screen"
+    },
+    "loginSignInWithGoogle": "Sign in with Google",
+    "@loginSignInWithGoogle": {
+        "description": "Label on the Google sign-in button"
+    },
+    "homeSignedIn": "Signed in",
+    "@homeSignedIn": {
+        "description": "Shown on the home screen when the signed-in user has no email to display"
+    },
+    "homeSignedInAs": "Signed in as {email}",
+    "@homeSignedInAs": {
+        "description": "Shown on the home screen with the signed-in user's email",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "homeSignOut": "Sign out",
+    "@homeSignOut": {
+        "description": "Label on the sign-out button"
     }
 }
