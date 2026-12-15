@@ -847,6 +847,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Annual ({price}/yr)'**
   String billingAnnualOption(String price);
+
+  /// AppBar title on the 404/unknown-route screen
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get routeNotFoundTitle;
+
+  /// Fallback body text on the 404/unknown-route screen when there's no more specific error
+  ///
+  /// In en, this message translates to:
+  /// **'404 – route not found'**
+  String get routeNotFoundMessage;
 }
 
 class _AppLocalizationsDelegate

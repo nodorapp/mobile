@@ -466,13 +466,56 @@ Orden sugerido (de menor a mayor dependencia entre sí):
 
 ## Fase 8 — Pulido y verificación
 
-- [ ] `l10n` completo en ambos idiomas desde el día uno (no repetir el bug del app viejo de
+- [x] `l10n` completo en ambos idiomas desde el día uno (no repetir el bug del app viejo de
       strings hardcodeados en español pese a tener `en.arb`).
-- [ ] Tests: al menos un test de widget/bloc por feature nuevo (el brick ya trae 3 smoke tests
+  - Auditoría completa: `en.arb`/`es.arb`/`pt.arb` tienen exactamente las mismas 127 claves (sin
+    faltantes cruzados, verificado programáticamente comparando los tres sets de claves). Barrido
+    de todo `lib/` buscando `Text('...')`/`Text("...")` fuera de `context.l10n.*`: solo aparecían
+    casos legítimos (el nombre de marca "Nodorap", un em dash de placeholder, interpolaciones de
+    datos del propio backend) salvo uno real — `_ErrorScreen` (pantalla 404 del router) tenía
+    "Page not found" y "404 – route not found" hardcodeados en inglés sin pasar por `l10n` en
+    absoluto. Corregido con dos claves nuevas (`routeNotFoundTitle`/`routeNotFoundMessage`) en
+    los tres idiomas. Un segundo barrido buscando acentos/ñ directamente en `.dart` (el patrón
+    exacto del bug del app viejo: texto en español cableado en el widget en vez de en el
+    recurso) no encontró ningún caso — los únicos matches eran comentarios `///` en inglés que
+    casualmente citan frases en español del propio `docs/report.md` ("reintentos sin límite").
+- [x] Tests: al menos un test de widget/bloc por feature nuevo (el brick ya trae 3 smoke tests
       de referencia); tests de integración del motor de sync contra un backend de verdad en
       modo dev (igual que el backend probó contra Postgres/Redis/Stripe reales, no solo mocks).
+  - Cobertura por feature confirmada: cada carpeta de `lib/features/` tiene su propio
+    `test/features/<feature>/*_test.dart` excepto `auth` y `home`, cubiertas por los 3 smoke
+    tests del propio brick en `test/widget_test.dart` (login con Google, spinner de login,
+    sign-out) — ninguna feature quedó sin al menos un test.
+  - **Test de integración real agregado** (`test/integration/sync_engine_integration_test.dart`):
+    usa el `SyncEngine` real (no un doble de prueba) contra un backend real corriendo en modo dev
+    (`docker compose up` de Postgres/Redis + `go run ./cmd/api`, que ya estaban arriba al
+    escribir esto) — crea una organización real vía `POST /organizations`, encola una mutación
+    de `project` real, llama `triggerSync()` de verdad contra `POST /sync/push`, y verifica que
+    la fila local recibe un `serverId` real; un segundo caso simula un segundo dispositivo
+    haciendo pull de lo que el primero empujó. Confirmado que compila y se salta limpiamente sin
+    la credencial (56/56 tests siguen en verde, con estos 2 como skip, no fail).
+  - **No se pudo correr contra el backend de verdad en esta sesión**: necesita un ID token real
+    de Firebase para `POST /auth/login`, y el método usado por `api/cmd/devtools/testlogin`
+    (email/password contra la Identity Toolkit REST API) devuelve `OPERATION_NOT_ALLOWED` — ese
+    proveedor está deshabilitado en el proyecto de Firebase. Al preguntarle al usuario, confirmó
+    que la autenticación va a seguir siendo solo Google por ahora, así que habilitar
+    email/password solo para este test no es el camino correcto. Minting headless de un token
+    real sin ese proveedor requeriría un devtool nuevo basado en el Admin SDK de Firebase
+    (`CreateCustomToken` + `signInWithCustomToken`, que funciona sin importar qué proveedores de
+    sign-in estén habilitados) — no se construyó, queda fuera de este bootstrap. El test queda
+    listo y verificado (compila, se salta correctamente), documentado con instrucciones exactas
+    de cómo correrlo en el día que exista ese devtool o un token obtenido manualmente.
 - [ ] Smoke test manual end-to-end: login → crear proyecto → trabajar offline → reconectar →
       confirmar sync → verificar en el backend real.
+  - **Pendiente de ejecución manual por el usuario** — por su propia naturaleza (login real con
+    una cuenta de Google real, en un dispositivo o emulador real) no es algo que se pueda marcar
+    como hecho desde este entorno. Pasos sugeridos: 1) `cd api && docker compose up -d && make
+    migrate-up && make run`; 2) correr `fvm flutter run --flavor development -t
+    lib/main_development.dart` en un emulador/dispositivo; 3) iniciar sesión con Google; 4) crear
+    un proyecto; 5) activar modo avión y seguir trabajando (checklist, observación, etc.); 6)
+    desactivar modo avión y confirmar que `SyncEngine` sincroniza solo; 7) verificar en Postgres
+    (`psql $DATABASE_URL` o un cliente de DB) que el proyecto y sus hijos existen con los datos
+    correctos.
 
 ## Diferido (explícitamente fuera de este bootstrap)
 

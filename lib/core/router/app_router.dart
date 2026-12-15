@@ -320,9 +320,9 @@ class _ErrorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Page not found')),
+      appBar: AppBar(title: Text(context.l10n.routeNotFoundTitle)),
       body: Center(
-        child: Text(error?.toString() ?? '404 – route not found'),
+        child: Text(error?.toString() ?? context.l10n.routeNotFoundMessage),
       ),
     );
   }

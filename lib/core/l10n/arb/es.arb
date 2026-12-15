@@ -124,5 +124,7 @@
     "billingUpgradeButton": "Mejorar",
     "billingChooseCycleTitle": "Elige un ciclo de facturación",
     "billingMonthlyOption": "Mensual ({price}/mes)",
-    "billingAnnualOption": "Anual ({price}/año)"
+    "billingAnnualOption": "Anual ({price}/año)",
+    "routeNotFoundTitle": "Página no encontrada",
+    "routeNotFoundMessage": "404 – ruta no encontrada"
 }

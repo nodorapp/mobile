@@ -415,4 +415,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String billingAnnualOption(String price) {
     return 'Anual ($price/año)';
   }
+
+  @override
+  String get routeNotFoundTitle => 'Página no encontrada';
+
+  @override
+  String get routeNotFoundMessage => '404 – ruta no encontrada';
 }

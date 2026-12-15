@@ -526,5 +526,13 @@
         "placeholders": {
             "price": {"type": "String"}
         }
+    },
+    "routeNotFoundTitle": "Page not found",
+    "@routeNotFoundTitle": {
+        "description": "AppBar title on the 404/unknown-route screen"
+    },
+    "routeNotFoundMessage": "404 – route not found",
+    "@routeNotFoundMessage": {
+        "description": "Fallback body text on the 404/unknown-route screen when there's no more specific error"
     }
 }
