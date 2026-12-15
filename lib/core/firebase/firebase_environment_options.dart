@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 
 import 'firebase_options_production.dart' as production;
+import 'firebase_options_development.dart' as development;
 
 /// Picks the FlutterFire-CLI-generated [FirebaseOptions] for [environment].
 ///
@@ -18,6 +19,7 @@ class FirebaseEnvironmentOptions {
       case 'production':
         return production.DefaultFirebaseOptions.currentPlatform;
       case 'development':
+        return development.DefaultFirebaseOptions.currentPlatform; 
       case 'staging':
       default:
         throw UnsupportedError(

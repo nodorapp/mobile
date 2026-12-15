@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:nodorap/core/core.dart';
 import 'package:injectable/injectable.dart';
+import 'package:nodorap/core/core.dart';
 
 class BackendSession {
   const BackendSession({required this.accessToken, required this.refreshToken});

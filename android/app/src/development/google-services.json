@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "689294501544",
+    "project_id": "nodorap-a1b67",
+    "storage_bucket": "nodorap-a1b67.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:689294501544:android:9d2474e5f73372d222c49d",
+        "android_client_info": {
+          "package_name": "com.nodorap.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "689294501544-ev99s74oj9uv6ln9lepa47gi55jptmbv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nodorap.app",
+            "certificate_hash": "76aba3f858dcc41b9ff54cc50d8f0dcf1032fd31"
+          }
+        },
+        {
+          "client_id": "689294501544-oepelc1v8rrofncma10m21igtseidq2t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjoYTSiZRLLha28VV7S4CoSG8Owj3tND8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "689294501544-oepelc1v8rrofncma10m21igtseidq2t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "689294501544-m7ai8hr3l9f9bcsa13touqinlhnepnq6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.nodorap.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:689294501544:android:bb8ecc5b94985e2922c49d",
+        "android_client_info": {
+          "package_name": "com.nodorap.app.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "689294501544-oepelc1v8rrofncma10m21igtseidq2t.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjoYTSiZRLLha28VV7S4CoSG8Owj3tND8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "689294501544-oepelc1v8rrofncma10m21igtseidq2t.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "689294501544-m7ai8hr3l9f9bcsa13touqinlhnepnq6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.nodorap.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
