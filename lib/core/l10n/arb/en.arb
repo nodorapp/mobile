@@ -36,5 +36,73 @@
     "organizationsEmpty": "You don't belong to any organization yet",
     "@organizationsEmpty": {
         "description": "Shown on the organizations screen when the user's membership list is empty"
+    },
+    "projectsTitle": "Projects",
+    "@projectsTitle": {
+        "description": "Title of the projects list screen, and the button on the home screen that opens it"
+    },
+    "projectsEmpty": "No projects yet — tap + to create one",
+    "@projectsEmpty": {
+        "description": "Shown on the projects screen when the organization has no projects"
+    },
+    "projectPendingSync": "Pending sync",
+    "@projectPendingSync": {
+        "description": "Shown on a project that was created offline and hasn't reached the server yet"
+    },
+    "projectCreateTitle": "New project",
+    "@projectCreateTitle": {
+        "description": "Title of the project creation form"
+    },
+    "projectEditTitle": "Edit project",
+    "@projectEditTitle": {
+        "description": "Title of the project edit form, and the tooltip on its edit button"
+    },
+    "projectNameLabel": "Name",
+    "@projectNameLabel": {
+        "description": "Label on the project name field"
+    },
+    "projectNameRequired": "Name is required",
+    "@projectNameRequired": {
+        "description": "Validation message when the project name field is left empty"
+    },
+    "projectSaveButton": "Save",
+    "@projectSaveButton": {
+        "description": "Label on the project form's submit button"
+    },
+    "projectDeleteConfirmTitle": "Delete project?",
+    "@projectDeleteConfirmTitle": {
+        "description": "Title of the delete-project confirmation dialog"
+    },
+    "projectDeleteConfirmMessage": "This can't be undone.",
+    "@projectDeleteConfirmMessage": {
+        "description": "Body of the delete-project confirmation dialog"
+    },
+    "projectDeleteCancel": "Cancel",
+    "@projectDeleteCancel": {
+        "description": "Cancel button on a confirmation dialog"
+    },
+    "projectDeleteConfirm": "Delete",
+    "@projectDeleteConfirm": {
+        "description": "Confirm button on the delete-project dialog, and the tooltip on the project's delete button"
+    },
+    "projectFinishedBadge": "Finished",
+    "@projectFinishedBadge": {
+        "description": "Shown on a project that has been marked finished"
+    },
+    "projectMembersTitle": "Members",
+    "@projectMembersTitle": {
+        "description": "Title of the project members screen, and the button that opens it"
+    },
+    "projectMembersEmpty": "No members yet",
+    "@projectMembersEmpty": {
+        "description": "Shown on the project members screen when the list is empty"
+    },
+    "projectRemoveMemberConfirmTitle": "Remove member?",
+    "@projectRemoveMemberConfirmTitle": {
+        "description": "Title of the remove-member confirmation dialog, and the tooltip on a member's remove button"
+    },
+    "projectRemoveMemberConfirmMessage": "They'll lose access to this project.",
+    "@projectRemoveMemberConfirmMessage": {
+        "description": "Body of the remove-member confirmation dialog"
     }
 }

@@ -211,7 +211,38 @@ Orden sugerido (de menor a mayor dependencia entre sí):
     `OrganizationsListCubit.load()` éxito/falla, y el flujo completo de la pantalla (lista +
     marca la activa + tap cambia la activa). `flutter analyze` (0 errores) y `flutter test`
     (14/14, incluye los 10 de fases previas) en verde; build APK de desarrollo verificado.
-- [ ] `projects` (CRUD básico, membresías dentro del techo de rol — ADR-0030)
+- [x] `projects` (CRUD básico, membresías dentro del techo de rol — ADR-0030)
+  - **Crear es offline-first** (ADR-0031: `project` es uno de los agregados del protocolo de
+    sync) — `ProjectsRepository.createProject` escribe la fila local (id generado en el
+    dispositivo) y encola la mutación vía `SyncEngine.enqueue`; siempre devuelve éxito al
+    instante, haya o no conexión. **Listar también es local**: `watchProjects` lee
+    `LocalProjects` con `.watch()` (stream reactivo de drift), así que `ProjectsScreen` se
+    actualiza sola en cuanto el motor de sync crea o hace pull de una fila, sin refresco manual
+    — primer uso real de la Fase 4 por una feature. Pull-to-refresh llama a
+    `SyncEngine.triggerSync()` para quien no quiera esperar el timer de 30s.
+  - **Editar y eliminar son solo REST** — el protocolo de sync únicamente soporta la *creación*
+    de un `project` (`internal/sync/service.go`'s `dispatch`), así que `updateProject`/
+    `deleteProject` llaman `PATCH`/`DELETE /projects/{id}` directamente y requieren que el
+    proyecto ya tenga `serverId` (si no, la UI oculta esas acciones). El `PATCH` del backend
+    reemplaza el registro entero (no hace merge parcial) — `updateProject` reenvía
+    `is_finished`/`investment_amount`/`surface_area`/`address` tal como estaban para no
+    perderlos por el simple hecho de cambiar el nombre.
+  - **Membresías**: listar (`GET /projects/{id}/members`) y quitar (`DELETE .../members/
+    {userId}`) implementados. **"Agregar miembro" y "cambiar su rol" quedan fuera** — requieren
+    poder resolver el id de un rol de sistema de proyecto (`manager`/`collaborator`/`inspector`/
+    `observer`, sembrados con UUIDs que varían por entorno) y hoy no hay ningún endpoint que un
+    actor con solo `project.manage_team` pueda usar para eso: `GET /organizations/{id}/roles`
+    exige el permiso de organización `role.manage` y además solo devuelve roles custom, nunca
+    los de sistema. Es un gap de backend real, no una omisión del cliente — queda documentado en
+    el código (`project_members_screen.dart`) para decidir en una fase posterior (¿nuevo
+    endpoint? ¿relajar el permiso de `listRoles`?).
+  - Entrypoint: botón "Projects" en `HomeScreen` (habilitado solo con organización activa),
+    rutas `/projects`, `/projects/form`, `/projects/detail`, `/projects/members`.
+  - Verificado con 6 tests nuevos (`test/features/projects/projects_cubits_test.dart`):
+    reactividad de `ProjectsListCubit` ante el stream del repositorio, éxito/falla de crear y
+    editar, éxito/falla de eliminar, y quitar un miembro recargando la lista. `flutter analyze`
+    (0 errores) y `flutter test` (20/20) en verde; build APK de desarrollo verificado. Sin
+    cambios en `api/` — los endpoints ya existentes alcanzaron para todo lo que sí se construyó.
 - [ ] `observations`
 - [ ] `checklists` (incl. templates premium → ver Fase 7, entitlements)
 - [ ] `minutes`

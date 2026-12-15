@@ -144,6 +144,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You don\'t belong to any organization yet'**
   String get organizationsEmpty;
+
+  /// Title of the projects list screen, and the button on the home screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsTitle;
+
+  /// Shown on the projects screen when the organization has no projects
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet — tap + to create one'**
+  String get projectsEmpty;
+
+  /// Shown on a project that was created offline and hasn't reached the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sync'**
+  String get projectPendingSync;
+
+  /// Title of the project creation form
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectCreateTitle;
+
+  /// Title of the project edit form, and the tooltip on its edit button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit project'**
+  String get projectEditTitle;
+
+  /// Label on the project name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get projectNameLabel;
+
+  /// Validation message when the project name field is left empty
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get projectNameRequired;
+
+  /// Label on the project form's submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get projectSaveButton;
+
+  /// Title of the delete-project confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete project?'**
+  String get projectDeleteConfirmTitle;
+
+  /// Body of the delete-project confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get projectDeleteConfirmMessage;
+
+  /// Cancel button on a confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get projectDeleteCancel;
+
+  /// Confirm button on the delete-project dialog, and the tooltip on the project's delete button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get projectDeleteConfirm;
+
+  /// Shown on a project that has been marked finished
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get projectFinishedBadge;
+
+  /// Title of the project members screen, and the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get projectMembersTitle;
+
+  /// Shown on the project members screen when the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No members yet'**
+  String get projectMembersEmpty;
+
+  /// Title of the remove-member confirmation dialog, and the tooltip on a member's remove button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove member?'**
+  String get projectRemoveMemberConfirmTitle;
+
+  /// Body of the remove-member confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll lose access to this project.'**
+  String get projectRemoveMemberConfirmMessage;
 }
 
 class _AppLocalizationsDelegate

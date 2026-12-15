@@ -14,6 +14,10 @@ final class AppRoutes {
   static const home = '/';
   static const login = '/login';
   static const organizations = '/organizations';
+  static const projects = '/projects';
+  static const projectForm = '/projects/form';
+  static const projectDetail = '/projects/detail';
+  static const projectMembers = '/projects/members';
 }
 
 // ---------------------------------------------------------------------------
@@ -77,6 +81,41 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: const OrganizationsScreen(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.projects,
+      name: 'projects',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ProjectsScreen(organizationId: state.extra! as String),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.projectForm,
+      name: 'projectForm',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ProjectFormScreen(
+          organizationId: (state.extra! as ProjectFormArgs).organizationId,
+          project: (state.extra! as ProjectFormArgs).project,
+        ),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.projectDetail,
+      name: 'projectDetail',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ProjectDetailScreen(project: state.extra! as Project),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.projectMembers,
+      name: 'projectMembers',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ProjectMembersScreen(projectServerId: state.extra! as String),
       ),
     ),
   ];

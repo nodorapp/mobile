@@ -49,6 +49,19 @@ import 'package:nodorap/features/organizations/presentation/cubit/active_org_cub
     as _i575;
 import 'package:nodorap/features/organizations/presentation/cubit/organizations_list_cubit.dart'
     as _i85;
+import 'package:nodorap/features/projects/data/datasources/projects_remote_datasource.dart'
+    as _i981;
+import 'package:nodorap/features/projects/data/repositories/projects_repository_impl.dart'
+    as _i808;
+import 'package:nodorap/features/projects/domain/domain.dart' as _i545;
+import 'package:nodorap/features/projects/presentation/cubit/project_detail_cubit.dart'
+    as _i1021;
+import 'package:nodorap/features/projects/presentation/cubit/project_form_cubit.dart'
+    as _i1062;
+import 'package:nodorap/features/projects/presentation/cubit/project_members_cubit.dart'
+    as _i155;
+import 'package:nodorap/features/projects/presentation/cubit/projects_list_cubit.dart'
+    as _i782;
 import 'package:package_info_plus/package_info_plus.dart' as _i655;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -86,6 +99,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i110.OrganizationsRemoteDatasource());
     gh.lazySingleton<_i355.ProfileRemoteDatasource>(
         () => _i355.ProfileRemoteDatasource());
+    gh.lazySingleton<_i981.ProjectsRemoteDatasource>(
+        () => _i981.ProjectsRemoteDatasource());
     gh.lazySingleton<_i612.INetworkService>(() => _i612.NetworkServiceImpl());
     gh.lazySingleton<_i599.Flavor>(
       () => _i599.Staging(),
@@ -124,10 +139,24 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i956.INetworkService>(),
           gh<_i956.AuthNotifier>(),
         ));
+    gh.lazySingleton<_i545.ProjectsRepository>(
+        () => _i808.ProjectsRepositoryImpl(
+              gh<_i956.AppDatabase>(),
+              gh<_i956.SyncEngine>(),
+              gh<_i981.ProjectsRemoteDatasource>(),
+            ));
     gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
           gh<_i516.ProfileRepository>(),
           gh<_i956.AuthNotifier>(),
         ));
+    gh.lazySingleton<_i1021.ProjectDetailCubit>(
+        () => _i1021.ProjectDetailCubit(gh<_i545.ProjectsRepository>()));
+    gh.lazySingleton<_i1062.ProjectFormCubit>(
+        () => _i1062.ProjectFormCubit(gh<_i545.ProjectsRepository>()));
+    gh.lazySingleton<_i155.ProjectMembersCubit>(
+        () => _i155.ProjectMembersCubit(gh<_i545.ProjectsRepository>()));
+    gh.lazySingleton<_i782.ProjectsListCubit>(
+        () => _i782.ProjectsListCubit(gh<_i545.ProjectsRepository>()));
     gh.lazySingleton<_i85.OrganizationsListCubit>(
         () => _i85.OrganizationsListCubit(gh<_i516.OrganizationsRepository>()));
     gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(

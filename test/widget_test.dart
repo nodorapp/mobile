@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:nodorap/core/core.dart';
 import 'package:nodorap/features/auth/auth.dart';
 import 'package:nodorap/features/home/home.dart';
+import 'package:nodorap/features/organizations/organizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Stands in for the real (Firebase + Dio backed) [AuthRepository] so
@@ -27,6 +29,31 @@ class _FakeAuthRepository implements AuthRepository {
       const Result.success(empty);
 }
 
+/// Stands in for [ProfileRepository] so [HomeScreen]'s `ActiveOrgCubit`
+/// (it reads this on construction) never touches the network either.
+class _FakeProfileRepository implements ProfileRepository {
+  @override
+  Future<Result<UserProfile, AppFailure>> getMyProfile() async {
+    return const Result.success(
+      UserProfile(
+        id: 'user-1',
+        email: 'dev-tester@nodora.test',
+        displayName: 'Tester',
+        phone: '',
+        avatarUrl: '',
+        currentOrganizationId: 'org-1',
+      ),
+    );
+  }
+
+  @override
+  Future<Result<UserProfile, AppFailure>> switchActiveOrganization(
+    String organizationId,
+  ) async {
+    throw UnimplementedError();
+  }
+}
+
 /// Both screens read strings through `context.l10n`, which null-checks
 /// `AppLocalizations.of(context)` — a bare `MaterialApp(home: ...)` has no
 /// delegates registered, so that throws before the screen ever renders.
@@ -43,9 +70,23 @@ void main() {
 
   setUp(() {
     fakeAuthRepository = _FakeAuthRepository();
-    getIt.registerLazySingleton<AuthCubit>(
-      () => AuthCubit(fakeAuthRepository),
-    );
+    getIt
+      ..registerLazySingleton<AuthCubit>(
+        () => AuthCubit(fakeAuthRepository),
+      )
+      // Never exercised: ActiveOrgCubit only reads AuthNotifier
+      // .isAuthenticated (false by default here), so this never touches
+      // secure storage — same trick used in sync_engine_test.dart.
+      ..registerLazySingleton<AuthNotifier>(
+        () => AuthNotifier(
+          const SecureStorageService(
+            FlutterSecureStorage(),
+          ),
+        ),
+      )
+      ..registerLazySingleton<ActiveOrgCubit>(
+        () => ActiveOrgCubit(_FakeProfileRepository(), getIt<AuthNotifier>()),
+      );
   });
 
   tearDown(() => getIt.reset());

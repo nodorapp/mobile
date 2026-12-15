@@ -7,5 +7,22 @@
     "homeSignedInAs": "Sessão iniciada como {email}",
     "homeSignOut": "Sair",
     "organizationsTitle": "Organizações",
-    "organizationsEmpty": "Você ainda não pertence a nenhuma organização"
+    "organizationsEmpty": "Você ainda não pertence a nenhuma organização",
+    "projectsTitle": "Projetos",
+    "projectsEmpty": "Ainda não há projetos — toque em + para criar um",
+    "projectPendingSync": "Pendente de sincronização",
+    "projectCreateTitle": "Novo projeto",
+    "projectEditTitle": "Editar projeto",
+    "projectNameLabel": "Nome",
+    "projectNameRequired": "O nome é obrigatório",
+    "projectSaveButton": "Salvar",
+    "projectDeleteConfirmTitle": "Excluir projeto?",
+    "projectDeleteConfirmMessage": "Esta ação não pode ser desfeita.",
+    "projectDeleteCancel": "Cancelar",
+    "projectDeleteConfirm": "Excluir",
+    "projectFinishedBadge": "Concluído",
+    "projectMembersTitle": "Membros",
+    "projectMembersEmpty": "Ainda não há membros",
+    "projectRemoveMemberConfirmTitle": "Remover membro?",
+    "projectRemoveMemberConfirmMessage": "Ele perderá acesso a este projeto."
 }

@@ -1,0 +1,136 @@
+import 'dart:convert';
+
+import 'package:nodorap/core/core.dart';
+import 'package:nodorap/features/projects/data/datasources/projects_remote_datasource.dart';
+import 'package:nodorap/features/projects/domain/domain.dart';
+import 'package:drift/drift.dart';
+import 'package:injectable/injectable.dart';
+import 'package:uuid/uuid.dart';
+
+@LazySingleton(as: ProjectsRepository)
+class ProjectsRepositoryImpl with NetworkMixin implements ProjectsRepository {
+  ProjectsRepositoryImpl(this._db, this._syncEngine, this._remote);
+
+  final AppDatabase _db;
+  final SyncEngine _syncEngine;
+  final ProjectsRemoteDatasource _remote;
+  final _uuid = const Uuid();
+
+  @override
+  Stream<List<Project>> watchProjects(String organizationId) {
+    return (_db.select(_db.localProjects)
+          ..where((t) => t.organizationId.equals(organizationId))
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch()
+        .map((rows) => rows.map(_toProject).toList());
+  }
+
+  @override
+  Future<Result<Empty, AppFailure>> createProject({
+    required String organizationId,
+    required String name,
+  }) async {
+    final id = _uuid.v4();
+    final now = DateTime.now();
+    await _db.into(_db.localProjects).insert(
+          LocalProjectsCompanion.insert(
+            id: id,
+            organizationId: organizationId,
+            name: name,
+            createdAt: now,
+          ),
+        );
+    await _syncEngine.enqueue(
+      entityType: SyncEntityType.project,
+      clientUuid: id,
+      payload: {'organization_id': organizationId, 'name': name},
+    );
+    return const Result.success(empty);
+  }
+
+  @override
+  Future<Result<Empty, AppFailure>> updateProject({
+    required Project project,
+    required String name,
+  }) {
+    return ifHasConnection(() async {
+      final serverId = project.serverId!;
+      await _remote.updateProject(
+        projectServerId: serverId,
+        name: name,
+        isFinished: project.isFinished,
+        address: project.addressJson == null
+            ? null
+            : jsonDecode(project.addressJson!),
+        investmentAmount: project.investmentAmount,
+        surfaceArea: project.surfaceArea,
+      );
+      await (_db.update(_db.localProjects)
+            ..where((t) => t.serverId.equals(serverId)))
+          .write(LocalProjectsCompanion(name: Value(name)));
+      return empty;
+    });
+  }
+
+  @override
+  Future<Result<Empty, AppFailure>> deleteProject(Project project) {
+    return ifHasConnection(() async {
+      final serverId = project.serverId!;
+      await _remote.deleteProject(serverId);
+      await (_db.delete(_db.localProjects)
+            ..where((t) => t.serverId.equals(serverId)))
+          .go();
+      return empty;
+    });
+  }
+
+  @override
+  Future<Result<List<ProjectMember>, AppFailure>> listMembers(
+    String projectServerId,
+  ) {
+    return ifHasConnection(() async {
+      final data = await _remote.listMembers(projectServerId);
+      return data.cast<Map<String, dynamic>>().map(_toMember).toList();
+    });
+  }
+
+  @override
+  Future<Result<Empty, AppFailure>> removeMember({
+    required String projectServerId,
+    required String userId,
+  }) {
+    return ifHasConnection(() async {
+      await _remote.removeMember(
+        projectServerId: projectServerId,
+        userId: userId,
+      );
+      return empty;
+    });
+  }
+
+  Project _toProject(LocalProject row) {
+    return Project(
+      id: row.id,
+      serverId: row.serverId,
+      organizationId: row.organizationId,
+      name: row.name,
+      addressJson: row.addressJson,
+      investmentAmount: row.investmentAmount,
+      surfaceArea: row.surfaceArea,
+      isFinished: row.isFinished,
+      createdAt: row.createdAt,
+    );
+  }
+
+  ProjectMember _toMember(Map<String, dynamic> data) {
+    return ProjectMember(
+      userId: data['user_id'] as String,
+      email: data['email'] as String,
+      name: data['name'] as String,
+      organizationId: data['organization_id'] as String,
+      roleId: data['role_id'] as String,
+      roleName: data['role_name'] as String,
+      isActive: data['is_active'] as bool,
+    );
+  }
+}

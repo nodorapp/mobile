@@ -1,12 +1,14 @@
 import 'package:nodorap/core/core.dart';
 import 'package:nodorap/features/auth/auth.dart';
+import 'package:nodorap/features/organizations/organizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// Placeholder post-login landing screen. Business features land here one
-/// by one from Fase 5 of the bootstrap plan (projects, observations, ...)
-/// — the organizations switcher is the first one, reached from the AppBar.
+/// by one from Fase 5 of the bootstrap plan (observations, ...) — the
+/// organizations switcher (AppBar) and projects (button below) are the
+/// first two.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -46,6 +48,24 @@ class HomeScreen extends StatelessWidget {
                   label: context.l10n.homeSignOut,
                   isLoading: isLoggingOut,
                   onPressed: () => getIt<AuthCubit>().logout(),
+                ),
+                const SizedBox(height: 24),
+                BlocBuilder<ActiveOrgCubit, ActiveOrgState>(
+                  bloc: getIt<ActiveOrgCubit>(),
+                  builder: (context, activeOrgState) {
+                    final organizationId = activeOrgState.whenOrNull(
+                      loaded: (organizationId) => organizationId,
+                    );
+                    return OutlinedButton(
+                      onPressed: organizationId == null
+                          ? null
+                          : () => context.push(
+                                AppRoutes.projects,
+                                extra: organizationId,
+                              ),
+                      child: Text(context.l10n.projectsTitle),
+                    );
+                  },
                 ),
               ],
             );

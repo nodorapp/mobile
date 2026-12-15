@@ -34,4 +34,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get organizationsEmpty =>
       'Todavía no perteneces a ninguna organización';
+
+  @override
+  String get projectsTitle => 'Proyectos';
+
+  @override
+  String get projectsEmpty =>
+      'Todavía no hay proyectos — toca + para crear uno';
+
+  @override
+  String get projectPendingSync => 'Pendiente de sincronizar';
+
+  @override
+  String get projectCreateTitle => 'Nuevo proyecto';
+
+  @override
+  String get projectEditTitle => 'Editar proyecto';
+
+  @override
+  String get projectNameLabel => 'Nombre';
+
+  @override
+  String get projectNameRequired => 'El nombre es obligatorio';
+
+  @override
+  String get projectSaveButton => 'Guardar';
+
+  @override
+  String get projectDeleteConfirmTitle => '¿Eliminar proyecto?';
+
+  @override
+  String get projectDeleteConfirmMessage => 'Esta acción no se puede deshacer.';
+
+  @override
+  String get projectDeleteCancel => 'Cancelar';
+
+  @override
+  String get projectDeleteConfirm => 'Eliminar';
+
+  @override
+  String get projectFinishedBadge => 'Finalizado';
+
+  @override
+  String get projectMembersTitle => 'Miembros';
+
+  @override
+  String get projectMembersEmpty => 'Todavía no hay miembros';
+
+  @override
+  String get projectRemoveMemberConfirmTitle => '¿Quitar miembro?';
+
+  @override
+  String get projectRemoveMemberConfirmMessage =>
+      'Perderá acceso a este proyecto.';
 }
