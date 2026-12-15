@@ -27,4 +27,26 @@ class OrganizationsRepositoryImpl
           .toList();
     });
   }
+
+  @override
+  Future<Result<List<OrganizationMember>, AppFailure>> listMembers(
+    String organizationId,
+  ) {
+    return ifHasConnection(() async {
+      final data = await _remote.listMembers(organizationId);
+      return data
+          .cast<Map<String, dynamic>>()
+          .map(
+            (raw) => OrganizationMember(
+              userId: raw['user_id'] as String,
+              email: raw['email'] as String,
+              name: raw['name'] as String,
+              roleId: raw['role_id'] as String,
+              roleName: raw['role_name'] as String,
+              isOwner: raw['is_owner'] as bool,
+            ),
+          )
+          .toList();
+    });
+  }
 }

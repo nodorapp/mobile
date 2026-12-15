@@ -36,6 +36,15 @@ import 'package:nodorap/features/auth/data/repositories/auth_repository_impl.dar
 import 'package:nodorap/features/auth/domain/domain.dart' as _i842;
 import 'package:nodorap/features/auth/presentation/cubit/auth_cubit.dart'
     as _i48;
+import 'package:nodorap/features/billing/data/datasources/billing_remote_datasource.dart'
+    as _i585;
+import 'package:nodorap/features/billing/data/repositories/billing_repository_impl.dart'
+    as _i650;
+import 'package:nodorap/features/billing/domain/domain.dart' as _i770;
+import 'package:nodorap/features/billing/presentation/cubit/billing_cubit.dart'
+    as _i339;
+import 'package:nodorap/features/billing/presentation/cubit/checkout_cubit.dart'
+    as _i561;
 import 'package:nodorap/features/checklists/data/datasources/checklists_remote_datasource.dart'
     as _i68;
 import 'package:nodorap/features/checklists/data/repositories/checklists_repository_impl.dart'
@@ -45,6 +54,8 @@ import 'package:nodorap/features/checklists/presentation/cubit/checklist_detail_
     as _i689;
 import 'package:nodorap/features/checklists/presentation/cubit/checklist_form_cubit.dart'
     as _i534;
+import 'package:nodorap/features/checklists/presentation/cubit/checklist_sync_status_cubit.dart'
+    as _i817;
 import 'package:nodorap/features/checklists/presentation/cubit/checklist_templates_cubit.dart'
     as _i444;
 import 'package:nodorap/features/checklists/presentation/cubit/checklists_list_cubit.dart'
@@ -152,6 +163,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => modules.dio);
     gh.lazySingleton<_i300.AuthRemoteDatasource>(
         () => _i300.AuthRemoteDatasource());
+    gh.lazySingleton<_i585.BillingRemoteDatasource>(
+        () => _i585.BillingRemoteDatasource());
     gh.lazySingleton<_i68.ChecklistsRemoteDatasource>(
         () => _i68.ChecklistsRemoteDatasource());
     gh.lazySingleton<_i273.MinutesRemoteDatasource>(
@@ -179,6 +192,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i922.SyncRemoteDatasource());
     gh.lazySingleton<_i516.ProfileRepository>(
         () => _i522.ProfileRepositoryImpl(gh<_i355.ProfileRemoteDatasource>()));
+    gh.lazySingleton<_i770.BillingRepository>(
+        () => _i650.BillingRepositoryImpl(gh<_i585.BillingRemoteDatasource>()));
     gh.lazySingleton<_i257.PreferencesService>(
         () => _i257.PreferencesService(gh<_i460.SharedPreferences>()));
     gh.lazySingleton<_i516.OrganizationsRepository>(() =>
@@ -188,6 +203,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i702.AppInfoHelper(gh<_i655.PackageInfo>()));
     gh.lazySingleton<_i909.AuthNotifier>(
         () => _i909.AuthNotifier(gh<_i703.SecureStorageService>()));
+    gh.lazySingleton<_i561.CheckoutCubit>(
+        () => _i561.CheckoutCubit(gh<_i770.BillingRepository>()));
     gh.lazySingleton<_i16.TicketsRepository>(
         () => _i642.TicketsRepositoryImpl(gh<_i89.TicketsRemoteDatasource>()));
     gh.lazySingleton<_i599.Flavor>(
@@ -198,6 +215,11 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i599.Production(),
       registerFor: {_production},
     );
+    gh.lazySingleton<_i339.BillingCubit>(() => _i339.BillingCubit(
+          gh<_i770.BillingRepository>(),
+          gh<_i516.OrganizationsRepository>(),
+          gh<_i516.ProfileRepository>(),
+        ));
     gh.lazySingleton<_i492.SyncEngine>(() => _i492.SyncEngine(
           gh<_i956.AppDatabase>(),
           gh<_i956.ISyncRemoteDatasource>(),
@@ -291,6 +313,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i689.ChecklistDetailCubit(gh<_i948.ChecklistsRepository>()));
     gh.lazySingleton<_i534.ChecklistFormCubit>(
         () => _i534.ChecklistFormCubit(gh<_i948.ChecklistsRepository>()));
+    gh.lazySingleton<_i817.ChecklistSyncStatusCubit>(
+        () => _i817.ChecklistSyncStatusCubit(gh<_i948.ChecklistsRepository>()));
     gh.lazySingleton<_i444.ChecklistTemplatesCubit>(
         () => _i444.ChecklistTemplatesCubit(gh<_i948.ChecklistsRepository>()));
     gh.lazySingleton<_i880.ChecklistsListCubit>(

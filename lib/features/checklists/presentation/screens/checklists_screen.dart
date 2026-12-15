@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nodorap/core/core.dart';
 import 'package:nodorap/features/checklists/presentation/cubit/cubit.dart';
+import 'package:nodorap/features/checklists/presentation/screens/checklist_detail_screen.dart';
 import 'package:nodorap/features/projects/domain/domain.dart';
 
 /// Lists every locally-known checklist for [project] — same offline-
@@ -66,7 +67,10 @@ class _ChecklistsScreenState extends State<ChecklistsScreen> {
                 ),
                 onTap: () => context.push(
                   AppRoutes.checklistDetail,
-                  extra: checklist,
+                  extra: ChecklistDetailArgs(
+                    checklist: checklist,
+                    organizationId: widget.project.organizationId,
+                  ),
                 ),
               );
             },

@@ -77,6 +77,16 @@ class HomeScreen extends StatelessWidget {
                                   ),
                           child: Text(context.l10n.ticketsTitle),
                         ),
+                        const SizedBox(height: 8),
+                        OutlinedButton(
+                          onPressed: organizationId == null
+                              ? null
+                              : () => context.push(
+                                    AppRoutes.billing,
+                                    extra: organizationId,
+                                  ),
+                          child: Text(context.l10n.billingTitle),
+                        ),
                       ],
                     );
                   },

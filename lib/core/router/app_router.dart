@@ -32,6 +32,7 @@ final class AppRoutes {
   static const documentForm = '/documents/form';
   static const tickets = '/tickets';
   static const ticketDetail = '/tickets/detail';
+  static const billing = '/billing';
 }
 
 // ---------------------------------------------------------------------------
@@ -192,7 +193,9 @@ final class AppRouter {
       name: 'checklistDetail',
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
-        child: ChecklistDetailScreen(checklist: state.extra! as Checklist),
+        child: ChecklistDetailScreen(
+          args: state.extra! as ChecklistDetailArgs,
+        ),
       ),
     ),
     GoRoute(
@@ -249,6 +252,14 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: TicketDetailScreen(ticket: state.extra! as Ticket),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.billing,
+      name: 'billing',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: BillingScreen(organizationId: state.extra! as String),
       ),
     ),
   ];

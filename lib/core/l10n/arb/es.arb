@@ -64,6 +64,7 @@
     "checklistItemFail": "No cumple",
     "checklistItemCommentDialogTitle": "Comentario",
     "checklistItemCommentSave": "Guardar",
+    "checklistViewPlans": "Ver planes",
     "minutesTitle": "Actas",
     "minutesEmpty": "Todavía no hay actas — toca + para crear una",
     "minutePendingSync": "Pendiente de sincronizar",
@@ -113,5 +114,15 @@
     "ticketCloseConfirmTitle": "¿Cerrar ticket?",
     "ticketCloseConfirmMessage": "No podrás enviar nuevos mensajes en él después.",
     "ticketCloseCancel": "Cancelar",
-    "ticketCloseConfirm": "Cerrar"
+    "ticketCloseConfirm": "Cerrar",
+    "billingTitle": "Facturación",
+    "billingCurrentPlanTitle": "Plan actual",
+    "billingCancelAtPeriodEnd": "Se cancela al final del período",
+    "billingLimitsSummary": "Proyectos: {projects} · Usuarios: {users} · Almacenamiento: {storage} GB · Fotos: {photos}",
+    "billingLimitUnlimited": "Ilimitado",
+    "billingPlansTitle": "Planes",
+    "billingUpgradeButton": "Mejorar",
+    "billingChooseCycleTitle": "Elige un ciclo de facturación",
+    "billingMonthlyOption": "Mensual ({price}/mes)",
+    "billingAnnualOption": "Anual ({price}/año)"
 }

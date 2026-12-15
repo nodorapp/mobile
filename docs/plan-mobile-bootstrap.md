@@ -416,13 +416,53 @@ Orden sugerido (de menor a mayor dependencia entre sí):
 
 ## Fase 7 — Billing (sin RevenueCat)
 
-- [ ] `BillingCubit` de solo lectura contra las entitlements del backend (`CheckEntitlement`).
-- [ ] Botón de upgrade solo visible para `owner` (no `admin`) — refleja el permiso
+- [x] `BillingCubit` de solo lectura contra las entitlements del backend (`CheckEntitlement`).
+  - **Gap de backend confirmado**: `billing.Service.CheckEntitlement` (uso vs. límite, "¿puede
+    esta organización hacer una X más?") **no tiene ninguna ruta HTTP** — confirmado leyendo
+    entero el `Register` de `api/internal/billing/http/handlers.go`: solo existen
+    `GET /plans` y `GET /organizations/{id}/subscription`. Por eso `BillingCubit` no puede
+    mostrar un "usados N de M" en vivo — muestra los límites *configurados* del plan actual
+    (cruzando `subscription.plan_id` contra `GET /plans`), no el consumo real. Documentado en el
+    propio doc comment de `BillingRepository`, no se intentó adivinar ni mockear ese dato.
+  - **Reutilización cruzada de módulos**: `BillingCubit` depende de `OrganizationsRepository` y
+    `ProfileRepository` (mismo patrón que `MinuteParticipantPickerCubit` → `ProjectsRepository`),
+    mantenido fuera de `BillingRepository` para no romper su propia abstracción.
+- [x] Botón de upgrade solo visible para `owner` (no `admin`) — refleja el permiso
       `billing.manage` del backend.
-- [ ] Redención de checkout link (ADR-0033) abriendo un tab de navegador embebido
+  - **Se agregó `OrganizationsRepository.listMembers`** (`GET /organizations/{id}/members`, no
+    existía antes) — cada fila ya trae `is_owner` (`memberResponse.IsOwner`, calculado en el
+    backend como `role_id == rol 'owner'` de la organización), que es exactamente a quién está
+    reservado `billing.manage` (confirmado en el seed de
+    `00001_initial_schema.sql`: "admin: everything except billing.manage and role.manage"). Se
+    usó ese flag tal cual en vez de duplicar la decisión de RBAC comparando nombres de rol a mano.
+- [x] Redención de checkout link (ADR-0033) abriendo un tab de navegador embebido
       (Custom Tabs / SFSafariViewController), no un SDK de pagos nativo.
-- [ ] Gating de templates de checklist premium contra el estado de compra, reflejando
+  - Nueva dependencia `url_launcher`, con `LaunchMode.inAppBrowserView` (Custom Tabs en Android,
+    `SFSafariViewController` en iOS de fábrica en ese plugin, sin necesitar un paquete aparte).
+    El flujo completo: `POST /organizations/{id}/billing/checkout-link` (solo-owner) devuelve la
+    URL de redención propia del backend (no la de Stripe directamente), que es la que se abre en
+    el tab embebido — esa URL hace un 302 a la sesión real de Stripe Checkout del lado del
+    servidor.
+- [x] Gating de templates de checklist premium contra el estado de compra, reflejando
       `checklists.Service.CreateChecklist` del backend.
+  - **Cierra un hueco que había quedado abierto desde Fase 5, parte 4**: crear un checklist es
+    offline-first, así que el 402 de `ErrTemplateNotPurchased` nunca llega como respuesta HTTP
+    directa — solo aparece después, como `error_message` en la fila `LocalSyncMutations` de esa
+    mutación una vez que `SyncEngine` agota sus reintentos. Hasta esta fase no había ningún lugar
+    donde esa falla se mostrara. Se agregó
+    `ChecklistsRepository.watchChecklistSyncFailure` (consulta reactiva a `LocalSyncMutations`
+    por `clientUuid`) y un `ChecklistSyncStatusCubit` nuevo: cuando un checklist sin `serverId`
+    tiene una mutación `failed`, `ChecklistDetailScreen` muestra el mensaje de error en vez del
+    aviso genérico de "pendiente de sincronizar", con un botón "Ver planes" hacia `BillingScreen`
+    (para lo cual `ChecklistDetailScreen` ahora recibe `ChecklistDetailArgs{checklist,
+    organizationId}` en vez de solo el checklist, vía `extra` de go_router).
+  - Entrypoint: botón "Billing" en `HomeScreen` junto a "Support tickets", ruta `/billing`.
+  - Verificado con 6 tests nuevos (`test/features/billing/billing_cubits_test.dart`):
+    `BillingCubit` calcula bien plan actual/`isOwner` (con y sin coincidencia en la lista de
+    miembros) y propaga una falla de suscripción; `CheckoutCubit` reenvía plan/ciclo y llega a
+    éxito o falla. Más 1 test nuevo en `checklists_cubits_test.dart` para
+    `ChecklistSyncStatusCubit`. `flutter analyze` (0 errores) y `flutter test` (56/56) en verde;
+    build APK de desarrollo verificado. Sin cambios en `api/`.
 
 ## Fase 8 — Pulido y verificación
 

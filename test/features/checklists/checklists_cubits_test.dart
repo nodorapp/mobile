@@ -59,6 +59,13 @@ class _FakeChecklistsRepository implements ChecklistsRepository {
     lastFinished = checklist;
     return const Result.success(empty);
   }
+
+  final _syncFailureController = StreamController<String?>.broadcast();
+  void emitSyncFailure(String? message) => _syncFailureController.add(message);
+
+  @override
+  Stream<String?> watchChecklistSyncFailure(String checklistLocalId) =>
+      _syncFailureController.stream;
 }
 
 Checklist _checklist({String? serverId}) => Checklist(
@@ -164,6 +171,21 @@ void main() {
 
       expect(cubit.state, isA<ChecklistDetailLoaded>());
       expect((cubit.state as ChecklistDetailLoaded).items, hasLength(1));
+    });
+  });
+
+  group('ChecklistSyncStatusCubit —', () {
+    test('reflects whatever the repository stream emits', () async {
+      final cubit = ChecklistSyncStatusCubit(repository);
+      cubit.watch('local-1');
+
+      repository.emitSyncFailure('Template not purchased');
+      await Future<void>.delayed(Duration.zero);
+
+      expect(
+        cubit.state,
+        const ChecklistSyncStatusState.value('Template not purchased'),
+      );
     });
   });
 }

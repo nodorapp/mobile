@@ -2,19 +2,39 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nodorap/core/core.dart';
 import 'package:nodorap/features/checklists/domain/domain.dart';
 import 'package:nodorap/features/checklists/presentation/cubit/cubit.dart';
+
+/// Bundles this screen's constructor arguments into one object, since
+/// go_router's `extra` only carries a single value — same reasoning as
+/// `ObservationFormArgs`. [organizationId] is only needed to route into
+/// `BillingScreen` if [ChecklistSyncStatusCubit] reports this checklist
+/// failed to sync because its template needs purchasing.
+class ChecklistDetailArgs {
+  const ChecklistDetailArgs({
+    required this.checklist,
+    required this.organizationId,
+  });
+
+  final Checklist checklist;
+  final String organizationId;
+}
 
 /// Shows a checklist's items and lets the field crew fill them in.
 /// [Checklist.serverId] being null means the checklist's own "create"
 /// mutation hasn't synced yet — its items don't exist locally until it
 /// does (see [ChecklistItem]'s doc), so this just shows a pending
-/// notice instead of an empty list.
+/// notice, or — if that mutation has since failed — why (see
+/// [ChecklistsRepository.watchChecklistSyncFailure]) instead of an
+/// empty list.
 class ChecklistDetailScreen extends StatefulWidget {
-  const ChecklistDetailScreen({super.key, required this.checklist});
+  const ChecklistDetailScreen({super.key, required this.args});
 
-  final Checklist checklist;
+  final ChecklistDetailArgs args;
+
+  Checklist get checklist => args.checklist;
 
   @override
   State<ChecklistDetailScreen> createState() => _ChecklistDetailScreenState();
@@ -25,6 +45,9 @@ class _ChecklistDetailScreenState extends State<ChecklistDetailScreen> {
   void initState() {
     super.initState();
     getIt<ChecklistDetailCubit>().watch(widget.checklist.id);
+    if (widget.checklist.serverId == null) {
+      getIt<ChecklistSyncStatusCubit>().watch(widget.checklist.id);
+    }
   }
 
   Future<void> _editComment(ChecklistItem item) async {
@@ -110,7 +133,41 @@ class _ChecklistDetailScreenState extends State<ChecklistDetailScreen> {
             : null,
       ),
       body: !isSynced
-          ? Center(child: Text(context.l10n.checklistPendingSyncItems))
+          ? BlocBuilder<ChecklistSyncStatusCubit, ChecklistSyncStatusState>(
+              bloc: getIt<ChecklistSyncStatusCubit>(),
+              builder: (context, syncState) {
+                final errorMessage = syncState.whenOrNull(
+                  value: (errorMessage) => errorMessage,
+                );
+                if (errorMessage == null) {
+                  return Center(
+                    child: Text(context.l10n.checklistPendingSyncItems),
+                  );
+                }
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: Text(
+                          errorMessage,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      TextButton(
+                        onPressed: () => context.push(
+                          AppRoutes.billing,
+                          extra: widget.args.organizationId,
+                        ),
+                        child: Text(context.l10n.checklistViewPlans),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            )
           : BlocBuilder<ChecklistDetailCubit, ChecklistDetailState>(
               bloc: getIt<ChecklistDetailCubit>(),
               builder: (context, state) {

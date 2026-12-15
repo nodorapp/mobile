@@ -266,6 +266,10 @@
     "@checklistItemCommentSave": {
         "description": "Save button on the checklist item comment dialog"
     },
+    "checklistViewPlans": "View plans",
+    "@checklistViewPlans": {
+        "description": "Button shown when a checklist failed to sync because its template needs purchasing — opens Billing"
+    },
     "minutesTitle": "Minutes",
     "@minutesTitle": {
         "description": "Title of the minutes list screen, and the button on the project detail screen that opens it"
@@ -470,5 +474,57 @@
     "ticketCloseConfirm": "Close",
     "@ticketCloseConfirm": {
         "description": "Confirm button on the close-ticket dialog, and the button that opens it"
+    },
+    "billingTitle": "Billing",
+    "@billingTitle": {
+        "description": "Title of the billing screen, and the button on the home screen that opens it"
+    },
+    "billingCurrentPlanTitle": "Current plan",
+    "@billingCurrentPlanTitle": {
+        "description": "Heading above the organization's current plan/subscription status"
+    },
+    "billingCancelAtPeriodEnd": "Cancels at period end",
+    "@billingCancelAtPeriodEnd": {
+        "description": "Shown when the subscription is set to cancel at the end of its current period"
+    },
+    "billingLimitsSummary": "Projects: {projects} · Users: {users} · Storage: {storage} GB · Photos: {photos}",
+    "@billingLimitsSummary": {
+        "description": "Summary of the current plan's configured limits",
+        "placeholders": {
+            "projects": {"type": "String"},
+            "users": {"type": "String"},
+            "storage": {"type": "String"},
+            "photos": {"type": "String"}
+        }
+    },
+    "billingLimitUnlimited": "Unlimited",
+    "@billingLimitUnlimited": {
+        "description": "Shown for a plan limit that has no cap"
+    },
+    "billingPlansTitle": "Plans",
+    "@billingPlansTitle": {
+        "description": "Heading above the list of available plans"
+    },
+    "billingUpgradeButton": "Upgrade",
+    "@billingUpgradeButton": {
+        "description": "Button that starts the upgrade/checkout flow for a plan"
+    },
+    "billingChooseCycleTitle": "Choose a billing cycle",
+    "@billingChooseCycleTitle": {
+        "description": "Title of the dialog that picks monthly vs. annual billing before checkout"
+    },
+    "billingMonthlyOption": "Monthly ({price}/mo)",
+    "@billingMonthlyOption": {
+        "description": "Monthly billing cycle option, with its price",
+        "placeholders": {
+            "price": {"type": "String"}
+        }
+    },
+    "billingAnnualOption": "Annual ({price}/yr)",
+    "@billingAnnualOption": {
+        "description": "Annual billing cycle option, with its price",
+        "placeholders": {
+            "price": {"type": "String"}
+        }
     }
 }

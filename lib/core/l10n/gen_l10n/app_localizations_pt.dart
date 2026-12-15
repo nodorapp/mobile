@@ -214,6 +214,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get checklistItemCommentSave => 'Salvar';
 
   @override
+  String get checklistViewPlans => 'Ver planos';
+
+  @override
   String get minutesTitle => 'Atas';
 
   @override
@@ -375,4 +378,41 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ticketCloseConfirm => 'Encerrar';
+
+  @override
+  String get billingTitle => 'Faturamento';
+
+  @override
+  String get billingCurrentPlanTitle => 'Plano atual';
+
+  @override
+  String get billingCancelAtPeriodEnd => 'Cancela ao final do período';
+
+  @override
+  String billingLimitsSummary(
+      String projects, String users, String storage, String photos) {
+    return 'Projetos: $projects · Usuários: $users · Armazenamento: $storage GB · Fotos: $photos';
+  }
+
+  @override
+  String get billingLimitUnlimited => 'Ilimitado';
+
+  @override
+  String get billingPlansTitle => 'Planos';
+
+  @override
+  String get billingUpgradeButton => 'Atualizar';
+
+  @override
+  String get billingChooseCycleTitle => 'Escolha um ciclo de cobrança';
+
+  @override
+  String billingMonthlyOption(String price) {
+    return 'Mensal ($price/mês)';
+  }
+
+  @override
+  String billingAnnualOption(String price) {
+    return 'Anual ($price/ano)';
+  }
 }

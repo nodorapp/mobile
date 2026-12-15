@@ -8,4 +8,8 @@ class OrganizationsRemoteDatasource with RequestMixin {
   Future<List<dynamic>> listMyOrganizations() {
     return get<List<dynamic>>(path: '/organizations');
   }
+
+  Future<List<dynamic>> listMembers(String organizationId) {
+    return get<List<dynamic>>(path: '/organizations/$organizationId/members');
+  }
 }

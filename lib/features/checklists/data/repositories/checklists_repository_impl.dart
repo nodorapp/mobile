@@ -116,6 +116,22 @@ class ChecklistsRepositoryImpl
     return const Result.success(empty);
   }
 
+  @override
+  Stream<String?> watchChecklistSyncFailure(String checklistLocalId) {
+    return (_db.select(_db.localSyncMutations)
+          ..where(
+            (t) =>
+                t.clientUuid.equals(checklistLocalId) &
+                t.entityType.equals(SyncEntityType.checklist),
+          ))
+        .watchSingleOrNull()
+        .map(
+          (mutation) => mutation?.status == SyncMutationStatus.failed
+              ? mutation?.errorMessage
+              : null,
+        );
+  }
+
   ChecklistTemplateSummary _toTemplate(Map<String, dynamic> data) {
     return ChecklistTemplateSummary(
       id: data['id'] as String,

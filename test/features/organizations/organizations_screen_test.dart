@@ -14,6 +14,13 @@ class _FakeOrganizationsRepository implements OrganizationsRepository {
     if (failure != null) return Result.failure(failure!);
     return Result.success(organizations);
   }
+
+  @override
+  Future<Result<List<OrganizationMember>, AppFailure>> listMembers(
+    String organizationId,
+  ) async {
+    return const Result.success([]);
+  }
 }
 
 class _FakeProfileRepository implements ProfileRepository {

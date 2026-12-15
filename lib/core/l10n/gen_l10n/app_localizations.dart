@@ -481,6 +481,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get checklistItemCommentSave;
 
+  /// Button shown when a checklist failed to sync because its template needs purchasing — opens Billing
+  ///
+  /// In en, this message translates to:
+  /// **'View plans'**
+  String get checklistViewPlans;
+
   /// Title of the minutes list screen, and the button on the project detail screen that opens it
   ///
   /// In en, this message translates to:
@@ -780,6 +786,67 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get ticketCloseConfirm;
+
+  /// Title of the billing screen, and the button on the home screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Billing'**
+  String get billingTitle;
+
+  /// Heading above the organization's current plan/subscription status
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get billingCurrentPlanTitle;
+
+  /// Shown when the subscription is set to cancel at the end of its current period
+  ///
+  /// In en, this message translates to:
+  /// **'Cancels at period end'**
+  String get billingCancelAtPeriodEnd;
+
+  /// Summary of the current plan's configured limits
+  ///
+  /// In en, this message translates to:
+  /// **'Projects: {projects} · Users: {users} · Storage: {storage} GB · Photos: {photos}'**
+  String billingLimitsSummary(
+      String projects, String users, String storage, String photos);
+
+  /// Shown for a plan limit that has no cap
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get billingLimitUnlimited;
+
+  /// Heading above the list of available plans
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get billingPlansTitle;
+
+  /// Button that starts the upgrade/checkout flow for a plan
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get billingUpgradeButton;
+
+  /// Title of the dialog that picks monthly vs. annual billing before checkout
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a billing cycle'**
+  String get billingChooseCycleTitle;
+
+  /// Monthly billing cycle option, with its price
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly ({price}/mo)'**
+  String billingMonthlyOption(String price);
+
+  /// Annual billing cycle option, with its price
+  ///
+  /// In en, this message translates to:
+  /// **'Annual ({price}/yr)'**
+  String billingAnnualOption(String price);
 }
 
 class _AppLocalizationsDelegate

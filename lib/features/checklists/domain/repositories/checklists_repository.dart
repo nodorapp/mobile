@@ -30,4 +30,16 @@ abstract class ChecklistsRepository {
   });
 
   Future<Result<Empty, AppFailure>> finishChecklist(Checklist checklist);
+
+  /// Null while the checklist's own "create" mutation is still pending
+  /// or has already succeeded; the mutation's `error_message` once it's
+  /// given up (`SyncEngine.maxAttempts`) — Phase 7 added this to
+  /// surface the one failure mode `checklists.Service.CreateChecklist`
+  /// has that this app previously had no way to show: a premium master
+  /// template the organization hasn't purchased (`ErrTemplateNotPurchased`,
+  /// a 402). That failure only exists in the *push result* of this
+  /// offline-first mutation — there's no way to know ahead of time
+  /// (`templateResponse` never exposes `is_premium` either, the same
+  /// gap noted in [ChecklistTemplateSummary]'s own history).
+  Stream<String?> watchChecklistSyncFailure(String checklistLocalId);
 }

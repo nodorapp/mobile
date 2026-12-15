@@ -63,6 +63,7 @@ dependencies:
   image_picker: ^1.2.4
   file_picker: ^10.2.4
   mime: ^2.1.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   drift_dev: ^2.32.1
