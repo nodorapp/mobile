@@ -124,10 +124,7 @@ class _ChecklistDetailScreenState extends State<ChecklistDetailScreen> {
             ? [
                 TextButton(
                   onPressed: () => _confirmFinish(context),
-                  child: Text(
-                    context.l10n.checklistFinishConfirm,
-                    style: const TextStyle(color: Colors.white),
-                  ),
+                  child: Text(context.l10n.checklistFinishConfirm),
                 ),
               ]
             : null,

@@ -79,17 +79,11 @@ class _MinuteDetailScreenState extends State<MinuteDetailScreen> {
             ? [
                 TextButton(
                   onPressed: () => _sign(context),
-                  child: Text(
-                    context.l10n.minuteSignButton,
-                    style: const TextStyle(color: Colors.white),
-                  ),
+                  child: Text(context.l10n.minuteSignButton),
                 ),
                 TextButton(
                   onPressed: () => _confirmFinish(context),
-                  child: Text(
-                    context.l10n.minuteFinishConfirm,
-                    style: const TextStyle(color: Colors.white),
-                  ),
+                  child: Text(context.l10n.minuteFinishConfirm),
                 ),
               ]
             : null,

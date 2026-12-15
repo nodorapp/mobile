@@ -103,55 +103,84 @@ class _BillingScreenState extends State<BillingScreen> {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(
-                  context.l10n.billingCurrentPlanTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                  child: Text(
+                    context.l10n.billingCurrentPlanTitle,
+                    style: context.labelMedium,
+                  ),
                 ),
-                const SizedBox(height: 8),
-                ListTile(
-                  title: Text(
-                      loaded.currentPlan?.name ?? loaded.subscription.planId),
-                  subtitle: Text(loaded.subscription.status),
-                  trailing: loaded.subscription.cancelAtPeriodEnd
-                      ? Text(context.l10n.billingCancelAtPeriodEnd)
-                      : null,
-                ),
-                if (loaded.currentPlan != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.billingLimitsSummary(
-                      _limitLabel(context, loaded.currentPlan!.projectsLimit),
-                      _limitLabel(context, loaded.currentPlan!.usersLimit),
-                      _limitLabel(context, loaded.currentPlan!.storageLimitGb),
-                      _limitLabel(context, loaded.currentPlan!.photoLimit),
+                AppGroupedCard(
+                  children: [
+                    ListTile(
+                      title: Text(
+                        loaded.currentPlan?.name ?? loaded.subscription.planId,
+                      ),
+                      subtitle: Text(loaded.subscription.status),
+                      trailing: loaded.subscription.cancelAtPeriodEnd
+                          ? Text(context.l10n.billingCancelAtPeriodEnd)
+                          : null,
                     ),
-                  ),
-                ],
-                const SizedBox(height: 24),
-                Text(
-                  context.l10n.billingPlansTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
+                    if (loaded.currentPlan != null)
+                      ListTile(
+                        title: Text(
+                          context.l10n.billingLimitsSummary(
+                            _limitLabel(
+                              context,
+                              loaded.currentPlan!.projectsLimit,
+                            ),
+                            _limitLabel(
+                              context,
+                              loaded.currentPlan!.usersLimit,
+                            ),
+                            _limitLabel(
+                              context,
+                              loaded.currentPlan!.storageLimitGb,
+                            ),
+                            _limitLabel(
+                                context, loaded.currentPlan!.photoLimit),
+                          ),
+                          style: context.bodySmall,
+                        ),
+                      ),
+                  ],
                 ),
-                for (final plan in loaded.plans)
-                  BlocBuilder<CheckoutCubit, CheckoutState>(
-                    bloc: getIt<CheckoutCubit>(),
-                    builder: (context, checkoutState) {
-                      final isSubmitting = checkoutState is CheckoutSubmitting;
-                      return ListTile(
-                        title: Text(plan.name),
-                        subtitle: Text(_formatPrice(plan.monthlyPriceCents)),
-                        trailing: !loaded.isOwner ||
-                                plan.id == loaded.subscription.planId
-                            ? null
-                            : TextButton(
-                                onPressed: isSubmitting
-                                    ? null
-                                    : () => _startUpgrade(plan),
-                                child: Text(context.l10n.billingUpgradeButton),
-                              ),
-                      );
-                    },
+                const SizedBox(height: 24),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                  child: Text(
+                    context.l10n.billingPlansTitle,
+                    style: context.labelMedium,
                   ),
+                ),
+                AppGroupedCard(
+                  children: [
+                    for (final plan in loaded.plans)
+                      BlocBuilder<CheckoutCubit, CheckoutState>(
+                        bloc: getIt<CheckoutCubit>(),
+                        builder: (context, checkoutState) {
+                          final isSubmitting =
+                              checkoutState is CheckoutSubmitting;
+                          return ListTile(
+                            title: Text(plan.name),
+                            subtitle:
+                                Text(_formatPrice(plan.monthlyPriceCents)),
+                            trailing: !loaded.isOwner ||
+                                    plan.id == loaded.subscription.planId
+                                ? null
+                                : TextButton(
+                                    onPressed: isSubmitting
+                                        ? null
+                                        : () => _startUpgrade(plan),
+                                    child: Text(
+                                      context.l10n.billingUpgradeButton,
+                                    ),
+                                  ),
+                          );
+                        },
+                      ),
+                  ],
+                ),
               ],
             );
           },

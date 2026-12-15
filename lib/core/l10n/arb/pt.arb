@@ -6,6 +6,8 @@
     "homeSignedIn": "Sessão iniciada",
     "homeSignedInAs": "Sessão iniciada como {email}",
     "homeSignOut": "Sair",
+    "homeAppearance": "Aparência",
+    "homeDarkMode": "Modo escuro",
     "organizationsTitle": "Organizações",
     "organizationsEmpty": "Você ainda não pertence a nenhuma organização",
     "projectsTitle": "Projetos",

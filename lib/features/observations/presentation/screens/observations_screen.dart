@@ -50,32 +50,40 @@ class _ObservationsScreenState extends State<ObservationsScreen> {
             return Center(child: Text(context.l10n.observationsEmpty));
           }
 
-          return ListView.builder(
-            itemCount: visible.length,
-            itemBuilder: (context, index) {
-              final observation = visible[index];
-              return ListTile(
-                leading: Icon(
-                  observation.kind == 'photo_report'
-                      ? Icons.photo_camera_outlined
-                      : Icons.notes_outlined,
-                ),
-                title: Text(
-                  observation.comment?.isNotEmpty == true
-                      ? observation.comment!
-                      : context.l10n.observationNoComment,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                subtitle: observation.serverId == null
-                    ? Text(context.l10n.observationPendingSync)
-                    : null,
-                onTap: () => context.push(
-                  AppRoutes.observationDetail,
-                  extra: observation,
-                ),
-              );
-            },
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppGroupedCard(
+                dividerIndent: 56,
+                children: [
+                  for (final observation in visible)
+                    ListTile(
+                      leading: Icon(
+                        observation.kind == 'photo_report'
+                            ? Icons.photo_camera_outlined
+                            : Icons.notes_outlined,
+                      ),
+                      title: Text(
+                        observation.comment?.isNotEmpty == true
+                            ? observation.comment!
+                            : context.l10n.observationNoComment,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: observation.serverId == null
+                          ? Text(
+                              context.l10n.observationPendingSync,
+                              style: TextStyle(color: context.warningColor),
+                            )
+                          : null,
+                      onTap: () => context.push(
+                        AppRoutes.observationDetail,
+                        extra: observation,
+                      ),
+                    ),
+                ],
+              ),
+            ],
           );
         },
       ),

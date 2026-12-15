@@ -29,6 +29,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeSignOut => 'Cerrar sesión';
 
   @override
+  String get homeAppearance => 'Apariencia';
+
+  @override
+  String get homeDarkMode => 'Modo oscuro';
+
+  @override
   String get organizationsTitle => 'Organizaciones';
 
   @override

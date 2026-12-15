@@ -22,6 +22,7 @@ import 'package:nodorap/core/router/auth_notifier.dart' as _i909;
 import 'package:nodorap/core/sync/document_upload_service.dart' as _i437;
 import 'package:nodorap/core/sync/sync_engine.dart' as _i492;
 import 'package:nodorap/core/sync/sync_remote_datasource.dart' as _i922;
+import 'package:nodorap/core/theme/theme_mode_cubit.dart' as _i287;
 import 'package:nodorap/core/utils/helpers/app_info_helper.dart' as _i702;
 import 'package:nodorap/core/utils/services/network_service.dart' as _i612;
 import 'package:nodorap/core/utils/services/preferences_service.dart' as _i257;
@@ -199,6 +200,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i516.OrganizationsRepository>(() =>
         _i997.OrganizationsRepositoryImpl(
             gh<_i110.OrganizationsRemoteDatasource>()));
+    gh.lazySingleton<_i287.ThemeModeCubit>(
+        () => _i287.ThemeModeCubit(gh<_i257.PreferencesService>()));
     gh.lazySingleton<_i702.AppInfoHelper>(
         () => _i702.AppInfoHelper(gh<_i655.PackageInfo>()));
     gh.lazySingleton<_i909.AuthNotifier>(

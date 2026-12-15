@@ -55,25 +55,33 @@ class _MinutesScreenState extends State<MinutesScreen> {
             return Center(child: Text(context.l10n.minutesEmpty));
           }
 
-          return ListView.builder(
-            itemCount: minutes.length,
-            itemBuilder: (context, index) {
-              final minute = minutes[index];
-              return ListTile(
-                title: Text(minute.topic),
-                subtitle: Text(
-                  minute.serverId == null
-                      ? context.l10n.minutePendingSync
-                      : minute.isFinished
-                          ? context.l10n.minuteFinishedBadge
-                          : '',
-                ),
-                onTap: () => context.push(
-                  AppRoutes.minuteDetail,
-                  extra: minute,
-                ),
-              );
-            },
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppGroupedCard(
+                children: [
+                  for (final minute in minutes)
+                    ListTile(
+                      title: Text(minute.topic),
+                      subtitle: minute.serverId == null
+                          ? Text(
+                              context.l10n.minutePendingSync,
+                              style: TextStyle(color: context.warningColor),
+                            )
+                          : minute.isFinished
+                              ? Text(
+                                  context.l10n.minuteFinishedBadge,
+                                  style: TextStyle(color: context.successColor),
+                                )
+                              : null,
+                      onTap: () => context.push(
+                        AppRoutes.minuteDetail,
+                        extra: minute,
+                      ),
+                    ),
+                ],
+              ),
+            ],
           );
         },
       ),

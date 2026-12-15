@@ -51,26 +51,29 @@ class _OrganizationsScreenState extends State<OrganizationsScreen> {
                 failure: (failure) => Center(child: Text(failure.message)),
                 loaded: (organizations) => organizations.isEmpty
                     ? Center(child: Text(context.l10n.organizationsEmpty))
-                    : ListView.builder(
-                        itemCount: organizations.length,
-                        itemBuilder: (context, index) {
-                          final organization = organizations[index];
-                          final isActive =
-                              organization.id == activeOrganizationId;
-
-                          return ListTile(
-                            title: Text(organization.name),
-                            trailing: isActive
-                                ? Icon(
-                                    Icons.check_circle,
-                                    color: context.primaryColor,
-                                  )
-                                : null,
-                            enabled: !isSwitching && !isActive,
-                            onTap: () => getIt<ActiveOrgCubit>()
-                                .switchOrganization(organization.id),
-                          );
-                        },
+                    : ListView(
+                        padding: const EdgeInsets.all(16),
+                        children: [
+                          AppGroupedCard(
+                            children: [
+                              for (final organization in organizations)
+                                ListTile(
+                                  title: Text(organization.name),
+                                  trailing:
+                                      organization.id == activeOrganizationId
+                                          ? Icon(
+                                              Icons.check_circle,
+                                              color: context.primaryColor,
+                                            )
+                                          : null,
+                                  enabled: !isSwitching &&
+                                      organization.id != activeOrganizationId,
+                                  onTap: () => getIt<ActiveOrgCubit>()
+                                      .switchOrganization(organization.id),
+                                ),
+                            ],
+                          ),
+                        ],
                       ),
               );
             },

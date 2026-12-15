@@ -77,21 +77,30 @@ class _ProjectMembersScreenState extends State<ProjectMembersScreen> {
             failure: (failure) => Center(child: Text(failure.message)),
             loaded: (members) => members.isEmpty
                 ? Center(child: Text(context.l10n.projectMembersEmpty))
-                : ListView.builder(
-                    itemCount: members.length,
-                    itemBuilder: (context, index) {
-                      final member = members[index];
-                      return ListTile(
-                        title: Text(member.name),
-                        subtitle: Text('${member.email} · ${member.roleName}'),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.person_remove_outlined),
-                          tooltip: context.l10n.projectRemoveMemberConfirmTitle,
-                          onPressed: () =>
-                              _confirmRemove(context, member.userId),
-                        ),
-                      );
-                    },
+                : ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      AppGroupedCard(
+                        children: [
+                          for (final member in members)
+                            ListTile(
+                              title: Text(member.name),
+                              subtitle: Text(
+                                '${member.email} · ${member.roleName}',
+                              ),
+                              trailing: IconButton(
+                                icon: const Icon(
+                                  Icons.person_remove_outlined,
+                                ),
+                                tooltip: context
+                                    .l10n.projectRemoveMemberConfirmTitle,
+                                onPressed: () =>
+                                    _confirmRemove(context, member.userId),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
                   ),
           );
         },

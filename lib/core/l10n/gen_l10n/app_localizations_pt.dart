@@ -29,6 +29,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeSignOut => 'Sair';
 
   @override
+  String get homeAppearance => 'Aparência';
+
+  @override
+  String get homeDarkMode => 'Modo escuro';
+
+  @override
   String get organizationsTitle => 'Organizações';
 
   @override

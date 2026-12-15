@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -45,6 +46,22 @@ class PreferencesService {
   int get lastSyncCursor => _prefs.getInt('last_sync_cursor') ?? 0;
 
   set lastSyncCursor(int value) => _prefs.setInt('last_sync_cursor', value);
+
+  // ---------------------------------------------------------------------------
+  // Theme mode (Fase 8 polish) — survives sign-out/clear deliberately
+  // (not reset in [clear]): it's a device display preference, not
+  // per-user account state.
+  // ---------------------------------------------------------------------------
+
+  ThemeMode get themeMode {
+    return switch (_prefs.getString('theme_mode')) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+  }
+
+  set themeMode(ThemeMode value) => _prefs.setString('theme_mode', value.name);
 
   Future<void> clear() => _prefs.clear();
 }

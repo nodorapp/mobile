@@ -54,21 +54,30 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                       Center(child: Text(context.l10n.projectsEmpty)),
                     ],
                   )
-                : ListView.builder(
-                    itemCount: projects.length,
-                    itemBuilder: (context, index) {
-                      final project = projects[index];
-                      return ListTile(
-                        title: Text(project.name),
-                        subtitle: project.serverId == null
-                            ? Text(context.l10n.projectPendingSync)
-                            : null,
-                        onTap: () => context.push(
-                          AppRoutes.projectDetail,
-                          extra: project,
-                        ),
-                      );
-                    },
+                : ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      AppGroupedCard(
+                        children: [
+                          for (final project in projects)
+                            ListTile(
+                              title: Text(project.name),
+                              subtitle: project.serverId == null
+                                  ? Text(
+                                      context.l10n.projectPendingSync,
+                                      style: TextStyle(
+                                        color: context.warningColor,
+                                      ),
+                                    )
+                                  : null,
+                              onTap: () => context.push(
+                                AppRoutes.projectDetail,
+                                extra: project,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
                   ),
           );
         },

@@ -48,32 +48,40 @@ class _ChecklistsScreenState extends State<ChecklistsScreen> {
             return Center(child: Text(context.l10n.checklistsEmpty));
           }
 
-          return ListView.builder(
-            itemCount: checklists.length,
-            itemBuilder: (context, index) {
-              final checklist = checklists[index];
-              return ListTile(
-                title: Text(
-                  checklist.location?.isNotEmpty == true
-                      ? checklist.location!
-                      : context.l10n.checklistNoLocation,
-                ),
-                subtitle: Text(
-                  checklist.serverId == null
-                      ? context.l10n.checklistPendingSync
-                      : checklist.isFinished
-                          ? context.l10n.checklistFinishedBadge
-                          : '',
-                ),
-                onTap: () => context.push(
-                  AppRoutes.checklistDetail,
-                  extra: ChecklistDetailArgs(
-                    checklist: checklist,
-                    organizationId: widget.project.organizationId,
-                  ),
-                ),
-              );
-            },
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppGroupedCard(
+                children: [
+                  for (final checklist in checklists)
+                    ListTile(
+                      title: Text(
+                        checklist.location?.isNotEmpty == true
+                            ? checklist.location!
+                            : context.l10n.checklistNoLocation,
+                      ),
+                      subtitle: checklist.serverId == null
+                          ? Text(
+                              context.l10n.checklistPendingSync,
+                              style: TextStyle(color: context.warningColor),
+                            )
+                          : checklist.isFinished
+                              ? Text(
+                                  context.l10n.checklistFinishedBadge,
+                                  style: TextStyle(color: context.successColor),
+                                )
+                              : null,
+                      onTap: () => context.push(
+                        AppRoutes.checklistDetail,
+                        extra: ChecklistDetailArgs(
+                          checklist: checklist,
+                          organizationId: widget.project.organizationId,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
           );
         },
       ),

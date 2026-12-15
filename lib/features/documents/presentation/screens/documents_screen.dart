@@ -54,23 +54,31 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
             return Center(child: Text(context.l10n.documentsEmpty));
           }
 
-          return ListView.builder(
-            itemCount: documents.length,
-            itemBuilder: (context, index) {
-              final document = documents[index];
-              return ListTile(
-                leading: const Icon(Icons.description_outlined),
-                title: Text(document.title),
-                subtitle: Text(
-                  document.serverId == null
-                      ? context.l10n.documentPendingSync
-                      : _statusLabel(
-                          context,
-                          hasLocalFile: document.localFilePath != null,
-                        ),
-                ),
-              );
-            },
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppGroupedCard(
+                dividerIndent: 56,
+                children: [
+                  for (final document in documents)
+                    ListTile(
+                      leading: const Icon(Icons.description_outlined),
+                      title: Text(document.title),
+                      subtitle: document.serverId == null
+                          ? Text(
+                              context.l10n.documentPendingSync,
+                              style: TextStyle(color: context.warningColor),
+                            )
+                          : Text(
+                              _statusLabel(
+                                context,
+                                hasLocalFile: document.localFilePath != null,
+                              ),
+                            ),
+                    ),
+                ],
+              ),
+            ],
           );
         },
       ),

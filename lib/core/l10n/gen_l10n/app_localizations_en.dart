@@ -29,6 +29,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSignOut => 'Sign out';
 
   @override
+  String get homeAppearance => 'Appearance';
+
+  @override
+  String get homeDarkMode => 'Dark mode';
+
+  @override
   String get organizationsTitle => 'Organizations';
 
   @override

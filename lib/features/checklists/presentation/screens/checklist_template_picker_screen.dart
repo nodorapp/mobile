@@ -98,22 +98,28 @@ class _ChecklistTemplatePickerScreenState
                     ? Center(
                         child: Text(context.l10n.checklistTemplatesEmpty),
                       )
-                    : ListView.builder(
-                        itemCount: templates.length,
-                        itemBuilder: (context, index) {
-                          final template = templates[index];
-                          return ListTile(
-                            title: Text(template.name),
-                            subtitle: template.norm?.isNotEmpty == true
-                                ? Text(template.norm!)
-                                : null,
-                            trailing: template.isMaster
-                                ? const Icon(Icons.public_outlined)
-                                : null,
-                            onTap: () =>
-                                _pickLocationAndCreate(context, template),
-                          );
-                        },
+                    : ListView(
+                        padding: const EdgeInsets.all(16),
+                        children: [
+                          AppGroupedCard(
+                            children: [
+                              for (final template in templates)
+                                ListTile(
+                                  title: Text(template.name),
+                                  subtitle: template.norm?.isNotEmpty == true
+                                      ? Text(template.norm!)
+                                      : null,
+                                  trailing: template.isMaster
+                                      ? const Icon(Icons.public_outlined)
+                                      : null,
+                                  onTap: () => _pickLocationAndCreate(
+                                    context,
+                                    template,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
                       ),
               );
             },

@@ -29,6 +29,14 @@
     "@homeSignOut": {
         "description": "Label on the sign-out button"
     },
+    "homeAppearance": "Appearance",
+    "@homeAppearance": {
+        "description": "Section label above the dark mode switch on the home screen"
+    },
+    "homeDarkMode": "Dark mode",
+    "@homeDarkMode": {
+        "description": "Label on the home screen's dark mode switch row"
+    },
     "organizationsTitle": "Organizations",
     "@organizationsTitle": {
         "description": "Title of the organizations list/switcher screen, and the tooltip on the button that opens it"

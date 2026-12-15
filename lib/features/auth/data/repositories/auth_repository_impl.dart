@@ -66,11 +66,10 @@ class AuthRepositoryImpl with NetworkMixin implements AuthRepository {
   Future<void> _revokeCurrentSessionBestEffort(String deviceId) async {
     try {
       final sessions = await _remote.listSessions();
-      final currentSessionId = sessions
-          .firstWhere(
-            (s) => s['device_id'] == deviceId,
-            orElse: () => const {},
-          )['id'] as String?;
+      final currentSessionId = sessions.firstWhere(
+        (s) => s['device_id'] == deviceId,
+        orElse: () => const {},
+      )['id'] as String?;
 
       if (currentSessionId != null) {
         await _remote.revokeSession(currentSessionId);

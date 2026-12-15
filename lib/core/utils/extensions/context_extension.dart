@@ -22,6 +22,10 @@ extension BuildContextX on BuildContext {
   Color get surfaceColor => theme.colorScheme.surface;
   Color get onBackgroundColor => theme.colorScheme.onSurface;
   Color get scaffoldBackgroundColor => theme.scaffoldBackgroundColor;
+  Color get successColor => theme.extension<AppStatusColors>()!.success;
+  Color get warningColor => theme.extension<AppStatusColors>()!.warning;
+  Color get mutedTextColor => theme.textTheme.bodySmall!.color!;
+  Color get disabledFillColor => theme.disabledColor;
   TextStyle get displayLarge => theme.textTheme.displayLarge!;
   TextStyle get displayMedium => theme.textTheme.displayMedium!;
   TextStyle get displaySmall => theme.textTheme.displaySmall!;

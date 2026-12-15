@@ -7,6 +7,7 @@ import 'package:nodorap/features/organizations/organizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Stands in for the real (Firebase + Dio backed) [AuthRepository] so
 /// these widget tests never touch the network or Firebase — they only
@@ -59,6 +60,7 @@ class _FakeProfileRepository implements ProfileRepository {
 /// delegates registered, so that throws before the screen ever renders.
 Widget _wrapWithLocalizations(Widget home) {
   return MaterialApp(
+    theme: AppTheme.light,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: home,
@@ -68,8 +70,11 @@ Widget _wrapWithLocalizations(Widget home) {
 void main() {
   late _FakeAuthRepository fakeAuthRepository;
 
-  setUp(() {
+  setUp(() async {
     fakeAuthRepository = _FakeAuthRepository();
+    SharedPreferences.setMockInitialValues({});
+    final preferences = PreferencesService(await SharedPreferences.getInstance());
+
     getIt
       ..registerLazySingleton<AuthCubit>(
         () => AuthCubit(fakeAuthRepository),
@@ -86,6 +91,9 @@ void main() {
       )
       ..registerLazySingleton<ActiveOrgCubit>(
         () => ActiveOrgCubit(_FakeProfileRepository(), getIt<AuthNotifier>()),
+      )
+      ..registerLazySingleton<ThemeModeCubit>(
+        () => ThemeModeCubit(preferences),
       );
   });
 
@@ -130,7 +138,7 @@ void main() {
       await tester.pumpWidget(_wrapWithLocalizations(const HomeScreen()));
       await tester.pump();
 
-      await tester.tap(find.byType(ElevatedButton));
+      await tester.tap(find.text('Sign out'));
       await tester.pumpAndSettle();
 
       expect(find.text('Sign out'), findsOneWidget);

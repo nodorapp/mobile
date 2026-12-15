@@ -135,10 +135,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
             : [
                 TextButton(
                   onPressed: _confirmClose,
-                  child: Text(
-                    context.l10n.ticketCloseConfirm,
-                    style: const TextStyle(color: Colors.white),
-                  ),
+                  child: Text(context.l10n.ticketCloseConfirm),
                 ),
               ],
       ),

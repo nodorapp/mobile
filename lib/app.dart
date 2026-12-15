@@ -18,9 +18,16 @@ Future<void> run(String environment) async {
 
   Bloc.observer = const AppBlocObserver();
 
+  // Matches whichever of light/dark the OS is in for the brief window
+  // before the first screen's own AppBar renders and takes over via
+  // AppTheme's own per-brightness `systemOverlayStyle` (app_theme.dart).
+  final isDark =
+      WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+          Brightness.dark;
   SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarBrightness: Brightness.dark,
+    SystemUiOverlayStyle(
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
       statusBarColor: Colors.transparent,
       systemStatusBarContrastEnforced: false,
     ),
@@ -55,22 +62,24 @@ class MyApp extends StatelessWidget {
       designSize: const Size(390, 844),
       builder: (context, child) => KeyboardDismisser(
         behavior: HitTestBehavior.translucent,
-        child: MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          scaffoldMessengerKey: AppKeys.scaffoldMessengerKey,
-          routerConfig: router,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-            useMaterial3: true,
-          ),
-          title: getIt<AppInfoHelper>().name,
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: TextScaler.linear(0.95),
+        child: BlocBuilder<ThemeModeCubit, ThemeMode>(
+          bloc: getIt<ThemeModeCubit>(),
+          builder: (context, themeMode) => MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            scaffoldMessengerKey: AppKeys.scaffoldMessengerKey,
+            routerConfig: router,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeMode,
+            title: getIt<AppInfoHelper>().name,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(0.95),
+              ),
+              child: child!,
             ),
-            child: child!,
           ),
         ),
       ),

@@ -100,6 +100,25 @@ flutter:
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
 
+  # Inter (SIL OFL, assets/fonts/OFL.txt) — bundled locally rather than
+  # fetched at runtime (e.g. via google_fonts), since field crews can't
+  # depend on having a connection the first time the app opens a screen
+  # (ADR-0019's offline-first stance applies to the UI too, not just data).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter[opsz,wght].ttf
+          weight: 400
+        - asset: assets/fonts/Inter[opsz,wght].ttf
+          weight: 500
+        - asset: assets/fonts/Inter[opsz,wght].ttf
+          weight: 600
+        - asset: assets/fonts/Inter[opsz,wght].ttf
+          weight: 700
+        - asset: assets/fonts/Inter-Italic[opsz,wght].ttf
+          style: italic
+          weight: 400
+
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
   # "family" key with the font family name, and a "fonts" key with a

@@ -133,6 +133,18 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get homeSignOut;
 
+  /// Section label above the dark mode switch on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get homeAppearance;
+
+  /// Label on the home screen's dark mode switch row
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get homeDarkMode;
+
   /// Title of the organizations list/switcher screen, and the tooltip on the button that opens it
   ///
   /// In en, this message translates to:

@@ -110,19 +110,26 @@ class _TicketsScreenState extends State<TicketsScreen> {
             return Center(child: Text(context.l10n.ticketsEmpty));
           }
 
-          return ListView.builder(
-            itemCount: tickets.length,
-            itemBuilder: (context, index) {
-              final ticket = tickets[index];
-              return ListTile(
-                title: Text(ticket.title),
-                trailing: ticket.isClosed
-                    ? Text(context.l10n.ticketClosedBadge)
-                    : null,
-                onTap: () =>
-                    context.push(AppRoutes.ticketDetail, extra: ticket),
-              );
-            },
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              AppGroupedCard(
+                children: [
+                  for (final ticket in tickets)
+                    ListTile(
+                      title: Text(ticket.title),
+                      trailing: ticket.isClosed
+                          ? Text(
+                              context.l10n.ticketClosedBadge,
+                              style: TextStyle(color: context.successColor),
+                            )
+                          : null,
+                      onTap: () =>
+                          context.push(AppRoutes.ticketDetail, extra: ticket),
+                    ),
+                ],
+              ),
+            ],
           );
         },
       ),
