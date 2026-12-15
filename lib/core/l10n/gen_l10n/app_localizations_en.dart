@@ -85,4 +85,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projectRemoveMemberConfirmMessage =>
       'They\'ll lose access to this project.';
+
+  @override
+  String get observationsTitle => 'Observations';
+
+  @override
+  String get observationsEmpty => 'No observations yet — tap + to create one';
+
+  @override
+  String get observationPendingSync => 'Pending sync';
+
+  @override
+  String get observationNoComment => '(no comment)';
+
+  @override
+  String get observationCreateTitle => 'New observation';
+
+  @override
+  String get observationEditTitle => 'Edit observation';
+
+  @override
+  String get observationKindPhotoReport => 'Photo report';
+
+  @override
+  String get observationKindFieldNote => 'Field note';
+
+  @override
+  String get observationCommentLabel => 'Comment';
+
+  @override
+  String get observationClassificationLabel => 'Classification (1-5)';
+
+  @override
+  String observationClassificationValue(int level) {
+    return 'Classification: $level/5';
+  }
+
+  @override
+  String get observationSaveButton => 'Save';
+
+  @override
+  String get observationHideConfirmTitle => 'Hide observation?';
+
+  @override
+  String get observationHideConfirmMessage =>
+      'It will no longer show up in the project\'s observation list.';
+
+  @override
+  String get observationHideCancel => 'Cancel';
+
+  @override
+  String get observationHideConfirm => 'Hide';
+
+  @override
+  String get observationMediaTitle => 'Photos';
+
+  @override
+  String get observationMediaEmpty => 'No photos yet';
+
+  @override
+  String get observationTakePhoto => 'Take photo';
+
+  @override
+  String get observationChooseFromGallery => 'Choose from gallery';
 }

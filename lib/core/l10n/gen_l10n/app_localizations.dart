@@ -246,6 +246,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They\'ll lose access to this project.'**
   String get projectRemoveMemberConfirmMessage;
+
+  /// Title of the observations list screen, and the button on the project detail screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Observations'**
+  String get observationsTitle;
+
+  /// Shown on the observations screen when the project has no observations
+  ///
+  /// In en, this message translates to:
+  /// **'No observations yet — tap + to create one'**
+  String get observationsEmpty;
+
+  /// Shown on an observation that was created offline and hasn't reached the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sync'**
+  String get observationPendingSync;
+
+  /// Shown in the observations list in place of an empty comment
+  ///
+  /// In en, this message translates to:
+  /// **'(no comment)'**
+  String get observationNoComment;
+
+  /// Title of the observation creation form
+  ///
+  /// In en, this message translates to:
+  /// **'New observation'**
+  String get observationCreateTitle;
+
+  /// Title of the observation edit form, and the tooltip on its edit button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit observation'**
+  String get observationEditTitle;
+
+  /// Label for the photo_report observation kind
+  ///
+  /// In en, this message translates to:
+  /// **'Photo report'**
+  String get observationKindPhotoReport;
+
+  /// Label for the field_note observation kind
+  ///
+  /// In en, this message translates to:
+  /// **'Field note'**
+  String get observationKindFieldNote;
+
+  /// Label on the observation comment field
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get observationCommentLabel;
+
+  /// Label above the observation classification selector
+  ///
+  /// In en, this message translates to:
+  /// **'Classification (1-5)'**
+  String get observationClassificationLabel;
+
+  /// Shown on the observation detail screen when it has a classification
+  ///
+  /// In en, this message translates to:
+  /// **'Classification: {level}/5'**
+  String observationClassificationValue(int level);
+
+  /// Label on the observation form's submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get observationSaveButton;
+
+  /// Title of the hide-observation confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Hide observation?'**
+  String get observationHideConfirmTitle;
+
+  /// Body of the hide-observation confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'It will no longer show up in the project\'s observation list.'**
+  String get observationHideConfirmMessage;
+
+  /// Cancel button on the hide-observation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get observationHideCancel;
+
+  /// Confirm button on the hide-observation dialog, and the tooltip on the observation's hide button
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get observationHideConfirm;
+
+  /// Title of the observation media screen, and the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get observationMediaTitle;
+
+  /// Shown on the observation media screen when the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet'**
+  String get observationMediaEmpty;
+
+  /// Option to open the camera when attaching a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get observationTakePhoto;
+
+  /// Option to pick an existing photo when attaching one
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get observationChooseFromGallery;
 }
 
 class _AppLocalizationsDelegate

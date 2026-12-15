@@ -18,6 +18,10 @@ final class AppRoutes {
   static const projectForm = '/projects/form';
   static const projectDetail = '/projects/detail';
   static const projectMembers = '/projects/members';
+  static const observations = '/observations';
+  static const observationForm = '/observations/form';
+  static const observationDetail = '/observations/detail';
+  static const observationMedia = '/observations/media';
 }
 
 // ---------------------------------------------------------------------------
@@ -116,6 +120,45 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: ProjectMembersScreen(projectServerId: state.extra! as String),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.observations,
+      name: 'observations',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ObservationsScreen(projectId: state.extra! as String),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.observationForm,
+      name: 'observationForm',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ObservationFormScreen(
+          projectId: (state.extra! as ObservationFormArgs).projectId,
+          observation: (state.extra! as ObservationFormArgs).observation,
+        ),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.observationDetail,
+      name: 'observationDetail',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ObservationDetailScreen(
+          observation: state.extra! as Observation,
+        ),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.observationMedia,
+      name: 'observationMedia',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ObservationMediaScreen(
+          observationServerId: state.extra! as String,
+        ),
       ),
     ),
   ];

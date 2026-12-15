@@ -87,4 +87,68 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectRemoveMemberConfirmMessage =>
       'Perderá acceso a este proyecto.';
+
+  @override
+  String get observationsTitle => 'Observaciones';
+
+  @override
+  String get observationsEmpty =>
+      'Todavía no hay observaciones — toca + para crear una';
+
+  @override
+  String get observationPendingSync => 'Pendiente de sincronizar';
+
+  @override
+  String get observationNoComment => '(sin comentario)';
+
+  @override
+  String get observationCreateTitle => 'Nueva observación';
+
+  @override
+  String get observationEditTitle => 'Editar observación';
+
+  @override
+  String get observationKindPhotoReport => 'Reporte fotográfico';
+
+  @override
+  String get observationKindFieldNote => 'Nota de campo';
+
+  @override
+  String get observationCommentLabel => 'Comentario';
+
+  @override
+  String get observationClassificationLabel => 'Clasificación (1-5)';
+
+  @override
+  String observationClassificationValue(int level) {
+    return 'Clasificación: $level/5';
+  }
+
+  @override
+  String get observationSaveButton => 'Guardar';
+
+  @override
+  String get observationHideConfirmTitle => '¿Ocultar observación?';
+
+  @override
+  String get observationHideConfirmMessage =>
+      'Dejará de aparecer en la lista de observaciones del proyecto.';
+
+  @override
+  String get observationHideCancel => 'Cancelar';
+
+  @override
+  String get observationHideConfirm => 'Ocultar';
+
+  @override
+  String get observationMediaTitle => 'Fotos';
+
+  @override
+  String get observationMediaEmpty => 'Todavía no hay fotos';
+
+  @override
+  String get observationTakePhoto => 'Tomar foto';
+
+  @override
+  String get observationChooseFromGallery => 'Elegir de la galería';
 }

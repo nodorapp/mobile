@@ -19,7 +19,7 @@ class FirebaseEnvironmentOptions {
       case 'production':
         return production.DefaultFirebaseOptions.currentPlatform;
       case 'development':
-        return development.DefaultFirebaseOptions.currentPlatform; 
+        return development.DefaultFirebaseOptions.currentPlatform;
       case 'staging':
       default:
         throw UnsupportedError(

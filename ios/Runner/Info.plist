@@ -45,6 +45,10 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Nodorap needs camera access to attach photos to observations.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Nodorap needs photo library access to attach photos to observations.</string>
 	<!-- Google Sign-In OAuth redirect URL schemes, one per flavor's iOS
 	     client ID (see firebase_options_development.dart / _production.dart).
 	     There's no per-flavor Info.plist yet, so every scheme that could

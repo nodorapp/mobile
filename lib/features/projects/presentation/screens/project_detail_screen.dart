@@ -114,7 +114,15 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
                     style: context.bodyMedium,
                   ),
                 const SizedBox(height: 24),
-                if (isSynced)
+                OutlinedButton(
+                  onPressed: () => context.push(
+                    AppRoutes.observations,
+                    extra: widget.project.id,
+                  ),
+                  child: Text(context.l10n.observationsTitle),
+                ),
+                if (isSynced) ...[
+                  const SizedBox(height: 8),
                   OutlinedButton(
                     onPressed: () => context.push(
                       AppRoutes.projectMembers,
@@ -122,6 +130,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
                     ),
                     child: Text(context.l10n.projectMembersTitle),
                   ),
+                ],
               ],
             ),
           ),

@@ -21,7 +21,9 @@ abstract class IDocumentUploadService {
 }
 
 @LazySingleton(as: IDocumentUploadService)
-class DocumentUploadService with RequestMixin implements IDocumentUploadService {
+class DocumentUploadService
+    with RequestMixin
+    implements IDocumentUploadService {
   @override
   Future<void> uploadAndConfirm({
     required String documentServerId,

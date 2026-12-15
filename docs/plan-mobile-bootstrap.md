@@ -243,7 +243,33 @@ Orden sugerido (de menor a mayor dependencia entre sí):
     editar, éxito/falla de eliminar, y quitar un miembro recargando la lista. `flutter analyze`
     (0 errores) y `flutter test` (20/20) en verde; build APK de desarrollo verificado. Sin
     cambios en `api/` — los endpoints ya existentes alcanzaron para todo lo que sí se construyó.
-- [ ] `observations`
+- [x] `observations`
+  - **Mismo split que `projects`**: crear es offline-first (ADR-0031: `observation` es otro
+    agregado del protocolo de sync) vía `ObservationsRepository.createObservation` +
+    `SyncEngine.enqueue`; listar es local y reactivo (`watchObservations` sobre
+    `LocalObservations.watch()`). Editar (comentario/clasificación) y ocultar ("eliminar": la
+    tabla no tiene borrado real) son solo REST (`PATCH`/`DELETE /observations/{id}`, también
+    full-replace) y requieren `serverId`.
+  - **Gap de backend encontrado y evitado, no parcheado**: `PATCH /observations/{id}`
+    (`api/internal/observations/http/handlers.go`'s `updateObservation`) ignora cualquier
+    `status` del cuerpo y siempre reenvía `StatusOpen` al servicio — hoy no existe ninguna forma
+    de marcar una observación como `closed` a través de esta API. Por eso el cliente no expone
+    ningún control de "cerrar" en la UI (solo "ocultar", que es un campo `is_hidden` aparte);
+    añadir uno habría sido una función rota.
+  - **Fotos (`photo_report`)**: adjuntar foto implementado con el mismo flujo de 2 fases que
+    documentos (`POST /observations/{id}/media` → `PUT` a la URL firmada → `POST
+    /media/{id}/confirm`), pero solo-REST igual que editar/ocultar — no hay entidad `media` en el
+    protocolo de sync, así que una observación sin `serverId` todavía no puede recibir fotos.
+    Selección de imagen vía el paquete nuevo `image_picker` (cámara o galería, hoja de opciones);
+    se agregaron `NSCameraUsageDescription`/`NSPhotoLibraryUsageDescription` en el `Info.plist`
+    de iOS — Android no necesitó cambios de manifiesto. Al listar fotos se resuelve la URL de
+    descarga (`GET /media/{id}/download-url`) de cada una ya disponible.
+  - Entrypoint: botón "Observations" en `ProjectDetailScreen`, rutas `/observations`,
+    `/observations/form`, `/observations/detail`, `/observations/media`.
+  - Verificado con 6 tests nuevos (`test/features/observations/observations_cubits_test.dart`):
+    reactividad de `ObservationsListCubit`, éxito/falla de crear y editar, éxito/falla de ocultar,
+    y adjuntar una foto recargando la lista de medios. `flutter analyze` (0 errores) y
+    `flutter test` (26/26) en verde; build APK de desarrollo verificado. Sin cambios en `api/`.
 - [ ] `checklists` (incl. templates premium → ver Fase 7, entitlements)
 - [ ] `minutes`
 - [ ] `documents` (metadata + flujo de adjuntos, mismo patrón presigned que las fotos)

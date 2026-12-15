@@ -104,5 +104,90 @@
     "projectRemoveMemberConfirmMessage": "They'll lose access to this project.",
     "@projectRemoveMemberConfirmMessage": {
         "description": "Body of the remove-member confirmation dialog"
+    },
+    "observationsTitle": "Observations",
+    "@observationsTitle": {
+        "description": "Title of the observations list screen, and the button on the project detail screen that opens it"
+    },
+    "observationsEmpty": "No observations yet — tap + to create one",
+    "@observationsEmpty": {
+        "description": "Shown on the observations screen when the project has no observations"
+    },
+    "observationPendingSync": "Pending sync",
+    "@observationPendingSync": {
+        "description": "Shown on an observation that was created offline and hasn't reached the server yet"
+    },
+    "observationNoComment": "(no comment)",
+    "@observationNoComment": {
+        "description": "Shown in the observations list in place of an empty comment"
+    },
+    "observationCreateTitle": "New observation",
+    "@observationCreateTitle": {
+        "description": "Title of the observation creation form"
+    },
+    "observationEditTitle": "Edit observation",
+    "@observationEditTitle": {
+        "description": "Title of the observation edit form, and the tooltip on its edit button"
+    },
+    "observationKindPhotoReport": "Photo report",
+    "@observationKindPhotoReport": {
+        "description": "Label for the photo_report observation kind"
+    },
+    "observationKindFieldNote": "Field note",
+    "@observationKindFieldNote": {
+        "description": "Label for the field_note observation kind"
+    },
+    "observationCommentLabel": "Comment",
+    "@observationCommentLabel": {
+        "description": "Label on the observation comment field"
+    },
+    "observationClassificationLabel": "Classification (1-5)",
+    "@observationClassificationLabel": {
+        "description": "Label above the observation classification selector"
+    },
+    "observationClassificationValue": "Classification: {level}/5",
+    "@observationClassificationValue": {
+        "description": "Shown on the observation detail screen when it has a classification",
+        "placeholders": {
+            "level": {
+                "type": "int"
+            }
+        }
+    },
+    "observationSaveButton": "Save",
+    "@observationSaveButton": {
+        "description": "Label on the observation form's submit button"
+    },
+    "observationHideConfirmTitle": "Hide observation?",
+    "@observationHideConfirmTitle": {
+        "description": "Title of the hide-observation confirmation dialog"
+    },
+    "observationHideConfirmMessage": "It will no longer show up in the project's observation list.",
+    "@observationHideConfirmMessage": {
+        "description": "Body of the hide-observation confirmation dialog"
+    },
+    "observationHideCancel": "Cancel",
+    "@observationHideCancel": {
+        "description": "Cancel button on the hide-observation dialog"
+    },
+    "observationHideConfirm": "Hide",
+    "@observationHideConfirm": {
+        "description": "Confirm button on the hide-observation dialog, and the tooltip on the observation's hide button"
+    },
+    "observationMediaTitle": "Photos",
+    "@observationMediaTitle": {
+        "description": "Title of the observation media screen, and the button that opens it"
+    },
+    "observationMediaEmpty": "No photos yet",
+    "@observationMediaEmpty": {
+        "description": "Shown on the observation media screen when the list is empty"
+    },
+    "observationTakePhoto": "Take photo",
+    "@observationTakePhoto": {
+        "description": "Option to open the camera when attaching a photo"
+    },
+    "observationChooseFromGallery": "Choose from gallery",
+    "@observationChooseFromGallery": {
+        "description": "Option to pick an existing photo when attaching one"
     }
 }

@@ -63,8 +63,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '689294501544',
     projectId: 'nodorap-a1b67',
     storageBucket: 'nodorap-a1b67.firebasestorage.app',
-    androidClientId: '689294501544-ev99s74oj9uv6ln9lepa47gi55jptmbv.apps.googleusercontent.com',
-    iosClientId: '689294501544-slf875mjimqgk4ar4osanur4imbeoaob.apps.googleusercontent.com',
+    androidClientId:
+        '689294501544-ev99s74oj9uv6ln9lepa47gi55jptmbv.apps.googleusercontent.com',
+    iosClientId:
+        '689294501544-slf875mjimqgk4ar4osanur4imbeoaob.apps.googleusercontent.com',
     iosBundleId: 'com.nodorap.app.dev',
   );
 }

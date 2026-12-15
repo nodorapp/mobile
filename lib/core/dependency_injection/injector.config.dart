@@ -36,6 +36,19 @@ import 'package:nodorap/features/auth/data/repositories/auth_repository_impl.dar
 import 'package:nodorap/features/auth/domain/domain.dart' as _i842;
 import 'package:nodorap/features/auth/presentation/cubit/auth_cubit.dart'
     as _i48;
+import 'package:nodorap/features/observations/data/datasources/observations_remote_datasource.dart'
+    as _i604;
+import 'package:nodorap/features/observations/data/repositories/observations_repository_impl.dart'
+    as _i231;
+import 'package:nodorap/features/observations/domain/domain.dart' as _i731;
+import 'package:nodorap/features/observations/presentation/cubit/observation_detail_cubit.dart'
+    as _i928;
+import 'package:nodorap/features/observations/presentation/cubit/observation_form_cubit.dart'
+    as _i125;
+import 'package:nodorap/features/observations/presentation/cubit/observation_media_cubit.dart'
+    as _i1073;
+import 'package:nodorap/features/observations/presentation/cubit/observations_list_cubit.dart'
+    as _i471;
 import 'package:nodorap/features/organizations/data/datasources/organizations_remote_datasource.dart'
     as _i110;
 import 'package:nodorap/features/organizations/data/datasources/profile_remote_datasource.dart'
@@ -95,6 +108,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => modules.dio);
     gh.lazySingleton<_i300.AuthRemoteDatasource>(
         () => _i300.AuthRemoteDatasource());
+    gh.lazySingleton<_i604.ObservationsRemoteDatasource>(
+        () => _i604.ObservationsRemoteDatasource());
     gh.lazySingleton<_i110.OrganizationsRemoteDatasource>(
         () => _i110.OrganizationsRemoteDatasource());
     gh.lazySingleton<_i355.ProfileRemoteDatasource>(
@@ -159,11 +174,25 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i782.ProjectsListCubit(gh<_i545.ProjectsRepository>()));
     gh.lazySingleton<_i85.OrganizationsListCubit>(
         () => _i85.OrganizationsListCubit(gh<_i516.OrganizationsRepository>()));
+    gh.lazySingleton<_i731.ObservationsRepository>(
+        () => _i231.ObservationsRepositoryImpl(
+              gh<_i956.AppDatabase>(),
+              gh<_i956.SyncEngine>(),
+              gh<_i604.ObservationsRemoteDatasource>(),
+            ));
     gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(
         () => _i294.FirebaseGoogleAuthDatasource(
               gh<_i59.FirebaseAuth>(),
               gh<_i956.Flavor>(),
             ));
+    gh.lazySingleton<_i928.ObservationDetailCubit>(
+        () => _i928.ObservationDetailCubit(gh<_i731.ObservationsRepository>()));
+    gh.lazySingleton<_i125.ObservationFormCubit>(
+        () => _i125.ObservationFormCubit(gh<_i731.ObservationsRepository>()));
+    gh.lazySingleton<_i1073.ObservationMediaCubit>(
+        () => _i1073.ObservationMediaCubit(gh<_i731.ObservationsRepository>()));
+    gh.lazySingleton<_i471.ObservationsListCubit>(
+        () => _i471.ObservationsListCubit(gh<_i731.ObservationsRepository>()));
     gh.lazySingleton<_i842.AuthRepository>(() => _i14.AuthRepositoryImpl(
           gh<_i294.FirebaseGoogleAuthDatasource>(),
           gh<_i300.AuthRemoteDatasource>(),
