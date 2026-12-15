@@ -19,5 +19,22 @@ class PreferencesService {
   set onboardingCompleted(bool value) =>
       _prefs.setBool('onboarding_completed', value);
 
+  // ---------------------------------------------------------------------------
+  // "Last active project" — deliberately local-only, never synced to the
+  // backend or through the offline sync protocol (ADR-0037): a project
+  // switch happens far more often than an organization switch, often
+  // while offline, so this is purely a per-device landing convenience.
+  // ---------------------------------------------------------------------------
+
+  String? get lastActiveProjectId => _prefs.getString('last_active_project_id');
+
+  set lastActiveProjectId(String? value) {
+    if (value == null) {
+      _prefs.remove('last_active_project_id');
+    } else {
+      _prefs.setString('last_active_project_id', value);
+    }
+  }
+
   Future<void> clear() => _prefs.clear();
 }

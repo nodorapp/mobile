@@ -1,5 +1,6 @@
 import 'package:nodorap/core/core.dart';
 import 'package:nodorap/core/observers/observers.dart';
+import 'package:nodorap/features/organizations/organizations.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,6 +29,12 @@ Future<void> run(String environment) async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await configureDependencies(environment);
   await getIt<AuthNotifier>().initialize();
+
+  // Eagerly instantiate: its constructor reacts to AuthNotifier's current
+  // state right away (session-restore landing, ADR-0037) and keeps
+  // listening for sign-in/sign-out afterward. Being a lazy singleton, it
+  // otherwise wouldn't exist yet to see today's session-restore.
+  getIt<ActiveOrgCubit>();
 
   runApp(MyApp(router: AppRouter.create()));
 }

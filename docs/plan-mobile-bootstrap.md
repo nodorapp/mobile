@@ -57,17 +57,40 @@ hardcodeado en español.
 
 ## Fase 2 — Contexto de organización/proyecto (sin headers)
 
-- [ ] Confirmar que el backend ya expone `current_organization_id` en `GET /me` y lo acepta en
+- [x] Confirmar que el backend ya expone `current_organization_id` en `GET /me` y lo acepta en
       `PATCH /me` (gap detectado en ADR-0037, pendiente de que la sesión de `nodorapp/api` lo
       cierre). Si todavía no está cerrado, esta fase se puede avanzar igual mockeando el campo;
       no bloquea el resto.
-- [ ] Cubit de organización activa: al login, lee `current_organization_id` del `/me` y aterriza
+  - Cerrado del lado `nodorapp/api`: columna `users.current_organization_id` ya existía en el
+    schema pero estaba completamente desconectada — ni `GET /me` la devolvía ni `PATCH /me` la
+    aceptaba. Se hiló por las 4 capas (`organizations.UserProfile` → `ports.Repository` →
+    `postgres.Repository.{FindUserProfile,UpdateUserProfile}` → `http.Handlers`), con
+    `nullif($N, '')::uuid` para permitir desasignar. `go build`/`go vet`/`go test ./...` en
+    verde, incluye test nuevo (`TestService_UpdateMyProfile_RoundTripsCurrentOrganizationID`).
+- [x] Cubit de organización activa: al login, lee `current_organization_id` del `/me` y aterriza
       ahí; al cambiar de organización en la UI, hace `PATCH /me` (conveniencia de sesión, nunca
       para autorización — cada request sigue llevando el id explícito en el path).
-- [ ] "Último proyecto activo": **solo local** (shared_preferences), no se sincroniza — decisión
+  - `lib/features/organizations/` (nuevo): `ProfileRepository`/`ProfileRemoteDatasource` para
+    `GET/PATCH /me`, y `ActiveOrgCubit` (`presentation/cubit/active_org_cubit.dart`). Se
+    enganchó a `AuthNotifier` (reactivo, `addListener`) en vez de que `AuthCubit` lo llame
+    explícitamente — mismo patrón que ya usa el redirect guard del router — así `features/auth`
+    queda desacoplado de `features/organizations`. `app.dart` lo instancia una vez al arranque
+    (`getIt<ActiveOrgCubit>()`, justo después de `AuthNotifier.initialize()`) para que el
+    singleton exista a tiempo de ver el session-restore de hoy. `PATCH /me` del backend sigue
+    exigiendo `display_name`, así que `switchActiveOrganization` reenvía el resto del perfil sin
+    cambios (ADR-0037 ya asume que cambiar de organización es poco frecuente). De paso, se
+    agregó el verbo `patch` a `RequestMixin` (solo tenía get/post/put/delete).
+- [x] "Último proyecto activo": **solo local** (shared_preferences), no se sincroniza — decisión
       ya tomada, revisar si más adelante el uso real pide lo contrario.
-- [ ] Todas las llamadas a la API van con el id de organización/proyecto en el path, nunca en
+  - `PreferencesService.lastActiveProjectId` (`lib/core/utils/services/preferences_service.dart`)
+    — mecanismo listo para cuando Fase 5 construya la UI de proyectos; no hay todavía pantalla
+    que lo consuma.
+- [x] Todas las llamadas a la API van con el id de organización/proyecto en el path, nunca en
       headers custom.
+  - Ya era cierto: `RequestMixin` nunca inyectó headers de organización/proyecto implícitos, y
+    ninguna feature construida hasta ahora (`auth`, el nuevo `organizations`) depende de un
+    "contexto activo" para autorizar — confirmado al revisar `request_mixin.dart` completo, no
+    agregado por esta fase.
 
 ## Fase 3 — Base local (`drift`)
 

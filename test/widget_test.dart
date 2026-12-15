@@ -27,6 +27,17 @@ class _FakeAuthRepository implements AuthRepository {
       const Result.success(empty);
 }
 
+/// Both screens read strings through `context.l10n`, which null-checks
+/// `AppLocalizations.of(context)` — a bare `MaterialApp(home: ...)` has no
+/// delegates registered, so that throws before the screen ever renders.
+Widget _wrapWithLocalizations(Widget home) {
+  return MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: home,
+  );
+}
+
 void main() {
   late _FakeAuthRepository fakeAuthRepository;
 
@@ -42,7 +53,7 @@ void main() {
   group('Smoke tests —', () {
     testWidgets('LoginScreen renders the Google sign-in button',
         (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      await tester.pumpWidget(_wrapWithLocalizations(const LoginScreen()));
       await tester.pump();
 
       expect(find.text('Sign in with Google'), findsOneWidget);
@@ -50,7 +61,7 @@ void main() {
 
     testWidgets('LoginScreen shows a spinner while signing in, then settles',
         (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      await tester.pumpWidget(_wrapWithLocalizations(const LoginScreen()));
       await tester.pump();
 
       await tester.tap(find.byType(ElevatedButton));
@@ -68,14 +79,14 @@ void main() {
     });
 
     testWidgets('HomeScreen renders a sign-out button', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      await tester.pumpWidget(_wrapWithLocalizations(const HomeScreen()));
       await tester.pump();
 
       expect(find.text('Sign out'), findsOneWidget);
     });
 
     testWidgets('HomeScreen signs out on button tap', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      await tester.pumpWidget(_wrapWithLocalizations(const HomeScreen()));
       await tester.pump();
 
       await tester.tap(find.byType(ElevatedButton));

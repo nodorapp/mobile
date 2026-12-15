@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:nodorap/core/core.dart';
 import 'package:dio/dio.dart';
 
-enum RequestMethod { get, post, put, delete }
+enum RequestMethod { get, post, put, patch, delete }
 
 mixin class RequestMixin {
   Future<T> get<T>({
@@ -42,6 +42,21 @@ mixin class RequestMixin {
     return _sendRequest<T>(
       path: path,
       method: RequestMethod.put,
+      body: body,
+      headers: headers,
+      queryParameters: queryParameters,
+    );
+  }
+
+  Future<T> patch<T>({
+    required String path,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? queryParameters,
+  }) {
+    return _sendRequest<T>(
+      path: path,
+      method: RequestMethod.patch,
       body: body,
       headers: headers,
       queryParameters: queryParameters,

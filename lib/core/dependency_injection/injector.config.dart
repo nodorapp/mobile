@@ -33,6 +33,13 @@ import 'package:nodorap/features/auth/data/repositories/auth_repository_impl.dar
 import 'package:nodorap/features/auth/domain/domain.dart' as _i842;
 import 'package:nodorap/features/auth/presentation/cubit/auth_cubit.dart'
     as _i48;
+import 'package:nodorap/features/organizations/data/datasources/profile_remote_datasource.dart'
+    as _i355;
+import 'package:nodorap/features/organizations/data/repositories/profile_repository_impl.dart'
+    as _i522;
+import 'package:nodorap/features/organizations/domain/domain.dart' as _i516;
+import 'package:nodorap/features/organizations/presentation/cubit/active_org_cubit.dart'
+    as _i575;
 import 'package:package_info_plus/package_info_plus.dart' as _i655;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -65,6 +72,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => modules.dio);
     gh.lazySingleton<_i300.AuthRemoteDatasource>(
         () => _i300.AuthRemoteDatasource());
+    gh.lazySingleton<_i355.ProfileRemoteDatasource>(
+        () => _i355.ProfileRemoteDatasource());
     gh.lazySingleton<_i612.INetworkService>(() => _i612.NetworkServiceImpl());
     gh.lazySingleton<_i599.Flavor>(
       () => _i599.Staging(),
@@ -72,6 +81,8 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i703.SecureStorageService>(
         () => _i703.SecureStorageService(gh<_i558.FlutterSecureStorage>()));
+    gh.lazySingleton<_i516.ProfileRepository>(
+        () => _i522.ProfileRepositoryImpl(gh<_i355.ProfileRemoteDatasource>()));
     gh.lazySingleton<_i257.PreferencesService>(
         () => _i257.PreferencesService(gh<_i460.SharedPreferences>()));
     gh.lazySingleton<_i702.AppInfoHelper>(
@@ -86,6 +97,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i599.Production(),
       registerFor: {_production},
     );
+    gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
+          gh<_i516.ProfileRepository>(),
+          gh<_i956.AuthNotifier>(),
+        ));
     gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(
         () => _i294.FirebaseGoogleAuthDatasource(
               gh<_i59.FirebaseAuth>(),
