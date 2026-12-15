@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 final class AppRoutes {
   static const home = '/';
   static const login = '/login';
+  static const organizations = '/organizations';
 }
 
 // ---------------------------------------------------------------------------
@@ -68,6 +69,14 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: const LoginScreen(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.organizations,
+      name: 'organizations',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: const OrganizationsScreen(),
       ),
     ),
   ];

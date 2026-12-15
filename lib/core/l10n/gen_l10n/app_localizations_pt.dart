@@ -27,4 +27,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeSignOut => 'Sair';
+
+  @override
+  String get organizationsTitle => 'Organizações';
+
+  @override
+  String get organizationsEmpty =>
+      'Você ainda não pertence a nenhuma organização';
 }

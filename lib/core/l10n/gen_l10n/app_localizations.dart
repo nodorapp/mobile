@@ -132,6 +132,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get homeSignOut;
+
+  /// Title of the organizations list/switcher screen, and the tooltip on the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Organizations'**
+  String get organizationsTitle;
+
+  /// Shown on the organizations screen when the user's membership list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t belong to any organization yet'**
+  String get organizationsEmpty;
 }
 
 class _AppLocalizationsDelegate

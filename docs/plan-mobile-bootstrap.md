@@ -199,7 +199,18 @@ hardcodeado en español.
 ## Fase 5 — Módulos de negocio (uno por uno, offline-first)
 
 Orden sugerido (de menor a mayor dependencia entre sí):
-- [ ] `organizations` (listar, cambiar activa)
+- [x] `organizations` (listar, cambiar activa)
+  - "Cambiar activa" ya existía desde la Fase 2 (`ActiveOrgCubit.switchOrganization`); lo nuevo
+    de esta fase es "listar": `GET /organizations` (ya existente en el backend, sin cambios ahí)
+    vía `OrganizationsRepository`/`OrganizationsRemoteDatasource`/`OrganizationsRepositoryImpl`
+    nuevos, y `OrganizationsListCubit` + `OrganizationsScreen` (lista con el check de "activa",
+    tap para cambiar). Entrypoint: ícono en el `AppBar` de `HomeScreen`, ruta `/organizations`.
+  - Creación de organización (`POST /organizations`) queda explícitamente fuera — el checklist
+    de esta fase solo pide listar y cambiar activa.
+  - Verificado con 4 tests nuevos (`test/features/organizations/organizations_screen_test.dart`):
+    `OrganizationsListCubit.load()` éxito/falla, y el flujo completo de la pantalla (lista +
+    marca la activa + tap cambia la activa). `flutter analyze` (0 errores) y `flutter test`
+    (14/14, incluye los 10 de fases previas) en verde; build APK de desarrollo verificado.
 - [ ] `projects` (CRUD básico, membresías dentro del techo de rol — ADR-0030)
 - [ ] `observations`
 - [ ] `checklists` (incl. templates premium → ver Fase 7, entitlements)

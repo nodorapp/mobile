@@ -10,8 +10,7 @@ class ActiveOrgState with _$ActiveOrgState {
 
   /// [organizationId] is null when the signed-in user has no organization
   /// yet — a real state, not a loading/failure one.
-  const factory ActiveOrgState.loaded(String? organizationId) =
-      ActiveOrgLoaded;
+  const factory ActiveOrgState.loaded(String? organizationId) = ActiveOrgLoaded;
   const factory ActiveOrgState.failure(AppFailure failure) =
       ActiveOrgFailureState;
 }

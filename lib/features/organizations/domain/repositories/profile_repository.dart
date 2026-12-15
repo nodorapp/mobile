@@ -2,8 +2,8 @@ import 'package:nodorap/core/core.dart';
 import 'package:nodorap/features/organizations/domain/entities/entities.dart';
 
 /// The organizations feature's slice of `/me` needed for Phase 2
-/// (ADR-0037): reading and switching `current_organization_id`. Full
-/// organization CRUD/listing is Phase 5 scope.
+/// (ADR-0037): reading and switching `current_organization_id`. Listing
+/// the organizations themselves is [OrganizationsRepository].
 abstract class ProfileRepository {
   /// `GET /me`.
   Future<Result<UserProfile, AppFailure>> getMyProfile();

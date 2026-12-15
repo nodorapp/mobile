@@ -5,5 +5,7 @@
     "loginSignInWithGoogle": "Iniciar sesión con Google",
     "homeSignedIn": "Sesión iniciada",
     "homeSignedInAs": "Sesión iniciada como {email}",
-    "homeSignOut": "Cerrar sesión"
+    "homeSignOut": "Cerrar sesión",
+    "organizationsTitle": "Organizaciones",
+    "organizationsEmpty": "Todavía no perteneces a ninguna organización"
 }

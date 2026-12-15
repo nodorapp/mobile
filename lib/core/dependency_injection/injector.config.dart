@@ -36,13 +36,19 @@ import 'package:nodorap/features/auth/data/repositories/auth_repository_impl.dar
 import 'package:nodorap/features/auth/domain/domain.dart' as _i842;
 import 'package:nodorap/features/auth/presentation/cubit/auth_cubit.dart'
     as _i48;
+import 'package:nodorap/features/organizations/data/datasources/organizations_remote_datasource.dart'
+    as _i110;
 import 'package:nodorap/features/organizations/data/datasources/profile_remote_datasource.dart'
     as _i355;
+import 'package:nodorap/features/organizations/data/repositories/organizations_repository_impl.dart'
+    as _i997;
 import 'package:nodorap/features/organizations/data/repositories/profile_repository_impl.dart'
     as _i522;
 import 'package:nodorap/features/organizations/domain/domain.dart' as _i516;
 import 'package:nodorap/features/organizations/presentation/cubit/active_org_cubit.dart'
     as _i575;
+import 'package:nodorap/features/organizations/presentation/cubit/organizations_list_cubit.dart'
+    as _i85;
 import 'package:package_info_plus/package_info_plus.dart' as _i655;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -76,6 +82,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => modules.dio);
     gh.lazySingleton<_i300.AuthRemoteDatasource>(
         () => _i300.AuthRemoteDatasource());
+    gh.lazySingleton<_i110.OrganizationsRemoteDatasource>(
+        () => _i110.OrganizationsRemoteDatasource());
     gh.lazySingleton<_i355.ProfileRemoteDatasource>(
         () => _i355.ProfileRemoteDatasource());
     gh.lazySingleton<_i612.INetworkService>(() => _i612.NetworkServiceImpl());
@@ -93,6 +101,9 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i522.ProfileRepositoryImpl(gh<_i355.ProfileRemoteDatasource>()));
     gh.lazySingleton<_i257.PreferencesService>(
         () => _i257.PreferencesService(gh<_i460.SharedPreferences>()));
+    gh.lazySingleton<_i516.OrganizationsRepository>(() =>
+        _i997.OrganizationsRepositoryImpl(
+            gh<_i110.OrganizationsRemoteDatasource>()));
     gh.lazySingleton<_i702.AppInfoHelper>(
         () => _i702.AppInfoHelper(gh<_i655.PackageInfo>()));
     gh.lazySingleton<_i909.AuthNotifier>(
@@ -105,10 +116,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i599.Production(),
       registerFor: {_production},
     );
-    gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
-          gh<_i516.ProfileRepository>(),
-          gh<_i956.AuthNotifier>(),
-        ));
     gh.lazySingleton<_i492.SyncEngine>(() => _i492.SyncEngine(
           gh<_i956.AppDatabase>(),
           gh<_i956.ISyncRemoteDatasource>(),
@@ -117,6 +124,12 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i956.INetworkService>(),
           gh<_i956.AuthNotifier>(),
         ));
+    gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
+          gh<_i516.ProfileRepository>(),
+          gh<_i956.AuthNotifier>(),
+        ));
+    gh.lazySingleton<_i85.OrganizationsListCubit>(
+        () => _i85.OrganizationsListCubit(gh<_i516.OrganizationsRepository>()));
     gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(
         () => _i294.FirebaseGoogleAuthDatasource(
               gh<_i59.FirebaseAuth>(),
