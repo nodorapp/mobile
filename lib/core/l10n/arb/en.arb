@@ -189,5 +189,81 @@
     "observationChooseFromGallery": "Choose from gallery",
     "@observationChooseFromGallery": {
         "description": "Option to pick an existing photo when attaching one"
+    },
+    "checklistsTitle": "Checklists",
+    "@checklistsTitle": {
+        "description": "Title of the checklists list screen, and the button on the project detail screen that opens it"
+    },
+    "checklistsEmpty": "No checklists yet — tap + to create one",
+    "@checklistsEmpty": {
+        "description": "Shown on the checklists screen when the project has no checklists"
+    },
+    "checklistPendingSync": "Pending sync",
+    "@checklistPendingSync": {
+        "description": "Shown on a checklist that was created offline and hasn't reached the server yet"
+    },
+    "checklistPendingSyncItems": "This checklist's items will appear once it finishes syncing",
+    "@checklistPendingSyncItems": {
+        "description": "Shown on the checklist detail screen while its items haven't been seeded yet"
+    },
+    "checklistNoLocation": "(no location)",
+    "@checklistNoLocation": {
+        "description": "Shown in place of an empty checklist location"
+    },
+    "checklistFinishedBadge": "Finished",
+    "@checklistFinishedBadge": {
+        "description": "Shown on a checklist that has been finished"
+    },
+    "checklistTemplatePickerTitle": "Choose a template",
+    "@checklistTemplatePickerTitle": {
+        "description": "Title of the checklist template picker screen"
+    },
+    "checklistTemplatesEmpty": "No templates available for this organization",
+    "@checklistTemplatesEmpty": {
+        "description": "Shown on the template picker when the list is empty"
+    },
+    "checklistLocationLabel": "Location (optional)",
+    "@checklistLocationLabel": {
+        "description": "Label on the optional location field when creating a checklist"
+    },
+    "checklistCreateCancel": "Cancel",
+    "@checklistCreateCancel": {
+        "description": "Cancel button on the create-checklist location dialog"
+    },
+    "checklistCreateConfirm": "Create",
+    "@checklistCreateConfirm": {
+        "description": "Confirm button on the create-checklist location dialog"
+    },
+    "checklistFinishConfirmTitle": "Finish checklist?",
+    "@checklistFinishConfirmTitle": {
+        "description": "Title of the finish-checklist confirmation dialog"
+    },
+    "checklistFinishConfirmMessage": "Its items can no longer be edited afterward.",
+    "@checklistFinishConfirmMessage": {
+        "description": "Body of the finish-checklist confirmation dialog"
+    },
+    "checklistFinishCancel": "Cancel",
+    "@checklistFinishCancel": {
+        "description": "Cancel button on the finish-checklist dialog"
+    },
+    "checklistFinishConfirm": "Finish",
+    "@checklistFinishConfirm": {
+        "description": "Confirm button on the finish-checklist dialog, and the button that opens it"
+    },
+    "checklistItemPass": "Pass",
+    "@checklistItemPass": {
+        "description": "Label on a checklist item's pass option"
+    },
+    "checklistItemFail": "Fail",
+    "@checklistItemFail": {
+        "description": "Label on a checklist item's fail option"
+    },
+    "checklistItemCommentDialogTitle": "Comment",
+    "@checklistItemCommentDialogTitle": {
+        "description": "Title of the dialog used to edit a checklist item's comment"
+    },
+    "checklistItemCommentSave": "Save",
+    "@checklistItemCommentSave": {
+        "description": "Save button on the checklist item comment dialog"
     }
 }

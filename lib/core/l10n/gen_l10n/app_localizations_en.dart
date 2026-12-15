@@ -148,4 +148,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get observationChooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get checklistsTitle => 'Checklists';
+
+  @override
+  String get checklistsEmpty => 'No checklists yet — tap + to create one';
+
+  @override
+  String get checklistPendingSync => 'Pending sync';
+
+  @override
+  String get checklistPendingSyncItems =>
+      'This checklist\'s items will appear once it finishes syncing';
+
+  @override
+  String get checklistNoLocation => '(no location)';
+
+  @override
+  String get checklistFinishedBadge => 'Finished';
+
+  @override
+  String get checklistTemplatePickerTitle => 'Choose a template';
+
+  @override
+  String get checklistTemplatesEmpty =>
+      'No templates available for this organization';
+
+  @override
+  String get checklistLocationLabel => 'Location (optional)';
+
+  @override
+  String get checklistCreateCancel => 'Cancel';
+
+  @override
+  String get checklistCreateConfirm => 'Create';
+
+  @override
+  String get checklistFinishConfirmTitle => 'Finish checklist?';
+
+  @override
+  String get checklistFinishConfirmMessage =>
+      'Its items can no longer be edited afterward.';
+
+  @override
+  String get checklistFinishCancel => 'Cancel';
+
+  @override
+  String get checklistFinishConfirm => 'Finish';
+
+  @override
+  String get checklistItemPass => 'Pass';
+
+  @override
+  String get checklistItemFail => 'Fail';
+
+  @override
+  String get checklistItemCommentDialogTitle => 'Comment';
+
+  @override
+  String get checklistItemCommentSave => 'Save';
 }

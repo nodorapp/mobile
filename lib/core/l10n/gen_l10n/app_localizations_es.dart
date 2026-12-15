@@ -151,4 +151,65 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get observationChooseFromGallery => 'Elegir de la galería';
+
+  @override
+  String get checklistsTitle => 'Listas de verificación';
+
+  @override
+  String get checklistsEmpty =>
+      'Todavía no hay listas de verificación — toca + para crear una';
+
+  @override
+  String get checklistPendingSync => 'Pendiente de sincronizar';
+
+  @override
+  String get checklistPendingSyncItems =>
+      'Los ítems de esta lista aparecerán cuando termine de sincronizar';
+
+  @override
+  String get checklistNoLocation => '(sin ubicación)';
+
+  @override
+  String get checklistFinishedBadge => 'Finalizada';
+
+  @override
+  String get checklistTemplatePickerTitle => 'Elegir una plantilla';
+
+  @override
+  String get checklistTemplatesEmpty =>
+      'No hay plantillas disponibles para esta organización';
+
+  @override
+  String get checklistLocationLabel => 'Ubicación (opcional)';
+
+  @override
+  String get checklistCreateCancel => 'Cancelar';
+
+  @override
+  String get checklistCreateConfirm => 'Crear';
+
+  @override
+  String get checklistFinishConfirmTitle => '¿Finalizar lista de verificación?';
+
+  @override
+  String get checklistFinishConfirmMessage =>
+      'Sus ítems ya no podrán editarse después.';
+
+  @override
+  String get checklistFinishCancel => 'Cancelar';
+
+  @override
+  String get checklistFinishConfirm => 'Finalizar';
+
+  @override
+  String get checklistItemPass => 'Cumple';
+
+  @override
+  String get checklistItemFail => 'No cumple';
+
+  @override
+  String get checklistItemCommentDialogTitle => 'Comentario';
+
+  @override
+  String get checklistItemCommentSave => 'Guardar';
 }

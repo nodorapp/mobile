@@ -270,7 +270,40 @@ Orden sugerido (de menor a mayor dependencia entre sí):
     reactividad de `ObservationsListCubit`, éxito/falla de crear y editar, éxito/falla de ocultar,
     y adjuntar una foto recargando la lista de medios. `flutter analyze` (0 errores) y
     `flutter test` (26/26) en verde; build APK de desarrollo verificado. Sin cambios en `api/`.
-- [ ] `checklists` (incl. templates premium → ver Fase 7, entitlements)
+- [x] `checklists` (incl. templates premium → ver Fase 7, entitlements)
+  - **Todo el módulo es offline-first, a diferencia de `projects`/`observations`**: el protocolo
+    de sync tiene mutaciones dedicadas no solo para crear (`checklist`), sino también para
+    llenar un ítem (`checklist_item_fill`) y para finalizar (`checklist_finish`) —
+    `api/internal/sync/domain.go` — así que este módulo nunca necesita una ruta solo-REST.
+    `ChecklistsRepository.createChecklist`/`fillChecklistItem`/`finishChecklist` escriben el
+    cambio local y encolan vía `SyncEngine.enqueue`; listar checklists e ítems es local y
+    reactivo (`watchChecklists`/`watchChecklistItems` sobre `.watch()` de drift).
+  - **Un ítem no existe localmente hasta el primer sync**: el id de cada `ChecklistItem` es
+    siempre su id real de servidor — nunca se crea con un id solo-cliente (ya implementado desde
+    la Fase 4, `sync_engine.dart`'s `_reconcileChecklistItems`, confirmado releyendo su test). Por
+    eso un checklist recién creado sin conexión muestra "pendiente de sincronizar" en vez de una
+    lista vacía: no hay nada que llenar todavía, no porque la plantilla no tenga ítems.
+  - **La selección de plantilla es la única parte que necesita conexión**: `GET /organizations/
+    {id}/checklist-templates` no se cachea localmente (no hay tabla local para plantillas), así
+    que iniciar un checklist nuevo requiere estar en línea; llenarlo y finalizarlo después, no.
+  - **Gestión de plantillas (crear/editar/archivar/precio Stripe) queda fuera a propósito** —
+    exactamente lo que el checklist de esta fase ya anticipaba ("ver Fase 7, entitlements"):
+    `checklist_template.manage`, admin de plataforma para master templates, y el flujo de compra
+    de plantillas premium no se tocan aquí. Como efecto secundario: el `templateResponse` del
+    backend tampoco expone `is_premium`/precio en el listado, así que el picker no puede marcar
+    de antemano qué plantilla master requiere compra — solo se entera si el usuario la elige y
+    `POST /projects/{id}/checklists` responde 402; aceptable para este alcance, no se construyó
+    ningún indicador especulativo de "premium" en la lista.
+  - **"Re-ejecutar" un checklist (`POST /checklists/{id}/versions`, para una segunda inspección)
+    queda fuera** — es solo-REST (no tiene mutación de sync) y no es parte del CRUD básico que
+    pide esta fase.
+  - Entrypoint: botón "Checklists" en `ProjectDetailScreen`, rutas `/checklists`,
+    `/checklists/template-picker`, `/checklists/detail`.
+  - Verificado con 7 tests nuevos (`test/features/checklists/checklists_cubits_test.dart`):
+    reactividad de `ChecklistsListCubit`/`ChecklistDetailCubit`, carga y falla de plantillas,
+    éxito al crear, y que llenar un ítem/finalizar reenvían los datos correctos al repositorio.
+    `flutter analyze` (0 errores) y `flutter test` (33/33) en verde; build APK de desarrollo
+    verificado. Sin cambios en `api/`.
 - [ ] `minutes`
 - [ ] `documents` (metadata + flujo de adjuntos, mismo patrón presigned que las fotos)
 

@@ -366,6 +366,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose from gallery'**
   String get observationChooseFromGallery;
+
+  /// Title of the checklists list screen, and the button on the project detail screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Checklists'**
+  String get checklistsTitle;
+
+  /// Shown on the checklists screen when the project has no checklists
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet — tap + to create one'**
+  String get checklistsEmpty;
+
+  /// Shown on a checklist that was created offline and hasn't reached the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sync'**
+  String get checklistPendingSync;
+
+  /// Shown on the checklist detail screen while its items haven't been seeded yet
+  ///
+  /// In en, this message translates to:
+  /// **'This checklist\'s items will appear once it finishes syncing'**
+  String get checklistPendingSyncItems;
+
+  /// Shown in place of an empty checklist location
+  ///
+  /// In en, this message translates to:
+  /// **'(no location)'**
+  String get checklistNoLocation;
+
+  /// Shown on a checklist that has been finished
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get checklistFinishedBadge;
+
+  /// Title of the checklist template picker screen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a template'**
+  String get checklistTemplatePickerTitle;
+
+  /// Shown on the template picker when the list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No templates available for this organization'**
+  String get checklistTemplatesEmpty;
+
+  /// Label on the optional location field when creating a checklist
+  ///
+  /// In en, this message translates to:
+  /// **'Location (optional)'**
+  String get checklistLocationLabel;
+
+  /// Cancel button on the create-checklist location dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get checklistCreateCancel;
+
+  /// Confirm button on the create-checklist location dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get checklistCreateConfirm;
+
+  /// Title of the finish-checklist confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Finish checklist?'**
+  String get checklistFinishConfirmTitle;
+
+  /// Body of the finish-checklist confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Its items can no longer be edited afterward.'**
+  String get checklistFinishConfirmMessage;
+
+  /// Cancel button on the finish-checklist dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get checklistFinishCancel;
+
+  /// Confirm button on the finish-checklist dialog, and the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get checklistFinishConfirm;
+
+  /// Label on a checklist item's pass option
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get checklistItemPass;
+
+  /// Label on a checklist item's fail option
+  ///
+  /// In en, this message translates to:
+  /// **'Fail'**
+  String get checklistItemFail;
+
+  /// Title of the dialog used to edit a checklist item's comment
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get checklistItemCommentDialogTitle;
+
+  /// Save button on the checklist item comment dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get checklistItemCommentSave;
 }
 
 class _AppLocalizationsDelegate

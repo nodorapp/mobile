@@ -36,6 +36,19 @@ import 'package:nodorap/features/auth/data/repositories/auth_repository_impl.dar
 import 'package:nodorap/features/auth/domain/domain.dart' as _i842;
 import 'package:nodorap/features/auth/presentation/cubit/auth_cubit.dart'
     as _i48;
+import 'package:nodorap/features/checklists/data/datasources/checklists_remote_datasource.dart'
+    as _i68;
+import 'package:nodorap/features/checklists/data/repositories/checklists_repository_impl.dart'
+    as _i144;
+import 'package:nodorap/features/checklists/domain/domain.dart' as _i948;
+import 'package:nodorap/features/checklists/presentation/cubit/checklist_detail_cubit.dart'
+    as _i689;
+import 'package:nodorap/features/checklists/presentation/cubit/checklist_form_cubit.dart'
+    as _i534;
+import 'package:nodorap/features/checklists/presentation/cubit/checklist_templates_cubit.dart'
+    as _i444;
+import 'package:nodorap/features/checklists/presentation/cubit/checklists_list_cubit.dart'
+    as _i880;
 import 'package:nodorap/features/observations/data/datasources/observations_remote_datasource.dart'
     as _i604;
 import 'package:nodorap/features/observations/data/repositories/observations_repository_impl.dart'
@@ -108,6 +121,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i361.Dio>(() => modules.dio);
     gh.lazySingleton<_i300.AuthRemoteDatasource>(
         () => _i300.AuthRemoteDatasource());
+    gh.lazySingleton<_i68.ChecklistsRemoteDatasource>(
+        () => _i68.ChecklistsRemoteDatasource());
     gh.lazySingleton<_i604.ObservationsRemoteDatasource>(
         () => _i604.ObservationsRemoteDatasource());
     gh.lazySingleton<_i110.OrganizationsRemoteDatasource>(
@@ -185,6 +200,12 @@ extension GetItInjectableX on _i174.GetIt {
               gh<_i59.FirebaseAuth>(),
               gh<_i956.Flavor>(),
             ));
+    gh.lazySingleton<_i948.ChecklistsRepository>(
+        () => _i144.ChecklistsRepositoryImpl(
+              gh<_i956.AppDatabase>(),
+              gh<_i956.SyncEngine>(),
+              gh<_i68.ChecklistsRemoteDatasource>(),
+            ));
     gh.lazySingleton<_i928.ObservationDetailCubit>(
         () => _i928.ObservationDetailCubit(gh<_i731.ObservationsRepository>()));
     gh.lazySingleton<_i125.ObservationFormCubit>(
@@ -199,6 +220,14 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i956.SecureStorageService>(),
           gh<_i956.AuthNotifier>(),
         ));
+    gh.lazySingleton<_i689.ChecklistDetailCubit>(
+        () => _i689.ChecklistDetailCubit(gh<_i948.ChecklistsRepository>()));
+    gh.lazySingleton<_i534.ChecklistFormCubit>(
+        () => _i534.ChecklistFormCubit(gh<_i948.ChecklistsRepository>()));
+    gh.lazySingleton<_i444.ChecklistTemplatesCubit>(
+        () => _i444.ChecklistTemplatesCubit(gh<_i948.ChecklistsRepository>()));
+    gh.lazySingleton<_i880.ChecklistsListCubit>(
+        () => _i880.ChecklistsListCubit(gh<_i948.ChecklistsRepository>()));
     gh.lazySingleton<_i48.AuthCubit>(
         () => _i48.AuthCubit(gh<_i842.AuthRepository>()));
     return this;

@@ -1,4 +1,5 @@
 export 'auth/auth.dart';
+export 'checklists/checklists.dart';
 export 'home/home.dart';
 export 'observations/observations.dart';
 export 'organizations/organizations.dart';

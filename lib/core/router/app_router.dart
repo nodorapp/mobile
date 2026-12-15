@@ -22,6 +22,9 @@ final class AppRoutes {
   static const observationForm = '/observations/form';
   static const observationDetail = '/observations/detail';
   static const observationMedia = '/observations/media';
+  static const checklists = '/checklists';
+  static const checklistTemplatePicker = '/checklists/template-picker';
+  static const checklistDetail = '/checklists/detail';
 }
 
 // ---------------------------------------------------------------------------
@@ -159,6 +162,30 @@ final class AppRouter {
         child: ObservationMediaScreen(
           observationServerId: state.extra! as String,
         ),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.checklists,
+      name: 'checklists',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ChecklistsScreen(project: state.extra! as Project),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.checklistTemplatePicker,
+      name: 'checklistTemplatePicker',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ChecklistTemplatePickerScreen(project: state.extra! as Project),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.checklistDetail,
+      name: 'checklistDetail',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: ChecklistDetailScreen(checklist: state.extra! as Checklist),
       ),
     ),
   ];
