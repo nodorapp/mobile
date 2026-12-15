@@ -341,5 +341,65 @@
     "minuteFinishConfirm": "Finish",
     "@minuteFinishConfirm": {
         "description": "Confirm button on the finish-minute dialog, and the button that opens it"
+    },
+    "documentsTitle": "Documents",
+    "@documentsTitle": {
+        "description": "Title of the documents list screen, and the button on the project detail screen that opens it"
+    },
+    "documentsEmpty": "No documents yet — tap + to add one",
+    "@documentsEmpty": {
+        "description": "Shown on the documents screen when the project has no documents"
+    },
+    "documentPendingSync": "Pending sync",
+    "@documentPendingSync": {
+        "description": "Shown on a document that was created offline and hasn't reached the server yet"
+    },
+    "documentUploadPending": "Uploading…",
+    "@documentUploadPending": {
+        "description": "Shown on a synced document whose file hasn't finished uploading yet"
+    },
+    "documentUploaded": "Uploaded",
+    "@documentUploaded": {
+        "description": "Shown on a document whose file has finished uploading"
+    },
+    "documentCreateTitle": "New document",
+    "@documentCreateTitle": {
+        "description": "Title of the document creation form"
+    },
+    "documentPickFile": "Choose a file",
+    "@documentPickFile": {
+        "description": "Button that opens the file picker"
+    },
+    "documentTitleLabel": "Title",
+    "@documentTitleLabel": {
+        "description": "Label on the document title field"
+    },
+    "documentCategoryLabel": "Category",
+    "@documentCategoryLabel": {
+        "description": "Label on the document category dropdown"
+    },
+    "documentCategoryGeneral": "General",
+    "@documentCategoryGeneral": {
+        "description": "The 'general' document category"
+    },
+    "documentCategoryLegal": "Legal",
+    "@documentCategoryLegal": {
+        "description": "The 'legal' document category"
+    },
+    "documentCategoryTechnical": "Technical",
+    "@documentCategoryTechnical": {
+        "description": "The 'technical' document category"
+    },
+    "documentCategoryAdministrative": "Administrative",
+    "@documentCategoryAdministrative": {
+        "description": "The 'administrative' document category"
+    },
+    "documentCategoryOther": "Other",
+    "@documentCategoryOther": {
+        "description": "The 'other' document category"
+    },
+    "documentSaveButton": "Save",
+    "@documentSaveButton": {
+        "description": "Label on the document form's submit button"
     }
 }

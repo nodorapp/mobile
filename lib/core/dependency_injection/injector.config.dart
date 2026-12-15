@@ -49,6 +49,13 @@ import 'package:nodorap/features/checklists/presentation/cubit/checklist_templat
     as _i444;
 import 'package:nodorap/features/checklists/presentation/cubit/checklists_list_cubit.dart'
     as _i880;
+import 'package:nodorap/features/documents/data/repositories/documents_repository_impl.dart'
+    as _i823;
+import 'package:nodorap/features/documents/domain/domain.dart' as _i280;
+import 'package:nodorap/features/documents/presentation/cubit/document_form_cubit.dart'
+    as _i623;
+import 'package:nodorap/features/documents/presentation/cubit/documents_list_cubit.dart'
+    as _i97;
 import 'package:nodorap/features/minutes/data/datasources/minutes_remote_datasource.dart'
     as _i273;
 import 'package:nodorap/features/minutes/data/repositories/minutes_repository_impl.dart'
@@ -184,6 +191,11 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i956.INetworkService>(),
           gh<_i956.AuthNotifier>(),
         ));
+    gh.lazySingleton<_i280.DocumentsRepository>(
+        () => _i823.DocumentsRepositoryImpl(
+              gh<_i956.AppDatabase>(),
+              gh<_i956.SyncEngine>(),
+            ));
     gh.lazySingleton<_i545.ProjectsRepository>(
         () => _i808.ProjectsRepositoryImpl(
               gh<_i956.AppDatabase>(),
@@ -211,6 +223,10 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i782.ProjectsListCubit(gh<_i545.ProjectsRepository>()));
     gh.lazySingleton<_i85.OrganizationsListCubit>(
         () => _i85.OrganizationsListCubit(gh<_i516.OrganizationsRepository>()));
+    gh.lazySingleton<_i623.DocumentFormCubit>(
+        () => _i623.DocumentFormCubit(gh<_i280.DocumentsRepository>()));
+    gh.lazySingleton<_i97.DocumentsListCubit>(
+        () => _i97.DocumentsListCubit(gh<_i280.DocumentsRepository>()));
     gh.lazySingleton<_i590.MinuteFormCubit>(
         () => _i590.MinuteFormCubit(gh<_i85.MinutesRepository>()));
     gh.lazySingleton<_i426.MinutesListCubit>(

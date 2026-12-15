@@ -82,5 +82,20 @@
     "minuteFinishConfirmTitle": "¿Finalizar acta?",
     "minuteFinishConfirmMessage": "Ya no podrá editarse, firmarse ni reabrirse después.",
     "minuteFinishCancel": "Cancelar",
-    "minuteFinishConfirm": "Finalizar"
+    "minuteFinishConfirm": "Finalizar",
+    "documentsTitle": "Documentos",
+    "documentsEmpty": "Todavía no hay documentos — toca + para agregar uno",
+    "documentPendingSync": "Pendiente de sincronizar",
+    "documentUploadPending": "Subiendo…",
+    "documentUploaded": "Subido",
+    "documentCreateTitle": "Nuevo documento",
+    "documentPickFile": "Elegir un archivo",
+    "documentTitleLabel": "Título",
+    "documentCategoryLabel": "Categoría",
+    "documentCategoryGeneral": "General",
+    "documentCategoryLegal": "Legal",
+    "documentCategoryTechnical": "Técnico",
+    "documentCategoryAdministrative": "Administrativo",
+    "documentCategoryOther": "Otro",
+    "documentSaveButton": "Guardar"
 }

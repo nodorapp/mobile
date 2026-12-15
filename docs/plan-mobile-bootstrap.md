@@ -341,7 +341,43 @@ Orden sugerido (de menor a mayor dependencia entre sí):
     puntos/participantes correctos, combinación de streams de `MinuteDetailCubit`, que firmar
     resuelve el usuario actual, y falla al finalizar. `flutter analyze` (0 errores) y
     `flutter test` (39/39) en verde; build APK de desarrollo verificado. Sin cambios en `api/`.
-- [ ] `documents` (metadata + flujo de adjuntos, mismo patrón presigned que las fotos)
+- [x] `documents` (metadata + flujo de adjuntos, mismo patrón presigned que las fotos)
+  - **Casi todo ya estaba armado desde Fase 3/4**: `LocalDocuments` (con `localFilePath`/
+    `mediaAssetId` propios, sin columna en Postgres — existen solo para rastrear el archivo
+    hasta que se suba), `SyncEngine._uploadDocument`/`_upsertPulledDocument`/
+    `_reconcileServerId` para `document`, y `DocumentUploadService` (el PUT presignado +
+    `POST /documents/{id}/confirm`) ya estaban completos. Esta fase solo agregó el módulo de
+    feature (`DocumentsRepository`, cubits, pantallas) que faltaba por encima de ese andamiaje.
+  - **Crear es offline-first igual que `projects`/`observations`**: un documento se crea con
+    metadata (`title`, `category`, `mime_type`, `size_bytes`) vía `SyncEngine.enqueue`; el
+    archivo elegido se copia primero a almacenamiento de la app (no al cache que el selector de
+    archivos puede entregar, que el SO puede limpiar) porque puede pasar mucho tiempo antes de
+    que haya conexión para subirlo. Una vez que la mutación de creación se sincroniza, el propio
+    `SyncEngine` sube los bytes (el `upload_url` viene en el resultado de esa misma mutación,
+    `sync.MutationResult.UploadURL`) sin que esta feature tenga que hacer ninguna llamada REST
+    propia.
+  - **Gap de backend confirmado y documentado, no parcheado**: `documentResponse`
+    (`api/internal/observations/http/handlers.go`) nunca expone el `media_asset_id` de un
+    documento, ni en la creación ni en el confirm ni al listar — así que no hay forma de llamar
+    `GET /media/{mediaId}/download-url` para ver el archivo después de subido. Por eso no hay
+    pantalla de detalle ni botón de "ver archivo": sería un control roto. El catálogo de permisos
+    (ADR-0025) tampoco tiene `document.update`/`document.delete` — mismo tipo de gap ya
+    documentado para checklists/observations, confirmado leyendo el propio comentario de
+    `observations/service.go`.
+  - **Nueva dependencia `file_picker`** (selector de archivo genérico — un documento puede ser
+    PDF, foto, etc., a diferencia de `observations` que solo necesitaba cámara/galería) y `mime`
+    (para inferir el `mime_type` del archivo elegido). `file_picker` 10.2.4 tiene un bug propio de
+    Gradle (su módulo de Android fija `kotlinOptions.jvmTarget = '1.8'` sin igualar
+    `compileOptions`, lo que choca contra Java 17 del resto del proyecto) — arreglado en
+    `android/build.gradle` con un hook de Gradle acotado solo al subproyecto `file_picker` (no a
+    todos los subproyectos: un primer intento más genérico rompió `connectivity_plus`).
+  - Entrypoint: botón "Documents" en `ProjectDetailScreen`, rutas `/documents`,
+    `/documents/form`.
+  - Verificado con 4 tests nuevos (`test/features/documents/documents_cubits_test.dart`):
+    reactividad de `DocumentsListCubit`, éxito de `DocumentFormCubit.createDocument` reenviando
+    los datos correctos, falla del repositorio, y `reset`. `flutter analyze` (0 errores) y
+    `flutter test` (43/43) en verde; build APK de desarrollo verificado (incluyendo el fix de
+    Gradle). Sin cambios en `api/`.
 
 ## Fase 6 — Tickets de soporte
 

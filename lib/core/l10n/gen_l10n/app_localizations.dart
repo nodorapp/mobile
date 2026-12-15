@@ -594,6 +594,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get minuteFinishConfirm;
+
+  /// Title of the documents list screen, and the button on the project detail screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsTitle;
+
+  /// Shown on the documents screen when the project has no documents
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet — tap + to add one'**
+  String get documentsEmpty;
+
+  /// Shown on a document that was created offline and hasn't reached the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sync'**
+  String get documentPendingSync;
+
+  /// Shown on a synced document whose file hasn't finished uploading yet
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading…'**
+  String get documentUploadPending;
+
+  /// Shown on a document whose file has finished uploading
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded'**
+  String get documentUploaded;
+
+  /// Title of the document creation form
+  ///
+  /// In en, this message translates to:
+  /// **'New document'**
+  String get documentCreateTitle;
+
+  /// Button that opens the file picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get documentPickFile;
+
+  /// Label on the document title field
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get documentTitleLabel;
+
+  /// Label on the document category dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get documentCategoryLabel;
+
+  /// The 'general' document category
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get documentCategoryGeneral;
+
+  /// The 'legal' document category
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get documentCategoryLegal;
+
+  /// The 'technical' document category
+  ///
+  /// In en, this message translates to:
+  /// **'Technical'**
+  String get documentCategoryTechnical;
+
+  /// The 'administrative' document category
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative'**
+  String get documentCategoryAdministrative;
+
+  /// The 'other' document category
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get documentCategoryOther;
+
+  /// Label on the document form's submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get documentSaveButton;
 }
 
 class _AppLocalizationsDelegate

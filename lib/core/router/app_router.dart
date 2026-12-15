@@ -28,6 +28,8 @@ final class AppRoutes {
   static const minutes = '/minutes';
   static const minuteForm = '/minutes/form';
   static const minuteDetail = '/minutes/detail';
+  static const documents = '/documents';
+  static const documentForm = '/documents/form';
 }
 
 // ---------------------------------------------------------------------------
@@ -213,6 +215,22 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: MinuteDetailScreen(minute: state.extra! as Minute),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.documents,
+      name: 'documents',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: DocumentsScreen(project: state.extra! as Project),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.documentForm,
+      name: 'documentForm',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: DocumentFormScreen(project: state.extra! as Project),
       ),
     ),
   ];

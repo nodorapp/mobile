@@ -61,6 +61,8 @@ dependencies:
   path: ^1.9.1
   meta: ^1.19.0
   image_picker: ^1.2.4
+  file_picker: ^10.2.4
+  mime: ^2.1.0
 
 dev_dependencies:
   drift_dev: ^2.32.1

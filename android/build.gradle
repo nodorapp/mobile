@@ -13,6 +13,30 @@ subprojects {
     project.evaluationDependsOn(':app')
 }
 
+// file_picker 10.2.4's own Android module leaves Java compileOptions at
+// its AGP default (11) while hardcoding `kotlinOptions.jvmTarget = '1.8'`
+// — an inconsistency inside that one plugin, not this app, that fails
+// its build once any project in the tree targets Java 17 (every other
+// plugin here keeps both in sync, so this is scoped to file_picker
+// alone rather than forced on every subproject).
+subprojects {
+    if (project.name == 'file_picker') {
+        project.plugins.withId('com.android.library') {
+            project.extensions.getByName('android').compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+        }
+        project.plugins.withId('org.jetbrains.kotlin.android') {
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                kotlinOptions {
+                    jvmTarget = '17'
+                }
+            }
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

@@ -272,4 +272,50 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get minuteFinishConfirm => 'Finalizar';
+
+  @override
+  String get documentsTitle => 'Documentos';
+
+  @override
+  String get documentsEmpty =>
+      'Todavía no hay documentos — toca + para agregar uno';
+
+  @override
+  String get documentPendingSync => 'Pendiente de sincronizar';
+
+  @override
+  String get documentUploadPending => 'Subiendo…';
+
+  @override
+  String get documentUploaded => 'Subido';
+
+  @override
+  String get documentCreateTitle => 'Nuevo documento';
+
+  @override
+  String get documentPickFile => 'Elegir un archivo';
+
+  @override
+  String get documentTitleLabel => 'Título';
+
+  @override
+  String get documentCategoryLabel => 'Categoría';
+
+  @override
+  String get documentCategoryGeneral => 'General';
+
+  @override
+  String get documentCategoryLegal => 'Legal';
+
+  @override
+  String get documentCategoryTechnical => 'Técnico';
+
+  @override
+  String get documentCategoryAdministrative => 'Administrativo';
+
+  @override
+  String get documentCategoryOther => 'Otro';
+
+  @override
+  String get documentSaveButton => 'Guardar';
 }

@@ -82,5 +82,20 @@
     "minuteFinishConfirmTitle": "Concluir ata?",
     "minuteFinishConfirmMessage": "Ela não poderá mais ser editada, assinada ou reaberta depois.",
     "minuteFinishCancel": "Cancelar",
-    "minuteFinishConfirm": "Concluir"
+    "minuteFinishConfirm": "Concluir",
+    "documentsTitle": "Documentos",
+    "documentsEmpty": "Ainda não há documentos — toque em + para adicionar um",
+    "documentPendingSync": "Pendente de sincronização",
+    "documentUploadPending": "Enviando…",
+    "documentUploaded": "Enviado",
+    "documentCreateTitle": "Novo documento",
+    "documentPickFile": "Escolher um arquivo",
+    "documentTitleLabel": "Título",
+    "documentCategoryLabel": "Categoria",
+    "documentCategoryGeneral": "Geral",
+    "documentCategoryLegal": "Jurídico",
+    "documentCategoryTechnical": "Técnico",
+    "documentCategoryAdministrative": "Administrativo",
+    "documentCategoryOther": "Outro",
+    "documentSaveButton": "Salvar"
 }
