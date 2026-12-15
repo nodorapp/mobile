@@ -129,6 +129,14 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
                   ),
                   child: Text(context.l10n.checklistsTitle),
                 ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () => context.push(
+                    AppRoutes.minutes,
+                    extra: widget.project,
+                  ),
+                  child: Text(context.l10n.minutesTitle),
+                ),
                 if (isSynced) ...[
                   const SizedBox(height: 8),
                   OutlinedButton(

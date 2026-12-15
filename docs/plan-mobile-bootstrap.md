@@ -304,7 +304,43 @@ Orden sugerido (de menor a mayor dependencia entre sí):
     éxito al crear, y que llenar un ítem/finalizar reenvían los datos correctos al repositorio.
     `flutter analyze` (0 errores) y `flutter test` (33/33) en verde; build APK de desarrollo
     verificado. Sin cambios en `api/`.
-- [ ] `minutes`
+- [x] `minutes`
+  - **Mismo split que `projects`/`observations` (no el de `checklists`)**: el protocolo de sync
+    solo tiene mutación de creación para `minute` — nada de firmar/finalizar/nueva versión
+    (`api/internal/sync/domain.go` no tiene `minute_sign`/`minute_finish`) — así que crear un
+    acta (tema + puntos + participantes, todo junto) es offline-first vía
+    `MinutesRepository.createMinute` + `SyncEngine.enqueue`, y firmar/finalizar son solo-REST
+    (`POST /minutes/{id}/sign`/`finish`), requieren `serverId`.
+  - **Firmar firma a quien está autenticado, no a quien se elige** — el backend
+    (`internal/minutes/service.go`'s `SignMinute`) siempre firma al llamante, nunca un
+    participante elegido. Por eso la UI tiene un solo botón "Sign" (no uno por fila): al
+    tocarlo, `MinuteDetailCubit.sign` resuelve el id del usuario actual vía
+    `ProfileRepository.getMyProfile()` (reuso cruzado de la feature `organizations`) solo para
+    actualizar la fila local correcta después de firmar con éxito.
+  - **Gap de backend documentado, no parcheado**: `GET /organizations/{id}/checklist-templates`
+    no aplica aquí, pero el pull de sync nunca trae puntos ni participantes de un acta — solo sus
+    campos propios (`sync_engine.dart`'s `_upsertPulledMinute`). Un acta creada en *otro*
+    dispositivo nunca tiene puntos/participantes localmente en este; `MinuteDetailScreen` lo dice
+    explícitamente en vez de mostrar una lista vacía sin explicación. Las actas creadas en este
+    dispositivo sí se ven completas y offline, que es el caso de uso real (alguien toma el acta
+    en la reunión, desde su propio teléfono).
+  - **Elegir participantes requiere conexión**: se eligen de `ProjectsRepository.listMembers`
+    (reuso cruzado de la feature `projects`, mismo REST ya usado por la pantalla de miembros de
+    proyecto), así que el botón de crear en `MinutesScreen` queda deshabilitado (con aviso) hasta
+    que el proyecto tenga `serverId`.
+  - **Cambio de esquema local**: `LocalMinuteParticipants` gana columnas `userEmail`/`userName`
+    (schemaVersion 2 → 3, con su migración) para poder mostrar el nombre de cada participante sin
+    conexión — el pull nunca las trae, así que solo se llenan al crear localmente, desde el
+    miembro elegido en el picker.
+  - **"Nueva versión" de un acta (corrección, `POST /minutes/{id}/versions`) queda fuera** —
+    mismo motivo que la re-ejecución de checklists: es solo-REST, no CRUD básico.
+  - Entrypoint: botón "Minutes" en `ProjectDetailScreen`, rutas `/minutes`, `/minutes/form`,
+    `/minutes/detail`.
+  - Verificado con 6 tests nuevos (`test/features/minutes/minutes_cubits_test.dart`):
+    reactividad de `MinutesListCubit`, carga del picker de participantes, éxito al crear con los
+    puntos/participantes correctos, combinación de streams de `MinuteDetailCubit`, que firmar
+    resuelve el usuario actual, y falla al finalizar. `flutter analyze` (0 errores) y
+    `flutter test` (39/39) en verde; build APK de desarrollo verificado. Sin cambios en `api/`.
 - [ ] `documents` (metadata + flujo de adjuntos, mismo patrón presigned que las fotos)
 
 ## Fase 6 — Tickets de soporte

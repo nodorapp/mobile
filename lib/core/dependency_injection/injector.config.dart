@@ -49,6 +49,19 @@ import 'package:nodorap/features/checklists/presentation/cubit/checklist_templat
     as _i444;
 import 'package:nodorap/features/checklists/presentation/cubit/checklists_list_cubit.dart'
     as _i880;
+import 'package:nodorap/features/minutes/data/datasources/minutes_remote_datasource.dart'
+    as _i273;
+import 'package:nodorap/features/minutes/data/repositories/minutes_repository_impl.dart'
+    as _i819;
+import 'package:nodorap/features/minutes/domain/domain.dart' as _i85;
+import 'package:nodorap/features/minutes/presentation/cubit/minute_detail_cubit.dart'
+    as _i18;
+import 'package:nodorap/features/minutes/presentation/cubit/minute_form_cubit.dart'
+    as _i590;
+import 'package:nodorap/features/minutes/presentation/cubit/minute_participant_picker_cubit.dart'
+    as _i344;
+import 'package:nodorap/features/minutes/presentation/cubit/minutes_list_cubit.dart'
+    as _i426;
 import 'package:nodorap/features/observations/data/datasources/observations_remote_datasource.dart'
     as _i604;
 import 'package:nodorap/features/observations/data/repositories/observations_repository_impl.dart'
@@ -123,6 +136,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i300.AuthRemoteDatasource());
     gh.lazySingleton<_i68.ChecklistsRemoteDatasource>(
         () => _i68.ChecklistsRemoteDatasource());
+    gh.lazySingleton<_i273.MinutesRemoteDatasource>(
+        () => _i273.MinutesRemoteDatasource());
     gh.lazySingleton<_i604.ObservationsRemoteDatasource>(
         () => _i604.ObservationsRemoteDatasource());
     gh.lazySingleton<_i110.OrganizationsRemoteDatasource>(
@@ -179,6 +194,13 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i516.ProfileRepository>(),
           gh<_i956.AuthNotifier>(),
         ));
+    gh.lazySingleton<_i85.MinutesRepository>(() => _i819.MinutesRepositoryImpl(
+          gh<_i956.AppDatabase>(),
+          gh<_i956.SyncEngine>(),
+          gh<_i273.MinutesRemoteDatasource>(),
+        ));
+    gh.lazySingleton<_i344.MinuteParticipantPickerCubit>(() =>
+        _i344.MinuteParticipantPickerCubit(gh<_i545.ProjectsRepository>()));
     gh.lazySingleton<_i1021.ProjectDetailCubit>(
         () => _i1021.ProjectDetailCubit(gh<_i545.ProjectsRepository>()));
     gh.lazySingleton<_i1062.ProjectFormCubit>(
@@ -189,6 +211,10 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i782.ProjectsListCubit(gh<_i545.ProjectsRepository>()));
     gh.lazySingleton<_i85.OrganizationsListCubit>(
         () => _i85.OrganizationsListCubit(gh<_i516.OrganizationsRepository>()));
+    gh.lazySingleton<_i590.MinuteFormCubit>(
+        () => _i590.MinuteFormCubit(gh<_i85.MinutesRepository>()));
+    gh.lazySingleton<_i426.MinutesListCubit>(
+        () => _i426.MinutesListCubit(gh<_i85.MinutesRepository>()));
     gh.lazySingleton<_i731.ObservationsRepository>(
         () => _i231.ObservationsRepositoryImpl(
               gh<_i956.AppDatabase>(),
@@ -206,6 +232,10 @@ extension GetItInjectableX on _i174.GetIt {
               gh<_i956.SyncEngine>(),
               gh<_i68.ChecklistsRemoteDatasource>(),
             ));
+    gh.lazySingleton<_i18.MinuteDetailCubit>(() => _i18.MinuteDetailCubit(
+          gh<_i85.MinutesRepository>(),
+          gh<_i516.ProfileRepository>(),
+        ));
     gh.lazySingleton<_i928.ObservationDetailCubit>(
         () => _i928.ObservationDetailCubit(gh<_i731.ObservationsRepository>()));
     gh.lazySingleton<_i125.ObservationFormCubit>(

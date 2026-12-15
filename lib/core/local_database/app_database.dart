@@ -45,9 +45,11 @@ class AppDatabase extends _$AppDatabase {
   // Fase 4 (the sync engine) adds it here rather than folding it into
   // version 1, to establish the real migration path from day one instead
   // of rewriting history — the old app's version 10 is deliberately not
-  // carried over (plan-mobile-bootstrap.md, Fase 3).
+  // carried over (plan-mobile-bootstrap.md, Fase 3). Fase 5's `minutes`
+  // (part 5) adds userEmail/userName to LocalMinuteParticipants at
+  // version 3, for offline display of a minute's own participants.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,6 +57,16 @@ class AppDatabase extends _$AppDatabase {
         onUpgrade: (m, from, to) async {
           if (from < 2) {
             await m.createTable(localSyncMutations);
+          }
+          if (from < 3) {
+            await m.addColumn(
+              localMinuteParticipants,
+              localMinuteParticipants.userEmail,
+            );
+            await m.addColumn(
+              localMinuteParticipants,
+              localMinuteParticipants.userName,
+            );
           }
         },
       );

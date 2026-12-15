@@ -43,10 +43,18 @@ class LocalMinutePoints extends Table {
 
 /// Composite key mirrors Postgres's own `(minute_id, user_id)` primary
 /// key — a participant has no identity of its own apart from that pair.
+/// [userEmail]/[userName] are denormalized here purely for this device's
+/// own offline display (the pull payload never sends participants at
+/// all — see `sync_engine.dart`'s `_upsertPulledMinute` — so a minute
+/// created on *another* device never has rows here to begin with);
+/// they're seeded once from the project member picked at creation time
+/// and never themselves synced.
 class LocalMinuteParticipants extends Table {
   TextColumn get minuteId => text()();
   TextColumn get userId => text()();
   TextColumn get organizationId => text()();
+  TextColumn get userEmail => text().nullable()();
+  TextColumn get userName => text().nullable()();
   BoolColumn get signed => boolean().withDefault(const Constant(false))();
   DateTimeColumn get signedAt => dateTime().nullable()();
 

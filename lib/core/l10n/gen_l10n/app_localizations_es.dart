@@ -212,4 +212,64 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get checklistItemCommentSave => 'Guardar';
+
+  @override
+  String get minutesTitle => 'Actas';
+
+  @override
+  String get minutesEmpty => 'Todavía no hay actas — toca + para crear una';
+
+  @override
+  String get minutePendingSync => 'Pendiente de sincronizar';
+
+  @override
+  String get minuteFinishedBadge => 'Finalizada';
+
+  @override
+  String get minuteProjectNotSynced =>
+      'Este proyecto debe terminar de sincronizar antes de poder crear un acta';
+
+  @override
+  String get minuteNoLocalDetail =>
+      'Los puntos y participantes de esta acta no están disponibles en este dispositivo';
+
+  @override
+  String get minuteCreateTitle => 'Nueva acta';
+
+  @override
+  String get minuteTopicLabel => 'Tema';
+
+  @override
+  String get minutePointsLabel => 'Puntos';
+
+  @override
+  String get minutePointLabel => 'Punto';
+
+  @override
+  String get minuteConclusionLabel => 'Conclusión (opcional)';
+
+  @override
+  String get minuteAddPoint => 'Agregar punto';
+
+  @override
+  String get minuteParticipantsLabel => 'Participantes';
+
+  @override
+  String get minuteSaveButton => 'Guardar';
+
+  @override
+  String get minuteSignButton => 'Firmar';
+
+  @override
+  String get minuteFinishConfirmTitle => '¿Finalizar acta?';
+
+  @override
+  String get minuteFinishConfirmMessage =>
+      'Ya no podrá editarse, firmarse ni reabrirse después.';
+
+  @override
+  String get minuteFinishCancel => 'Cancelar';
+
+  @override
+  String get minuteFinishConfirm => 'Finalizar';
 }

@@ -265,5 +265,81 @@
     "checklistItemCommentSave": "Save",
     "@checklistItemCommentSave": {
         "description": "Save button on the checklist item comment dialog"
+    },
+    "minutesTitle": "Minutes",
+    "@minutesTitle": {
+        "description": "Title of the minutes list screen, and the button on the project detail screen that opens it"
+    },
+    "minutesEmpty": "No minutes yet — tap + to create one",
+    "@minutesEmpty": {
+        "description": "Shown on the minutes screen when the project has no minutes"
+    },
+    "minutePendingSync": "Pending sync",
+    "@minutePendingSync": {
+        "description": "Shown on a minute that was created offline and hasn't reached the server yet"
+    },
+    "minuteFinishedBadge": "Finished",
+    "@minuteFinishedBadge": {
+        "description": "Shown on a minute that has been finished"
+    },
+    "minuteProjectNotSynced": "This project needs to finish syncing before you can create a minute",
+    "@minuteProjectNotSynced": {
+        "description": "Shown when tapping create on a project that hasn't synced yet"
+    },
+    "minuteNoLocalDetail": "This minute's points and participants aren't available on this device",
+    "@minuteNoLocalDetail": {
+        "description": "Shown on the minute detail screen for a minute created on another device"
+    },
+    "minuteCreateTitle": "New minute",
+    "@minuteCreateTitle": {
+        "description": "Title of the minute creation form"
+    },
+    "minuteTopicLabel": "Topic",
+    "@minuteTopicLabel": {
+        "description": "Label on the minute topic field"
+    },
+    "minutePointsLabel": "Points",
+    "@minutePointsLabel": {
+        "description": "Label above the list of minute points"
+    },
+    "minutePointLabel": "Point",
+    "@minutePointLabel": {
+        "description": "Label on a single point's text field"
+    },
+    "minuteConclusionLabel": "Conclusion (optional)",
+    "@minuteConclusionLabel": {
+        "description": "Label on a single point's conclusion field"
+    },
+    "minuteAddPoint": "Add point",
+    "@minuteAddPoint": {
+        "description": "Button that adds another point row to the minute form"
+    },
+    "minuteParticipantsLabel": "Participants",
+    "@minuteParticipantsLabel": {
+        "description": "Label above the minute's participant list/picker"
+    },
+    "minuteSaveButton": "Save",
+    "@minuteSaveButton": {
+        "description": "Label on the minute form's submit button"
+    },
+    "minuteSignButton": "Sign",
+    "@minuteSignButton": {
+        "description": "Button that signs the minute as the current user"
+    },
+    "minuteFinishConfirmTitle": "Finish minute?",
+    "@minuteFinishConfirmTitle": {
+        "description": "Title of the finish-minute confirmation dialog"
+    },
+    "minuteFinishConfirmMessage": "It can no longer be edited, signed, or re-opened afterward.",
+    "@minuteFinishConfirmMessage": {
+        "description": "Body of the finish-minute confirmation dialog"
+    },
+    "minuteFinishCancel": "Cancel",
+    "@minuteFinishCancel": {
+        "description": "Cancel button on the finish-minute dialog"
+    },
+    "minuteFinishConfirm": "Finish",
+    "@minuteFinishConfirm": {
+        "description": "Confirm button on the finish-minute dialog, and the button that opens it"
     }
 }

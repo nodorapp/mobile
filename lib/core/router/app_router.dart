@@ -25,6 +25,9 @@ final class AppRoutes {
   static const checklists = '/checklists';
   static const checklistTemplatePicker = '/checklists/template-picker';
   static const checklistDetail = '/checklists/detail';
+  static const minutes = '/minutes';
+  static const minuteForm = '/minutes/form';
+  static const minuteDetail = '/minutes/detail';
 }
 
 // ---------------------------------------------------------------------------
@@ -186,6 +189,30 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: ChecklistDetailScreen(checklist: state.extra! as Checklist),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.minutes,
+      name: 'minutes',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: MinutesScreen(project: state.extra! as Project),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.minuteForm,
+      name: 'minuteForm',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: MinuteFormScreen(project: state.extra! as Project),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.minuteDetail,
+      name: 'minuteDetail',
+      pageBuilder: (context, state) => _buildPage(
+        key: state.pageKey,
+        child: MinuteDetailScreen(minute: state.extra! as Minute),
       ),
     ),
   ];

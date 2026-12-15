@@ -480,6 +480,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get checklistItemCommentSave;
+
+  /// Title of the minutes list screen, and the button on the project detail screen that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get minutesTitle;
+
+  /// Shown on the minutes screen when the project has no minutes
+  ///
+  /// In en, this message translates to:
+  /// **'No minutes yet — tap + to create one'**
+  String get minutesEmpty;
+
+  /// Shown on a minute that was created offline and hasn't reached the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sync'**
+  String get minutePendingSync;
+
+  /// Shown on a minute that has been finished
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get minuteFinishedBadge;
+
+  /// Shown when tapping create on a project that hasn't synced yet
+  ///
+  /// In en, this message translates to:
+  /// **'This project needs to finish syncing before you can create a minute'**
+  String get minuteProjectNotSynced;
+
+  /// Shown on the minute detail screen for a minute created on another device
+  ///
+  /// In en, this message translates to:
+  /// **'This minute\'s points and participants aren\'t available on this device'**
+  String get minuteNoLocalDetail;
+
+  /// Title of the minute creation form
+  ///
+  /// In en, this message translates to:
+  /// **'New minute'**
+  String get minuteCreateTitle;
+
+  /// Label on the minute topic field
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get minuteTopicLabel;
+
+  /// Label above the list of minute points
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get minutePointsLabel;
+
+  /// Label on a single point's text field
+  ///
+  /// In en, this message translates to:
+  /// **'Point'**
+  String get minutePointLabel;
+
+  /// Label on a single point's conclusion field
+  ///
+  /// In en, this message translates to:
+  /// **'Conclusion (optional)'**
+  String get minuteConclusionLabel;
+
+  /// Button that adds another point row to the minute form
+  ///
+  /// In en, this message translates to:
+  /// **'Add point'**
+  String get minuteAddPoint;
+
+  /// Label above the minute's participant list/picker
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get minuteParticipantsLabel;
+
+  /// Label on the minute form's submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get minuteSaveButton;
+
+  /// Button that signs the minute as the current user
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get minuteSignButton;
+
+  /// Title of the finish-minute confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Finish minute?'**
+  String get minuteFinishConfirmTitle;
+
+  /// Body of the finish-minute confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'It can no longer be edited, signed, or re-opened afterward.'**
+  String get minuteFinishConfirmMessage;
+
+  /// Cancel button on the finish-minute dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get minuteFinishCancel;
+
+  /// Confirm button on the finish-minute dialog, and the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get minuteFinishConfirm;
 }
 
 class _AppLocalizationsDelegate

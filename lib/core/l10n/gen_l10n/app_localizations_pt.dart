@@ -212,4 +212,64 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get checklistItemCommentSave => 'Salvar';
+
+  @override
+  String get minutesTitle => 'Atas';
+
+  @override
+  String get minutesEmpty => 'Ainda não há atas — toque em + para criar uma';
+
+  @override
+  String get minutePendingSync => 'Pendente de sincronização';
+
+  @override
+  String get minuteFinishedBadge => 'Concluída';
+
+  @override
+  String get minuteProjectNotSynced =>
+      'Este projeto precisa terminar de sincronizar antes de criar uma ata';
+
+  @override
+  String get minuteNoLocalDetail =>
+      'Os pontos e participantes desta ata não estão disponíveis neste dispositivo';
+
+  @override
+  String get minuteCreateTitle => 'Nova ata';
+
+  @override
+  String get minuteTopicLabel => 'Tema';
+
+  @override
+  String get minutePointsLabel => 'Pontos';
+
+  @override
+  String get minutePointLabel => 'Ponto';
+
+  @override
+  String get minuteConclusionLabel => 'Conclusão (opcional)';
+
+  @override
+  String get minuteAddPoint => 'Adicionar ponto';
+
+  @override
+  String get minuteParticipantsLabel => 'Participantes';
+
+  @override
+  String get minuteSaveButton => 'Salvar';
+
+  @override
+  String get minuteSignButton => 'Assinar';
+
+  @override
+  String get minuteFinishConfirmTitle => 'Concluir ata?';
+
+  @override
+  String get minuteFinishConfirmMessage =>
+      'Ela não poderá mais ser editada, assinada ou reaberta depois.';
+
+  @override
+  String get minuteFinishCancel => 'Cancelar';
+
+  @override
+  String get minuteFinishConfirm => 'Concluir';
 }

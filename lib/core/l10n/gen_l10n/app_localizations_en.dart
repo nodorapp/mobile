@@ -208,4 +208,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checklistItemCommentSave => 'Save';
+
+  @override
+  String get minutesTitle => 'Minutes';
+
+  @override
+  String get minutesEmpty => 'No minutes yet — tap + to create one';
+
+  @override
+  String get minutePendingSync => 'Pending sync';
+
+  @override
+  String get minuteFinishedBadge => 'Finished';
+
+  @override
+  String get minuteProjectNotSynced =>
+      'This project needs to finish syncing before you can create a minute';
+
+  @override
+  String get minuteNoLocalDetail =>
+      'This minute\'s points and participants aren\'t available on this device';
+
+  @override
+  String get minuteCreateTitle => 'New minute';
+
+  @override
+  String get minuteTopicLabel => 'Topic';
+
+  @override
+  String get minutePointsLabel => 'Points';
+
+  @override
+  String get minutePointLabel => 'Point';
+
+  @override
+  String get minuteConclusionLabel => 'Conclusion (optional)';
+
+  @override
+  String get minuteAddPoint => 'Add point';
+
+  @override
+  String get minuteParticipantsLabel => 'Participants';
+
+  @override
+  String get minuteSaveButton => 'Save';
+
+  @override
+  String get minuteSignButton => 'Sign';
+
+  @override
+  String get minuteFinishConfirmTitle => 'Finish minute?';
+
+  @override
+  String get minuteFinishConfirmMessage =>
+      'It can no longer be edited, signed, or re-opened afterward.';
+
+  @override
+  String get minuteFinishCancel => 'Cancel';
+
+  @override
+  String get minuteFinishConfirm => 'Finish';
 }

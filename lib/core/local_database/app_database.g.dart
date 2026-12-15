@@ -4195,6 +4195,18 @@ class $LocalMinuteParticipantsTable extends LocalMinuteParticipants
   late final GeneratedColumn<String> organizationId = GeneratedColumn<String>(
       'organization_id', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _userEmailMeta =
+      const VerificationMeta('userEmail');
+  @override
+  late final GeneratedColumn<String> userEmail = GeneratedColumn<String>(
+      'user_email', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _userNameMeta =
+      const VerificationMeta('userName');
+  @override
+  late final GeneratedColumn<String> userName = GeneratedColumn<String>(
+      'user_name', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _signedMeta = const VerificationMeta('signed');
   @override
   late final GeneratedColumn<bool> signed = GeneratedColumn<bool>(
@@ -4212,7 +4224,7 @@ class $LocalMinuteParticipantsTable extends LocalMinuteParticipants
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns =>
-      [minuteId, userId, organizationId, signed, signedAt];
+      [minuteId, userId, organizationId, userEmail, userName, signed, signedAt];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4244,6 +4256,14 @@ class $LocalMinuteParticipantsTable extends LocalMinuteParticipants
     } else if (isInserting) {
       context.missing(_organizationIdMeta);
     }
+    if (data.containsKey('user_email')) {
+      context.handle(_userEmailMeta,
+          userEmail.isAcceptableOrUnknown(data['user_email']!, _userEmailMeta));
+    }
+    if (data.containsKey('user_name')) {
+      context.handle(_userNameMeta,
+          userName.isAcceptableOrUnknown(data['user_name']!, _userNameMeta));
+    }
     if (data.containsKey('signed')) {
       context.handle(_signedMeta,
           signed.isAcceptableOrUnknown(data['signed']!, _signedMeta));
@@ -4267,6 +4287,10 @@ class $LocalMinuteParticipantsTable extends LocalMinuteParticipants
           .read(DriftSqlType.string, data['${effectivePrefix}user_id'])!,
       organizationId: attachedDatabase.typeMapping.read(
           DriftSqlType.string, data['${effectivePrefix}organization_id'])!,
+      userEmail: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}user_email']),
+      userName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}user_name']),
       signed: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}signed'])!,
       signedAt: attachedDatabase.typeMapping
@@ -4285,12 +4309,16 @@ class LocalMinuteParticipant extends DataClass
   final String minuteId;
   final String userId;
   final String organizationId;
+  final String? userEmail;
+  final String? userName;
   final bool signed;
   final DateTime? signedAt;
   const LocalMinuteParticipant(
       {required this.minuteId,
       required this.userId,
       required this.organizationId,
+      this.userEmail,
+      this.userName,
       required this.signed,
       this.signedAt});
   @override
@@ -4299,6 +4327,12 @@ class LocalMinuteParticipant extends DataClass
     map['minute_id'] = Variable<String>(minuteId);
     map['user_id'] = Variable<String>(userId);
     map['organization_id'] = Variable<String>(organizationId);
+    if (!nullToAbsent || userEmail != null) {
+      map['user_email'] = Variable<String>(userEmail);
+    }
+    if (!nullToAbsent || userName != null) {
+      map['user_name'] = Variable<String>(userName);
+    }
     map['signed'] = Variable<bool>(signed);
     if (!nullToAbsent || signedAt != null) {
       map['signed_at'] = Variable<DateTime>(signedAt);
@@ -4311,6 +4345,12 @@ class LocalMinuteParticipant extends DataClass
       minuteId: Value(minuteId),
       userId: Value(userId),
       organizationId: Value(organizationId),
+      userEmail: userEmail == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userEmail),
+      userName: userName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userName),
       signed: Value(signed),
       signedAt: signedAt == null && nullToAbsent
           ? const Value.absent()
@@ -4325,6 +4365,8 @@ class LocalMinuteParticipant extends DataClass
       minuteId: serializer.fromJson<String>(json['minuteId']),
       userId: serializer.fromJson<String>(json['userId']),
       organizationId: serializer.fromJson<String>(json['organizationId']),
+      userEmail: serializer.fromJson<String?>(json['userEmail']),
+      userName: serializer.fromJson<String?>(json['userName']),
       signed: serializer.fromJson<bool>(json['signed']),
       signedAt: serializer.fromJson<DateTime?>(json['signedAt']),
     );
@@ -4336,6 +4378,8 @@ class LocalMinuteParticipant extends DataClass
       'minuteId': serializer.toJson<String>(minuteId),
       'userId': serializer.toJson<String>(userId),
       'organizationId': serializer.toJson<String>(organizationId),
+      'userEmail': serializer.toJson<String?>(userEmail),
+      'userName': serializer.toJson<String?>(userName),
       'signed': serializer.toJson<bool>(signed),
       'signedAt': serializer.toJson<DateTime?>(signedAt),
     };
@@ -4345,12 +4389,16 @@ class LocalMinuteParticipant extends DataClass
           {String? minuteId,
           String? userId,
           String? organizationId,
+          Value<String?> userEmail = const Value.absent(),
+          Value<String?> userName = const Value.absent(),
           bool? signed,
           Value<DateTime?> signedAt = const Value.absent()}) =>
       LocalMinuteParticipant(
         minuteId: minuteId ?? this.minuteId,
         userId: userId ?? this.userId,
         organizationId: organizationId ?? this.organizationId,
+        userEmail: userEmail.present ? userEmail.value : this.userEmail,
+        userName: userName.present ? userName.value : this.userName,
         signed: signed ?? this.signed,
         signedAt: signedAt.present ? signedAt.value : this.signedAt,
       );
@@ -4362,6 +4410,8 @@ class LocalMinuteParticipant extends DataClass
       organizationId: data.organizationId.present
           ? data.organizationId.value
           : this.organizationId,
+      userEmail: data.userEmail.present ? data.userEmail.value : this.userEmail,
+      userName: data.userName.present ? data.userName.value : this.userName,
       signed: data.signed.present ? data.signed.value : this.signed,
       signedAt: data.signedAt.present ? data.signedAt.value : this.signedAt,
     );
@@ -4373,6 +4423,8 @@ class LocalMinuteParticipant extends DataClass
           ..write('minuteId: $minuteId, ')
           ..write('userId: $userId, ')
           ..write('organizationId: $organizationId, ')
+          ..write('userEmail: $userEmail, ')
+          ..write('userName: $userName, ')
           ..write('signed: $signed, ')
           ..write('signedAt: $signedAt')
           ..write(')'))
@@ -4380,8 +4432,8 @@ class LocalMinuteParticipant extends DataClass
   }
 
   @override
-  int get hashCode =>
-      Object.hash(minuteId, userId, organizationId, signed, signedAt);
+  int get hashCode => Object.hash(
+      minuteId, userId, organizationId, userEmail, userName, signed, signedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4389,6 +4441,8 @@ class LocalMinuteParticipant extends DataClass
           other.minuteId == this.minuteId &&
           other.userId == this.userId &&
           other.organizationId == this.organizationId &&
+          other.userEmail == this.userEmail &&
+          other.userName == this.userName &&
           other.signed == this.signed &&
           other.signedAt == this.signedAt);
 }
@@ -4398,6 +4452,8 @@ class LocalMinuteParticipantsCompanion
   final Value<String> minuteId;
   final Value<String> userId;
   final Value<String> organizationId;
+  final Value<String?> userEmail;
+  final Value<String?> userName;
   final Value<bool> signed;
   final Value<DateTime?> signedAt;
   final Value<int> rowid;
@@ -4405,6 +4461,8 @@ class LocalMinuteParticipantsCompanion
     this.minuteId = const Value.absent(),
     this.userId = const Value.absent(),
     this.organizationId = const Value.absent(),
+    this.userEmail = const Value.absent(),
+    this.userName = const Value.absent(),
     this.signed = const Value.absent(),
     this.signedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -4413,6 +4471,8 @@ class LocalMinuteParticipantsCompanion
     required String minuteId,
     required String userId,
     required String organizationId,
+    this.userEmail = const Value.absent(),
+    this.userName = const Value.absent(),
     this.signed = const Value.absent(),
     this.signedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -4423,6 +4483,8 @@ class LocalMinuteParticipantsCompanion
     Expression<String>? minuteId,
     Expression<String>? userId,
     Expression<String>? organizationId,
+    Expression<String>? userEmail,
+    Expression<String>? userName,
     Expression<bool>? signed,
     Expression<DateTime>? signedAt,
     Expression<int>? rowid,
@@ -4431,6 +4493,8 @@ class LocalMinuteParticipantsCompanion
       if (minuteId != null) 'minute_id': minuteId,
       if (userId != null) 'user_id': userId,
       if (organizationId != null) 'organization_id': organizationId,
+      if (userEmail != null) 'user_email': userEmail,
+      if (userName != null) 'user_name': userName,
       if (signed != null) 'signed': signed,
       if (signedAt != null) 'signed_at': signedAt,
       if (rowid != null) 'rowid': rowid,
@@ -4441,6 +4505,8 @@ class LocalMinuteParticipantsCompanion
       {Value<String>? minuteId,
       Value<String>? userId,
       Value<String>? organizationId,
+      Value<String?>? userEmail,
+      Value<String?>? userName,
       Value<bool>? signed,
       Value<DateTime?>? signedAt,
       Value<int>? rowid}) {
@@ -4448,6 +4514,8 @@ class LocalMinuteParticipantsCompanion
       minuteId: minuteId ?? this.minuteId,
       userId: userId ?? this.userId,
       organizationId: organizationId ?? this.organizationId,
+      userEmail: userEmail ?? this.userEmail,
+      userName: userName ?? this.userName,
       signed: signed ?? this.signed,
       signedAt: signedAt ?? this.signedAt,
       rowid: rowid ?? this.rowid,
@@ -4465,6 +4533,12 @@ class LocalMinuteParticipantsCompanion
     }
     if (organizationId.present) {
       map['organization_id'] = Variable<String>(organizationId.value);
+    }
+    if (userEmail.present) {
+      map['user_email'] = Variable<String>(userEmail.value);
+    }
+    if (userName.present) {
+      map['user_name'] = Variable<String>(userName.value);
     }
     if (signed.present) {
       map['signed'] = Variable<bool>(signed.value);
@@ -4484,6 +4558,8 @@ class LocalMinuteParticipantsCompanion
           ..write('minuteId: $minuteId, ')
           ..write('userId: $userId, ')
           ..write('organizationId: $organizationId, ')
+          ..write('userEmail: $userEmail, ')
+          ..write('userName: $userName, ')
           ..write('signed: $signed, ')
           ..write('signedAt: $signedAt, ')
           ..write('rowid: $rowid')
@@ -7038,6 +7114,8 @@ typedef $$LocalMinuteParticipantsTableCreateCompanionBuilder
   required String minuteId,
   required String userId,
   required String organizationId,
+  Value<String?> userEmail,
+  Value<String?> userName,
   Value<bool> signed,
   Value<DateTime?> signedAt,
   Value<int> rowid,
@@ -7047,6 +7125,8 @@ typedef $$LocalMinuteParticipantsTableUpdateCompanionBuilder
   Value<String> minuteId,
   Value<String> userId,
   Value<String> organizationId,
+  Value<String?> userEmail,
+  Value<String?> userName,
   Value<bool> signed,
   Value<DateTime?> signedAt,
   Value<int> rowid,
@@ -7070,6 +7150,12 @@ class $$LocalMinuteParticipantsTableFilterComposer
   ColumnFilters<String> get organizationId => $composableBuilder(
       column: $table.organizationId,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get userEmail => $composableBuilder(
+      column: $table.userEmail, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get userName => $composableBuilder(
+      column: $table.userName, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<bool> get signed => $composableBuilder(
       column: $table.signed, builder: (column) => ColumnFilters(column));
@@ -7097,6 +7183,12 @@ class $$LocalMinuteParticipantsTableOrderingComposer
       column: $table.organizationId,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get userEmail => $composableBuilder(
+      column: $table.userEmail, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get userName => $composableBuilder(
+      column: $table.userName, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<bool> get signed => $composableBuilder(
       column: $table.signed, builder: (column) => ColumnOrderings(column));
 
@@ -7121,6 +7213,12 @@ class $$LocalMinuteParticipantsTableAnnotationComposer
 
   GeneratedColumn<String> get organizationId => $composableBuilder(
       column: $table.organizationId, builder: (column) => column);
+
+  GeneratedColumn<String> get userEmail =>
+      $composableBuilder(column: $table.userEmail, builder: (column) => column);
+
+  GeneratedColumn<String> get userName =>
+      $composableBuilder(column: $table.userName, builder: (column) => column);
 
   GeneratedColumn<bool> get signed =>
       $composableBuilder(column: $table.signed, builder: (column) => column);
@@ -7163,6 +7261,8 @@ class $$LocalMinuteParticipantsTableTableManager extends RootTableManager<
             Value<String> minuteId = const Value.absent(),
             Value<String> userId = const Value.absent(),
             Value<String> organizationId = const Value.absent(),
+            Value<String?> userEmail = const Value.absent(),
+            Value<String?> userName = const Value.absent(),
             Value<bool> signed = const Value.absent(),
             Value<DateTime?> signedAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -7171,6 +7271,8 @@ class $$LocalMinuteParticipantsTableTableManager extends RootTableManager<
             minuteId: minuteId,
             userId: userId,
             organizationId: organizationId,
+            userEmail: userEmail,
+            userName: userName,
             signed: signed,
             signedAt: signedAt,
             rowid: rowid,
@@ -7179,6 +7281,8 @@ class $$LocalMinuteParticipantsTableTableManager extends RootTableManager<
             required String minuteId,
             required String userId,
             required String organizationId,
+            Value<String?> userEmail = const Value.absent(),
+            Value<String?> userName = const Value.absent(),
             Value<bool> signed = const Value.absent(),
             Value<DateTime?> signedAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
@@ -7187,6 +7291,8 @@ class $$LocalMinuteParticipantsTableTableManager extends RootTableManager<
             minuteId: minuteId,
             userId: userId,
             organizationId: organizationId,
+            userEmail: userEmail,
+            userName: userName,
             signed: signed,
             signedAt: signedAt,
             rowid: rowid,
