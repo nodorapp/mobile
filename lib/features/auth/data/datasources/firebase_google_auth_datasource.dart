@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:nodorap/core/core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -28,16 +30,27 @@ class FirebaseGoogleSignInResult {
 /// against a fake of this, without touching either SDK.
 @lazySingleton
 class FirebaseGoogleAuthDatasource {
-  FirebaseGoogleAuthDatasource(this._firebaseAuth);
+  FirebaseGoogleAuthDatasource(this._firebaseAuth, this._flavor);
 
   final FirebaseAuth _firebaseAuth;
+  final Flavor _flavor;
 
   Future<void>? _googleSignInInit;
 
   /// `GoogleSignIn.instance.initialize` must be called exactly once before
   /// any other method on it — this makes repeated calls from here safe.
+  ///
+  /// `clientId` is passed explicitly (rather than left for the plugin to
+  /// read `GIDClientID` from `Info.plist`) because this app has one iOS
+  /// client ID per flavor/bundle ID, and `Info.plist` is a single static
+  /// file shared by every flavor's build. On Android this is ignored —
+  /// the OAuth client there is matched by SHA-1 via `google-services.json`.
   Future<void> _ensureGoogleSignInInitialized() {
-    return _googleSignInInit ??= GoogleSignIn.instance.initialize();
+    return _googleSignInInit ??= GoogleSignIn.instance.initialize(
+      clientId: Platform.isIOS
+          ? FirebaseEnvironmentOptions.forEnvironment(_flavor.name).iosClientId
+          : null,
+    );
   }
 
   /// Runs the Google account picker, then signs the result into Firebase.

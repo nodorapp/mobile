@@ -45,5 +45,31 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- Google Sign-In OAuth redirect URL schemes, one per flavor's iOS
+	     client ID (see firebase_options_development.dart / _production.dart).
+	     There's no per-flavor Info.plist yet, so every scheme that could
+	     run on this device needs its reversed client ID registered here;
+	     GoogleSignIn.initialize is given the actual client ID explicitly
+	     per environment in FirebaseGoogleAuthDatasource, so GIDClientID is
+	     intentionally not set here. Staging has no Firebase iOS app yet. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.689294501544-slf875mjimqgk4ar4osanur4imbeoaob</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.689294501544-m7ai8hr3l9f9bcsa13touqinlhnepnq6</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

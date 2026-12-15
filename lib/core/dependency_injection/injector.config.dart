@@ -82,12 +82,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i599.Development(),
       registerFor: {_development},
     );
-    gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(
-        () => _i294.FirebaseGoogleAuthDatasource(gh<_i59.FirebaseAuth>()));
     gh.lazySingleton<_i599.Flavor>(
       () => _i599.Production(),
       registerFor: {_production},
     );
+    gh.lazySingleton<_i294.FirebaseGoogleAuthDatasource>(
+        () => _i294.FirebaseGoogleAuthDatasource(
+              gh<_i59.FirebaseAuth>(),
+              gh<_i956.Flavor>(),
+            ));
     gh.lazySingleton<_i842.AuthRepository>(() => _i14.AuthRepositoryImpl(
           gh<_i294.FirebaseGoogleAuthDatasource>(),
           gh<_i300.AuthRemoteDatasource>(),
