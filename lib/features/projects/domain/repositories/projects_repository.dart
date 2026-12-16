@@ -12,6 +12,16 @@ abstract class ProjectsRepository {
   /// offline and updates itself as [SyncEngine] creates/pulls rows.
   Stream<List<Project>> watchProjects(String organizationId);
 
+  /// Count of this project's observations still `status == 'open'` and
+  /// not hidden — fully local, same as [watchProjects]. Drives the
+  /// project card/detail "needs attention" badge.
+  Stream<int> watchOpenObservationsCount(String projectId);
+
+  /// Count of this project's checklists that are the current version,
+  /// not finished, and not archived — fully local, same as
+  /// [watchProjects].
+  Stream<int> watchActiveChecklistsCount(String projectId);
+
   /// Writes a new project row locally (its permanent id, generated here)
   /// and queues it for the next sync — always succeeds immediately,
   /// online or not.

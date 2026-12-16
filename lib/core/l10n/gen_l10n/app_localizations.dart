@@ -235,6 +235,42 @@ abstract class AppLocalizations {
   /// **'Finished'**
   String get projectFinishedBadge;
 
+  /// Count of a project's still-open observations, shown on its card and detail info sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open observations} one{1 open observation} other{{count} open observations}}'**
+  String projectOpenObservationsCount(int count);
+
+  /// Count of a project's current, unfinished checklists, shown on its card and detail info sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No pending checklists} one{1 pending checklist} other{{count} pending checklists}}'**
+  String projectActiveChecklistsCount(int count);
+
+  /// Title of the bottom sheet showing a project's status, address, investment, surface area, and actions
+  ///
+  /// In en, this message translates to:
+  /// **'Project info'**
+  String get projectInfoTitle;
+
+  /// Label for a project's investment amount
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get projectInvestmentLabel;
+
+  /// Label for a project's surface area
+  ///
+  /// In en, this message translates to:
+  /// **'Surface area'**
+  String get projectSurfaceAreaLabel;
+
+  /// Label for a project's address
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get projectAddressLabel;
+
   /// Title of the project members screen, and the button that opens it
   ///
   /// In en, this message translates to:

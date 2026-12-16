@@ -26,6 +26,33 @@ class ProjectsRepositoryImpl with NetworkMixin implements ProjectsRepository {
   }
 
   @override
+  Stream<int> watchOpenObservationsCount(String projectId) {
+    final count = _db.localObservations.id.count();
+    final query = _db.selectOnly(_db.localObservations)
+      ..addColumns([count])
+      ..where(
+        _db.localObservations.projectId.equals(projectId) &
+            _db.localObservations.status.equals('open') &
+            _db.localObservations.isHidden.equals(false),
+      );
+    return query.watchSingle().map((row) => row.read(count) ?? 0);
+  }
+
+  @override
+  Stream<int> watchActiveChecklistsCount(String projectId) {
+    final count = _db.localChecklists.id.count();
+    final query = _db.selectOnly(_db.localChecklists)
+      ..addColumns([count])
+      ..where(
+        _db.localChecklists.projectId.equals(projectId) &
+            _db.localChecklists.isFinished.equals(false) &
+            _db.localChecklists.isArchived.equals(false) &
+            _db.localChecklists.isCurrent.equals(true),
+      );
+    return query.watchSingle().map((row) => row.read(count) ?? 0);
+  }
+
+  @override
   Future<Result<Empty, AppFailure>> createProject({
     required String organizationId,
     required String name,

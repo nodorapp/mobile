@@ -103,6 +103,14 @@ class _FakeProjectsRepository implements ProjectsRepository {
       const Stream.empty();
 
   @override
+  Stream<int> watchOpenObservationsCount(String projectId) =>
+      const Stream.empty();
+
+  @override
+  Stream<int> watchActiveChecklistsCount(String projectId) =>
+      const Stream.empty();
+
+  @override
   Future<Result<Empty, AppFailure>> createProject({
     required String organizationId,
     required String name,

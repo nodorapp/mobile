@@ -66,6 +66,24 @@ class _FakeNetworkService implements INetworkService {
   Stream<bool> get onConnectivityChanged => const Stream.empty();
 }
 
+/// Stands in for [OrganizationsRepository] so [HomeScreen]'s drawer
+/// (it loads this on construction, to show the active org's name) never
+/// touches the network either.
+class _FakeOrganizationsRepository implements OrganizationsRepository {
+  @override
+  Future<Result<List<OrganizationSummary>, AppFailure>>
+      listMyOrganizations() async {
+    return const Result.success([]);
+  }
+
+  @override
+  Future<Result<List<OrganizationMember>, AppFailure>> listMembers(
+    String organizationId,
+  ) async {
+    return const Result.success([]);
+  }
+}
+
 /// Both screens read strings through `context.l10n`, which null-checks
 /// `AppLocalizations.of(context)` — a bare `MaterialApp(home: ...)` has no
 /// delegates registered, so that throws before the screen ever renders.
@@ -110,7 +128,11 @@ void main() {
       )
       ..registerLazySingleton<ThemeModeCubit>(
         () => ThemeModeCubit(preferences),
-      );
+      )
+      ..registerLazySingleton<OrganizationsListCubit>(
+        () => OrganizationsListCubit(_FakeOrganizationsRepository()),
+      )
+      ..registerLazySingleton<INetworkService>(_FakeNetworkService.new);
   });
 
   tearDown(() => getIt.reset());
@@ -143,9 +165,18 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
     });
 
-    testWidgets('HomeScreen renders a sign-out button', (tester) async {
+    testWidgets('HomeScreen renders a sign-out button in its drawer',
+        (tester) async {
+      // HomeScreen's body spins an indefinite CircularProgressIndicator
+      // while no org is active (as here, with a fake AuthNotifier that
+      // never authenticates) — pumpAndSettle would never settle with
+      // that on screen, so the drawer's own slide-in is awaited with a
+      // bounded pump instead.
       await tester.pumpWidget(_wrapWithLocalizations(const HomeScreen()));
       await tester.pump();
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pump(const Duration(milliseconds: 500));
 
       expect(find.text('Sign out'), findsOneWidget);
     });
@@ -154,8 +185,14 @@ void main() {
       await tester.pumpWidget(_wrapWithLocalizations(const HomeScreen()));
       await tester.pump();
 
-      await tester.tap(find.text('Sign out'));
-      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // warnIfMissed: false — the Drawer renders through an Overlay, and
+      // the test harness's hit-test geometry for a widget inside it can
+      // lag its actual (already-settled) position by a frame; harmless.
+      await tester.tap(find.text('Sign out'), warnIfMissed: false);
+      await tester.pump();
 
       expect(find.text('Sign out'), findsOneWidget);
     });

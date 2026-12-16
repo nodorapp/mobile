@@ -15,7 +15,6 @@ final class AppRoutes {
   static const home = '/';
   static const login = '/login';
   static const organizations = '/organizations';
-  static const projects = '/projects';
   static const projectForm = '/projects/form';
   static const projectDetail = '/projects/detail';
   static const projectMembers = '/projects/members';
@@ -97,14 +96,6 @@ final class AppRouter {
       pageBuilder: (context, state) => _buildPage(
         key: state.pageKey,
         child: const OrganizationsScreen(),
-      ),
-    ),
-    GoRoute(
-      path: AppRoutes.projects,
-      name: 'projects',
-      pageBuilder: (context, state) => _buildPage(
-        key: state.pageKey,
-        child: ProjectsScreen(organizationId: state.extra! as String),
       ),
     ),
     GoRoute(

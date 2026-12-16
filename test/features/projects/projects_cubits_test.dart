@@ -17,6 +17,12 @@ class _FakeProjectsRepository implements ProjectsRepository {
       _controller.stream;
 
   @override
+  Stream<int> watchOpenObservationsCount(String projectId) => Stream.value(0);
+
+  @override
+  Stream<int> watchActiveChecklistsCount(String projectId) => Stream.value(0);
+
+  @override
   Future<Result<Empty, AppFailure>> createProject({
     required String organizationId,
     required String name,

@@ -82,6 +82,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get projectFinishedBadge => 'Concluído';
 
   @override
+  String projectOpenObservationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count observações abertas',
+      one: '1 observação aberta',
+      zero: 'Sem observações abertas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectActiveChecklistsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count checklists pendentes',
+      one: '1 checklist pendente',
+      zero: 'Sem checklists pendentes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectInfoTitle => 'Informações do projeto';
+
+  @override
+  String get projectInvestmentLabel => 'Investimento';
+
+  @override
+  String get projectSurfaceAreaLabel => 'Área';
+
+  @override
+  String get projectAddressLabel => 'Endereço';
+
+  @override
   String get projectMembersTitle => 'Membros';
 
   @override
