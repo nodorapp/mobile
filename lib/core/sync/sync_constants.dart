@@ -9,17 +9,20 @@ abstract final class SyncEntityType {
   static const checklistItemFill = 'checklist_item_fill';
   static const checklistFinish = 'checklist_finish';
   static const minute = 'minute';
+  static const locationConfirm = 'project_location_confirm';
+  static const progressSnapshot = 'project_progress_snapshot';
 
   /// Entity types whose "create" mutation is assigned a brand-new server
   /// id that a local row needs to learn (as opposed to
-  /// [checklistItemFill]/[checklistFinish], whose `server_id` is just the
-  /// checklist's own, already-known, id).
+  /// [checklistItemFill]/[checklistFinish]/[locationConfirm], whose
+  /// `server_id` is just an already-known parent id).
   static const Set<String> creating = {
     project,
     observation,
     document,
     checklist,
     minute,
+    progressSnapshot,
   };
 }
 

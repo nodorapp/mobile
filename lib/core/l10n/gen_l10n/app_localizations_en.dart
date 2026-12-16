@@ -116,6 +116,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectAddressLabel => 'Address';
 
   @override
+  String get projectLocationLabel => 'Location';
+
+  @override
+  String get projectLocationNotConfirmed => 'Not yet confirmed';
+
+  @override
+  String projectLocationConfirmedAt(String date) {
+    return 'Confirmed $date';
+  }
+
+  @override
+  String get projectConfirmLocationButton => 'Confirm location';
+
+  @override
+  String get projectLocationPermissionDenied => 'Location permission denied';
+
+  @override
+  String get projectLocationPermissionDeniedForever =>
+      'Location permission permanently denied — enable it in Settings';
+
+  @override
+  String get projectLocationServiceDisabled =>
+      'Turn on location services to confirm this project\'s location';
+
+  @override
+  String get projectLocationConfirmedSnackbar => 'Location confirmed';
+
+  @override
+  String get projectLogProgressButton => 'Log progress';
+
+  @override
+  String get projectLogProgressTitle => 'Log progress';
+
+  @override
+  String get projectLogProgressPercentLabel => 'Progress (%)';
+
+  @override
+  String get projectLogProgressSnackbar => 'Progress logged';
+
+  @override
+  String projectProgressCardLabel(int percent) {
+    return '$percent% complete';
+  }
+
+  @override
   String get projectMembersTitle => 'Members';
 
   @override

@@ -135,6 +135,70 @@ class ProjectsRepositoryImpl with NetworkMixin implements ProjectsRepository {
     });
   }
 
+  @override
+  Future<Result<Empty, AppFailure>> confirmLocation({
+    required Project project,
+    required double latitude,
+    required double longitude,
+  }) async {
+    await (_db.update(_db.localProjects)
+          ..where((t) => t.id.equals(project.id)))
+        .write(
+      LocalProjectsCompanion(
+        latitude: Value(latitude),
+        longitude: Value(longitude),
+      ),
+    );
+    await _syncEngine.enqueue(
+      entityType: SyncEntityType.locationConfirm,
+      clientUuid: _uuid.v4(),
+      payload: {
+        'project_id': project.id,
+        'latitude': latitude,
+        'longitude': longitude,
+      },
+    );
+    return const Result.success(empty);
+  }
+
+  @override
+  Stream<List<ProjectProgressSnapshot>> watchProgressSnapshots(
+    String projectId,
+  ) {
+    return (_db.select(_db.localProjectProgressSnapshots)
+          ..where((t) => t.projectId.equals(projectId))
+          ..orderBy([(t) => OrderingTerm.asc(t.recordedOn)]))
+        .watch()
+        .map((rows) => rows.map(_toProgressSnapshot).toList());
+  }
+
+  @override
+  Future<Result<Empty, AppFailure>> addProgressSnapshot({
+    required String projectId,
+    required DateTime recordedOn,
+    required int percent,
+  }) async {
+    final id = _uuid.v4();
+    await _db.into(_db.localProjectProgressSnapshots).insert(
+          LocalProjectProgressSnapshotsCompanion.insert(
+            id: id,
+            projectId: projectId,
+            recordedOn: recordedOn,
+            percent: percent,
+          ),
+        );
+    await _syncEngine.enqueue(
+      entityType: SyncEntityType.progressSnapshot,
+      clientUuid: id,
+      payload: {
+        'project_id': projectId,
+        'recorded_on': recordedOn.toIso8601String().split('T').first,
+        'percent': percent,
+      },
+    );
+    return const Result.success(empty);
+  }
+
   Project _toProject(LocalProject row) {
     return Project(
       id: row.id,
@@ -144,8 +208,24 @@ class ProjectsRepositoryImpl with NetworkMixin implements ProjectsRepository {
       addressJson: row.addressJson,
       investmentAmount: row.investmentAmount,
       surfaceArea: row.surfaceArea,
+      latitude: row.latitude,
+      longitude: row.longitude,
+      locationRecordedAt: row.locationRecordedAt,
+      locationRecordedBy: row.locationRecordedBy,
       isFinished: row.isFinished,
       createdAt: row.createdAt,
+    );
+  }
+
+  ProjectProgressSnapshot _toProgressSnapshot(
+    LocalProjectProgressSnapshot row,
+  ) {
+    return ProjectProgressSnapshot(
+      id: row.id,
+      serverId: row.serverId,
+      projectId: row.projectId,
+      recordedOn: row.recordedOn,
+      percent: row.percent,
     );
   }
 

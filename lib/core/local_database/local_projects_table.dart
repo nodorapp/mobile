@@ -25,9 +25,17 @@ class LocalProjects extends Table {
   DateTimeColumn get startedAt => dateTime().nullable()();
   DateTimeColumn get finishedAt => dateTime().nullable()();
   BoolColumn get isFinished => boolean().withDefault(const Constant(false))();
-  // Nullable: a project pulled from another member's device never
-  // carries these — the pull payload sends only id/organization_id/name/
-  // is_finished/created_at (`internal/sync/postgres/repository.go`).
+  // Set only by a "project_location_confirm" mutation (never a plain
+  // create/update) and only ever filled in locally once the pull
+  // reconciles the server's own timestamp/attribution back — the raw
+  // latitude/longitude above may already be set locally (optimistically,
+  // right after a GPS capture) before these two catch up.
+  DateTimeColumn get locationRecordedAt => dateTime().nullable()();
+  TextColumn get locationRecordedBy => text().nullable()();
+  // Nullable: a project this device only ever pulled, never created
+  // itself, has no local notion of who created it server-side —
+  // `created_by` isn't part of the pull payload (unlike address/lat/
+  // long/investment/surface-area, which are).
   TextColumn get createdBy => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime().nullable()();

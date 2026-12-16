@@ -20,5 +20,36 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
     );
   }
 
+  Future<void> confirmLocation({
+    required Project project,
+    required double latitude,
+    required double longitude,
+  }) async {
+    final result = await _repository.confirmLocation(
+      project: project,
+      latitude: latitude,
+      longitude: longitude,
+    );
+    result.when(
+      success: (_) => emit(const ProjectDetailState.locationConfirmed()),
+      failure: (failure) => emit(ProjectDetailState.failure(failure)),
+    );
+  }
+
+  Future<void> logProgress({
+    required String projectId,
+    required int percent,
+  }) async {
+    final result = await _repository.addProgressSnapshot(
+      projectId: projectId,
+      recordedOn: DateTime.now(),
+      percent: percent,
+    );
+    result.when(
+      success: (_) => emit(const ProjectDetailState.progressLogged()),
+      failure: (failure) => emit(ProjectDetailState.failure(failure)),
+    );
+  }
+
   void reset() => emit(const ProjectDetailState.initial());
 }

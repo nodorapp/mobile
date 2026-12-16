@@ -24,5 +24,12 @@ abstract class Project with _$Project {
     String? addressJson,
     double? investmentAmount,
     double? surfaceArea,
+    double? latitude,
+    double? longitude,
+    // Set only by a "project_location_confirm" mutation, and only ever
+    // filled in locally once the pull reconciles the server's own
+    // timestamp/attribution back — never set by this client directly.
+    DateTime? locationRecordedAt,
+    String? locationRecordedBy,
   }) = _Project;
 }

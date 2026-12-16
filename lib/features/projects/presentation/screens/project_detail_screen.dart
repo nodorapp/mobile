@@ -11,6 +11,7 @@ import 'package:nodorap/features/projects/presentation/cubit/cubit.dart';
 import 'package:nodorap/features/projects/presentation/screens/project_form_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -66,6 +67,14 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
       listener: (context, state) {
         state.whenOrNull(
           deleted: () => Navigator.of(context).pop(),
+          locationConfirmed: () => ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.l10n.projectLocationConfirmedSnackbar),
+            ),
+          ),
+          progressLogged: () => ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.projectLogProgressSnackbar)),
+          ),
           failure: (failure) => ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(failure.message)),
           ),
@@ -136,10 +145,18 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
   }
 }
 
-class _ProjectInfoSheet extends StatelessWidget {
+class _ProjectInfoSheet extends StatefulWidget {
   const _ProjectInfoSheet({required this.project});
 
   final Project project;
+
+  @override
+  State<_ProjectInfoSheet> createState() => _ProjectInfoSheetState();
+}
+
+class _ProjectInfoSheetState extends State<_ProjectInfoSheet> {
+  Project get project => widget.project;
+  bool _confirmingLocation = false;
 
   String? _formattedAddress() {
     if (project.addressJson == null) return null;
@@ -183,6 +200,95 @@ class _ProjectInfoSheet extends StatelessWidget {
     unawaited(getIt<ProjectDetailCubit>().deleteProject(project));
   }
 
+  Future<void> _confirmLocation(BuildContext context) async {
+    setState(() => _confirmingLocation = true);
+
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      if (!mounted) return;
+      setState(() => _confirmingLocation = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.projectLocationServiceDisabled)),
+      );
+      return;
+    }
+
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if (!mounted) return;
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() => _confirmingLocation = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.projectLocationPermissionDeniedForever),
+        ),
+      );
+      return;
+    }
+    if (permission == LocationPermission.denied) {
+      setState(() => _confirmingLocation = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.projectLocationPermissionDenied)),
+      );
+      return;
+    }
+
+    final position = await Geolocator.getCurrentPosition();
+    if (!mounted) return;
+
+    Navigator.of(context).pop();
+    unawaited(
+      getIt<ProjectDetailCubit>().confirmLocation(
+        project: project,
+        latitude: position.latitude,
+        longitude: position.longitude,
+      ),
+    );
+  }
+
+  Future<void> _showLogProgressDialog(BuildContext context) async {
+    final controller = TextEditingController();
+    final percent = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(dialogContext.l10n.projectLogProgressTitle),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: dialogContext.l10n.projectLogProgressPercentLabel,
+            suffixText: '%',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(dialogContext.l10n.projectDeleteCancel),
+          ),
+          TextButton(
+            onPressed: () {
+              final value = int.tryParse(controller.text);
+              if (value == null || value < 0 || value > 100) return;
+              Navigator.of(dialogContext).pop(value);
+            },
+            child: Text(dialogContext.l10n.projectSaveButton),
+          ),
+        ],
+      ),
+    );
+    if (percent == null) return;
+    unawaited(
+      getIt<ProjectDetailCubit>().logProgress(
+        projectId: project.id,
+        percent: percent,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isSynced = project.serverId != null;
@@ -224,7 +330,43 @@ class _ProjectInfoSheet extends StatelessWidget {
                 label: context.l10n.projectSurfaceAreaLabel,
                 value: '${project.surfaceArea!.toStringAsFixed(0)} m²',
               ),
+            _InfoRow(
+              label: context.l10n.projectLocationLabel,
+              value: project.locationRecordedAt != null
+                  ? context.l10n.projectLocationConfirmedAt(
+                      DateFormat.yMMMd()
+                          .add_jm()
+                          .format(project.locationRecordedAt!.toLocal()),
+                    )
+                  : context.l10n.projectLocationNotConfirmed,
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: _confirmingLocation
+                  ? const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8),
+                      child: SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : TextButton.icon(
+                      onPressed: () => _confirmLocation(context),
+                      icon: const Icon(Icons.my_location),
+                      label: Text(context.l10n.projectConfirmLocationButton),
+                    ),
+            ),
             const SizedBox(height: 8),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.trending_up),
+              title: Text(context.l10n.projectLogProgressButton),
+              onTap: () {
+                Navigator.of(context).pop();
+                _showLogProgressDialog(context);
+              },
+            ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.folder_outlined),

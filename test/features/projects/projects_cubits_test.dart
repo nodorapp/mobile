@@ -62,6 +62,32 @@ class _FakeProjectsRepository implements ProjectsRepository {
     members = members.where((m) => m.userId != userId).toList();
     return const Result.success(empty);
   }
+
+  @override
+  Future<Result<Empty, AppFailure>> confirmLocation({
+    required Project project,
+    required double latitude,
+    required double longitude,
+  }) async {
+    if (failure != null) return Result.failure(failure!);
+    return const Result.success(empty);
+  }
+
+  @override
+  Stream<List<ProjectProgressSnapshot>> watchProgressSnapshots(
+    String projectId,
+  ) =>
+      Stream.value(const []);
+
+  @override
+  Future<Result<Empty, AppFailure>> addProgressSnapshot({
+    required String projectId,
+    required DateTime recordedOn,
+    required int percent,
+  }) async {
+    if (failure != null) return Result.failure(failure!);
+    return const Result.success(empty);
+  }
 }
 
 Project _project({String? serverId}) => Project(

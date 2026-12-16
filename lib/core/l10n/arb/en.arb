@@ -131,6 +131,64 @@
     "@projectAddressLabel": {
         "description": "Label for a project's address"
     },
+    "projectLocationLabel": "Location",
+    "@projectLocationLabel": {
+        "description": "Label for a project's GPS-confirmed location, in the info sheet"
+    },
+    "projectLocationNotConfirmed": "Not yet confirmed",
+    "@projectLocationNotConfirmed": {
+        "description": "Shown instead of a confirmed-location date when a project's location has never been confirmed"
+    },
+    "projectLocationConfirmedAt": "Confirmed {date}",
+    "@projectLocationConfirmedAt": {
+        "description": "Shown with a project's location, once a field crew member has confirmed it from their device",
+        "placeholders": {
+            "date": {"type": "String"}
+        }
+    },
+    "projectConfirmLocationButton": "Confirm location",
+    "@projectConfirmLocationButton": {
+        "description": "Button that captures the device's current GPS position and confirms it as the project's location"
+    },
+    "projectLocationPermissionDenied": "Location permission denied",
+    "@projectLocationPermissionDenied": {
+        "description": "Shown when the user denies the location permission prompt"
+    },
+    "projectLocationPermissionDeniedForever": "Location permission permanently denied — enable it in Settings",
+    "@projectLocationPermissionDeniedForever": {
+        "description": "Shown when the location permission was permanently denied and can only be changed from the OS settings"
+    },
+    "projectLocationServiceDisabled": "Turn on location services to confirm this project's location",
+    "@projectLocationServiceDisabled": {
+        "description": "Shown when the device's location services are off"
+    },
+    "projectLocationConfirmedSnackbar": "Location confirmed",
+    "@projectLocationConfirmedSnackbar": {
+        "description": "Snackbar shown right after a location confirmation succeeds"
+    },
+    "projectLogProgressButton": "Log progress",
+    "@projectLogProgressButton": {
+        "description": "Button in the project info sheet that opens the log-progress dialog"
+    },
+    "projectLogProgressTitle": "Log progress",
+    "@projectLogProgressTitle": {
+        "description": "Title of the log-progress dialog"
+    },
+    "projectLogProgressPercentLabel": "Progress (%)",
+    "@projectLogProgressPercentLabel": {
+        "description": "Label for the percent input in the log-progress dialog"
+    },
+    "projectLogProgressSnackbar": "Progress logged",
+    "@projectLogProgressSnackbar": {
+        "description": "Snackbar shown right after logging a progress snapshot succeeds"
+    },
+    "projectProgressCardLabel": "{percent}% complete",
+    "@projectProgressCardLabel": {
+        "description": "Project card's progress indicator, from its latest logged snapshot",
+        "placeholders": {
+            "percent": {"type": "int"}
+        }
+    },
     "projectMembersTitle": "Members",
     "@projectMembersTitle": {
         "description": "Title of the project members screen, and the button that opens it"

@@ -3,9 +3,13 @@ import 'package:nodorap/features/projects/domain/entities/entities.dart';
 
 /// Mobile Phase 5, part 2 (`projects`): CRUD básico + membresías dentro
 /// del techo de rol (ADR-0030). Creating a project is offline-first
-/// (ADR-0031: it's one of the sync protocol's aggregates) — everything
-/// else here (editing, deleting, and managing members) is REST-only,
-/// since the sync protocol only ever supports a project's *creation*.
+/// (ADR-0031: it's one of the sync protocol's aggregates) — editing,
+/// deleting, and managing members are REST-only, since the sync protocol
+/// doesn't carry a general "update project" mutation. [confirmLocation]
+/// and progress snapshots are the one deliberate exception: both are
+/// offline-first too, queued through the same sync engine as project
+/// creation, since a field crew may confirm a location or log progress
+/// from somewhere with no signal at that exact moment.
 abstract class ProjectsRepository {
   /// A live view of every locally-known project for [organizationId] —
   /// reads [AppDatabase] directly, never the network, so this works
@@ -51,5 +55,31 @@ abstract class ProjectsRepository {
   Future<Result<Empty, AppFailure>> removeMember({
     required String projectServerId,
     required String userId,
+  });
+
+  /// Optimistically writes [latitude]/[longitude] on the local row and
+  /// queues a `project_location_confirm` mutation — the server sets the
+  /// freshness/attribution pair (`Project.locationRecordedAt`/`By`), which
+  /// only ever reach this device later, via a pull.
+  Future<Result<Empty, AppFailure>> confirmLocation({
+    required Project project,
+    required double latitude,
+    required double longitude,
+  });
+
+  /// A live view of every locally-known progress snapshot for
+  /// [projectId], oldest first — same fully-offline shape as
+  /// [watchProjects].
+  Stream<List<ProjectProgressSnapshot>> watchProgressSnapshots(
+    String projectId,
+  );
+
+  /// Writes a new progress-snapshot row locally and queues it for the
+  /// next sync — mirrors [createProject]'s shape (a "creating" mutation:
+  /// the row learns its real server id once pushed).
+  Future<Result<Empty, AppFailure>> addProgressSnapshot({
+    required String projectId,
+    required DateTime recordedOn,
+    required int percent,
   });
 }

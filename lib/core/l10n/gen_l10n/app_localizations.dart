@@ -271,6 +271,84 @@ abstract class AppLocalizations {
   /// **'Address'**
   String get projectAddressLabel;
 
+  /// Label for a project's GPS-confirmed location, in the info sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get projectLocationLabel;
+
+  /// Shown instead of a confirmed-location date when a project's location has never been confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet confirmed'**
+  String get projectLocationNotConfirmed;
+
+  /// Shown with a project's location, once a field crew member has confirmed it from their device
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed {date}'**
+  String projectLocationConfirmedAt(String date);
+
+  /// Button that captures the device's current GPS position and confirms it as the project's location
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm location'**
+  String get projectConfirmLocationButton;
+
+  /// Shown when the user denies the location permission prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied'**
+  String get projectLocationPermissionDenied;
+
+  /// Shown when the location permission was permanently denied and can only be changed from the OS settings
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission permanently denied — enable it in Settings'**
+  String get projectLocationPermissionDeniedForever;
+
+  /// Shown when the device's location services are off
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services to confirm this project\'s location'**
+  String get projectLocationServiceDisabled;
+
+  /// Snackbar shown right after a location confirmation succeeds
+  ///
+  /// In en, this message translates to:
+  /// **'Location confirmed'**
+  String get projectLocationConfirmedSnackbar;
+
+  /// Button in the project info sheet that opens the log-progress dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Log progress'**
+  String get projectLogProgressButton;
+
+  /// Title of the log-progress dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Log progress'**
+  String get projectLogProgressTitle;
+
+  /// Label for the percent input in the log-progress dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Progress (%)'**
+  String get projectLogProgressPercentLabel;
+
+  /// Snackbar shown right after logging a progress snapshot succeeds
+  ///
+  /// In en, this message translates to:
+  /// **'Progress logged'**
+  String get projectLogProgressSnackbar;
+
+  /// Project card's progress indicator, from its latest logged snapshot
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% complete'**
+  String projectProgressCardLabel(int percent);
+
   /// Title of the project members screen, and the button that opens it
   ///
   /// In en, this message translates to:

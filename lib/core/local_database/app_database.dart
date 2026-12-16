@@ -7,6 +7,7 @@ import 'package:nodorap/core/local_database/local_checklists_table.dart';
 import 'package:nodorap/core/local_database/local_documents_table.dart';
 import 'package:nodorap/core/local_database/local_minutes_table.dart';
 import 'package:nodorap/core/local_database/local_observations_table.dart';
+import 'package:nodorap/core/local_database/local_project_progress_snapshots_table.dart';
 import 'package:nodorap/core/local_database/local_projects_table.dart';
 import 'package:nodorap/core/local_database/local_sync_mutations_table.dart';
 import 'package:path/path.dart' as p;
@@ -22,6 +23,7 @@ part 'app_database.g.dart';
 @DriftDatabase(
   tables: [
     LocalProjects,
+    LocalProjectProgressSnapshots,
     LocalObservations,
     LocalDocuments,
     LocalChecklists,
@@ -47,9 +49,11 @@ class AppDatabase extends _$AppDatabase {
   // of rewriting history — the old app's version 10 is deliberately not
   // carried over (plan-mobile-bootstrap.md, Fase 3). Fase 5's `minutes`
   // (part 5) adds userEmail/userName to LocalMinuteParticipants at
-  // version 3, for offline display of a minute's own participants.
+  // version 3. Version 4 adds GPS location confirmation (locationRecordedAt/
+  // locationRecordedBy on LocalProjects) and progress snapshot logging
+  // (LocalProjectProgressSnapshots).
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,6 +71,17 @@ class AppDatabase extends _$AppDatabase {
               localMinuteParticipants,
               localMinuteParticipants.userName,
             );
+          }
+          if (from < 4) {
+            await m.addColumn(
+              localProjects,
+              localProjects.locationRecordedAt,
+            );
+            await m.addColumn(
+              localProjects,
+              localProjects.locationRecordedBy,
+            );
+            await m.createTable(localProjectProgressSnapshots);
           }
         },
       );

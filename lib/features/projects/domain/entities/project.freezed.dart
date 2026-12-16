@@ -27,6 +27,13 @@ mixin _$Project {
   String? get addressJson;
   double? get investmentAmount;
   double? get surfaceArea;
+  double? get latitude;
+  double?
+      get longitude; // Set only by a "project_location_confirm" mutation, and only ever
+// filled in locally once the pull reconciles the server's own
+// timestamp/attribution back — never set by this client directly.
+  DateTime? get locationRecordedAt;
+  String? get locationRecordedBy;
 
   /// Create a copy of Project
   /// with the given fields replaced by the non-null parameter values.
@@ -55,7 +62,15 @@ mixin _$Project {
             (identical(other.investmentAmount, investmentAmount) ||
                 other.investmentAmount == investmentAmount) &&
             (identical(other.surfaceArea, surfaceArea) ||
-                other.surfaceArea == surfaceArea));
+                other.surfaceArea == surfaceArea) &&
+            (identical(other.latitude, latitude) ||
+                other.latitude == latitude) &&
+            (identical(other.longitude, longitude) ||
+                other.longitude == longitude) &&
+            (identical(other.locationRecordedAt, locationRecordedAt) ||
+                other.locationRecordedAt == locationRecordedAt) &&
+            (identical(other.locationRecordedBy, locationRecordedBy) ||
+                other.locationRecordedBy == locationRecordedBy));
   }
 
   @override
@@ -69,11 +84,15 @@ mixin _$Project {
       serverId,
       addressJson,
       investmentAmount,
-      surfaceArea);
+      surfaceArea,
+      latitude,
+      longitude,
+      locationRecordedAt,
+      locationRecordedBy);
 
   @override
   String toString() {
-    return 'Project(id: $id, organizationId: $organizationId, name: $name, isFinished: $isFinished, createdAt: $createdAt, serverId: $serverId, addressJson: $addressJson, investmentAmount: $investmentAmount, surfaceArea: $surfaceArea)';
+    return 'Project(id: $id, organizationId: $organizationId, name: $name, isFinished: $isFinished, createdAt: $createdAt, serverId: $serverId, addressJson: $addressJson, investmentAmount: $investmentAmount, surfaceArea: $surfaceArea, latitude: $latitude, longitude: $longitude, locationRecordedAt: $locationRecordedAt, locationRecordedBy: $locationRecordedBy)';
   }
 }
 
@@ -91,7 +110,11 @@ abstract mixin class $ProjectCopyWith<$Res> {
       String? serverId,
       String? addressJson,
       double? investmentAmount,
-      double? surfaceArea});
+      double? surfaceArea,
+      double? latitude,
+      double? longitude,
+      DateTime? locationRecordedAt,
+      String? locationRecordedBy});
 }
 
 /// @nodoc
@@ -115,6 +138,10 @@ class _$ProjectCopyWithImpl<$Res> implements $ProjectCopyWith<$Res> {
     Object? addressJson = freezed,
     Object? investmentAmount = freezed,
     Object? surfaceArea = freezed,
+    Object? latitude = freezed,
+    Object? longitude = freezed,
+    Object? locationRecordedAt = freezed,
+    Object? locationRecordedBy = freezed,
   }) {
     return _then(_self.copyWith(
       id: null == id
@@ -153,6 +180,22 @@ class _$ProjectCopyWithImpl<$Res> implements $ProjectCopyWith<$Res> {
           ? _self.surfaceArea
           : surfaceArea // ignore: cast_nullable_to_non_nullable
               as double?,
+      latitude: freezed == latitude
+          ? _self.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as double?,
+      longitude: freezed == longitude
+          ? _self.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as double?,
+      locationRecordedAt: freezed == locationRecordedAt
+          ? _self.locationRecordedAt
+          : locationRecordedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      locationRecordedBy: freezed == locationRecordedBy
+          ? _self.locationRecordedBy
+          : locationRecordedBy // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -259,7 +302,11 @@ extension ProjectPatterns on Project {
             String? serverId,
             String? addressJson,
             double? investmentAmount,
-            double? surfaceArea)?
+            double? surfaceArea,
+            double? latitude,
+            double? longitude,
+            DateTime? locationRecordedAt,
+            String? locationRecordedBy)?
         $default, {
     required TResult orElse(),
   }) {
@@ -275,7 +322,11 @@ extension ProjectPatterns on Project {
             _that.serverId,
             _that.addressJson,
             _that.investmentAmount,
-            _that.surfaceArea);
+            _that.surfaceArea,
+            _that.latitude,
+            _that.longitude,
+            _that.locationRecordedAt,
+            _that.locationRecordedBy);
       case _:
         return orElse();
     }
@@ -305,7 +356,11 @@ extension ProjectPatterns on Project {
             String? serverId,
             String? addressJson,
             double? investmentAmount,
-            double? surfaceArea)
+            double? surfaceArea,
+            double? latitude,
+            double? longitude,
+            DateTime? locationRecordedAt,
+            String? locationRecordedBy)
         $default,
   ) {
     final _that = this;
@@ -320,7 +375,11 @@ extension ProjectPatterns on Project {
             _that.serverId,
             _that.addressJson,
             _that.investmentAmount,
-            _that.surfaceArea);
+            _that.surfaceArea,
+            _that.latitude,
+            _that.longitude,
+            _that.locationRecordedAt,
+            _that.locationRecordedBy);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -349,7 +408,11 @@ extension ProjectPatterns on Project {
             String? serverId,
             String? addressJson,
             double? investmentAmount,
-            double? surfaceArea)?
+            double? surfaceArea,
+            double? latitude,
+            double? longitude,
+            DateTime? locationRecordedAt,
+            String? locationRecordedBy)?
         $default,
   ) {
     final _that = this;
@@ -364,7 +427,11 @@ extension ProjectPatterns on Project {
             _that.serverId,
             _that.addressJson,
             _that.investmentAmount,
-            _that.surfaceArea);
+            _that.surfaceArea,
+            _that.latitude,
+            _that.longitude,
+            _that.locationRecordedAt,
+            _that.locationRecordedBy);
       case _:
         return null;
     }
@@ -383,7 +450,11 @@ class _Project implements Project {
       this.serverId,
       this.addressJson,
       this.investmentAmount,
-      this.surfaceArea});
+      this.surfaceArea,
+      this.latitude,
+      this.longitude,
+      this.locationRecordedAt,
+      this.locationRecordedBy});
 
   @override
   final String id;
@@ -407,6 +478,17 @@ class _Project implements Project {
   final double? investmentAmount;
   @override
   final double? surfaceArea;
+  @override
+  final double? latitude;
+  @override
+  final double? longitude;
+// Set only by a "project_location_confirm" mutation, and only ever
+// filled in locally once the pull reconciles the server's own
+// timestamp/attribution back — never set by this client directly.
+  @override
+  final DateTime? locationRecordedAt;
+  @override
+  final String? locationRecordedBy;
 
   /// Create a copy of Project
   /// with the given fields replaced by the non-null parameter values.
@@ -436,7 +518,15 @@ class _Project implements Project {
             (identical(other.investmentAmount, investmentAmount) ||
                 other.investmentAmount == investmentAmount) &&
             (identical(other.surfaceArea, surfaceArea) ||
-                other.surfaceArea == surfaceArea));
+                other.surfaceArea == surfaceArea) &&
+            (identical(other.latitude, latitude) ||
+                other.latitude == latitude) &&
+            (identical(other.longitude, longitude) ||
+                other.longitude == longitude) &&
+            (identical(other.locationRecordedAt, locationRecordedAt) ||
+                other.locationRecordedAt == locationRecordedAt) &&
+            (identical(other.locationRecordedBy, locationRecordedBy) ||
+                other.locationRecordedBy == locationRecordedBy));
   }
 
   @override
@@ -450,11 +540,15 @@ class _Project implements Project {
       serverId,
       addressJson,
       investmentAmount,
-      surfaceArea);
+      surfaceArea,
+      latitude,
+      longitude,
+      locationRecordedAt,
+      locationRecordedBy);
 
   @override
   String toString() {
-    return 'Project(id: $id, organizationId: $organizationId, name: $name, isFinished: $isFinished, createdAt: $createdAt, serverId: $serverId, addressJson: $addressJson, investmentAmount: $investmentAmount, surfaceArea: $surfaceArea)';
+    return 'Project(id: $id, organizationId: $organizationId, name: $name, isFinished: $isFinished, createdAt: $createdAt, serverId: $serverId, addressJson: $addressJson, investmentAmount: $investmentAmount, surfaceArea: $surfaceArea, latitude: $latitude, longitude: $longitude, locationRecordedAt: $locationRecordedAt, locationRecordedBy: $locationRecordedBy)';
   }
 }
 
@@ -473,7 +567,11 @@ abstract mixin class _$ProjectCopyWith<$Res> implements $ProjectCopyWith<$Res> {
       String? serverId,
       String? addressJson,
       double? investmentAmount,
-      double? surfaceArea});
+      double? surfaceArea,
+      double? latitude,
+      double? longitude,
+      DateTime? locationRecordedAt,
+      String? locationRecordedBy});
 }
 
 /// @nodoc
@@ -497,6 +595,10 @@ class __$ProjectCopyWithImpl<$Res> implements _$ProjectCopyWith<$Res> {
     Object? addressJson = freezed,
     Object? investmentAmount = freezed,
     Object? surfaceArea = freezed,
+    Object? latitude = freezed,
+    Object? longitude = freezed,
+    Object? locationRecordedAt = freezed,
+    Object? locationRecordedBy = freezed,
   }) {
     return _then(_Project(
       id: null == id
@@ -535,6 +637,22 @@ class __$ProjectCopyWithImpl<$Res> implements _$ProjectCopyWith<$Res> {
           ? _self.surfaceArea
           : surfaceArea // ignore: cast_nullable_to_non_nullable
               as double?,
+      latitude: freezed == latitude
+          ? _self.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as double?,
+      longitude: freezed == longitude
+          ? _self.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as double?,
+      locationRecordedAt: freezed == locationRecordedAt
+          ? _self.locationRecordedAt
+          : locationRecordedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      locationRecordedBy: freezed == locationRecordedBy
+          ? _self.locationRecordedBy
+          : locationRecordedBy // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }

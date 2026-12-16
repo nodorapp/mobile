@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -274,6 +276,159 @@ void main() {
         .getSingle();
     expect(item.checklistId, 'local-checklist-1');
     expect(item.concept, 'Fire extinguisher present');
+  });
+
+  test(
+      'a processed location-confirm result does not reconcile a server id '
+      '(it reports the project\'s own, already-known, id)', () async {
+    await db.into(db.localProjects).insert(
+          LocalProjectsCompanion.insert(
+            id: 'local-project-4',
+            serverId: const Value('server-project-4'),
+            organizationId: 'org-1',
+            name: 'Site D',
+            createdAt: DateTime.utc(2026),
+          ),
+        );
+    await engine.enqueue(
+      entityType: SyncEntityType.locationConfirm,
+      clientUuid: 'confirm-1',
+      payload: {
+        'project_id': 'local-project-4',
+        'latitude': 1.5,
+        'longitude': 2.5,
+      },
+    );
+    remote.onPush = (mutations) => {
+          'status': 'completed',
+          'results': [
+            {
+              'client_uuid': 'confirm-1',
+              'entity_type': 'project_location_confirm',
+              'server_id': 'server-project-4',
+              'status': 'processed',
+            },
+          ],
+        };
+
+    await engine.triggerSync();
+
+    final queued = await db.select(db.localSyncMutations).getSingle();
+    expect(queued.status, SyncMutationStatus.completed);
+    final project = await (db.select(db.localProjects)
+          ..where((t) => t.id.equals('local-project-4')))
+        .getSingle();
+    expect(project.serverId, 'server-project-4');
+  });
+
+  test(
+      "a progress snapshot's creating mutation reconciles its new server id",
+      () async {
+    await db.into(db.localProjectProgressSnapshots).insert(
+          LocalProjectProgressSnapshotsCompanion.insert(
+            id: 'local-snapshot-1',
+            projectId: 'some-project',
+            recordedOn: DateTime.utc(2026, 1, 1),
+            percent: 50,
+          ),
+        );
+    await engine.enqueue(
+      entityType: SyncEntityType.progressSnapshot,
+      clientUuid: 'local-snapshot-1',
+      payload: {
+        'project_id': 'some-project',
+        'recorded_on': '2026-01-01',
+        'percent': 50,
+      },
+    );
+    remote.onPush = (mutations) => {
+          'status': 'completed',
+          'results': [
+            {
+              'client_uuid': 'local-snapshot-1',
+              'entity_type': 'project_progress_snapshot',
+              'server_id': 'server-snapshot-1',
+              'status': 'processed',
+            },
+          ],
+        };
+
+    await engine.triggerSync();
+
+    final snapshot = await (db.select(db.localProjectProgressSnapshots)
+          ..where((t) => t.id.equals('local-snapshot-1')))
+        .getSingle();
+    expect(snapshot.serverId, 'server-snapshot-1');
+  });
+
+  test('pulling a project now carries its address/lat/long/attribution',
+      () async {
+    remote.pullResponse = {
+      'entities': [
+        {
+          'entity_type': 'project',
+          'id': 'server-project-5',
+          'sync_seq': 9,
+          'payload': {
+            'id': 'server-project-5',
+            'organization_id': 'org-1',
+            'name': 'Site E',
+            'address': {'city': 'Madrid'},
+            'latitude': 40.4,
+            'longitude': -3.7,
+            'investment_amount': 1000.0,
+            'surface_area': 200.0,
+            'location_recorded_at': '2026-01-02T10:00:00Z',
+            'location_recorded_by': 'user-9',
+            'is_finished': false,
+            'created_at': '2026-01-01T00:00:00Z',
+          },
+        },
+      ],
+      'next_cursor': 9,
+    };
+
+    await engine.triggerSync();
+
+    final project = await (db.select(db.localProjects)
+          ..where((t) => t.serverId.equals('server-project-5')))
+        .getSingle();
+    expect(project.latitude, 40.4);
+    expect(project.longitude, -3.7);
+    expect(project.locationRecordedBy, 'user-9');
+    expect(
+      project.locationRecordedAt?.toUtc(),
+      DateTime.parse('2026-01-02T10:00:00Z'),
+    );
+    expect(jsonDecode(project.addressJson), {'city': 'Madrid'});
+  });
+
+  test('pulling a progress snapshot upserts it', () async {
+    remote.pullResponse = {
+      'entities': [
+        {
+          'entity_type': 'project_progress_snapshot',
+          'id': 'server-snapshot-2',
+          'sync_seq': 11,
+          'payload': {
+            'id': 'server-snapshot-2',
+            'project_id': 'server-project-6',
+            'recorded_on': '2026-02-01',
+            'percent': 75,
+          },
+        },
+      ],
+      'next_cursor': 11,
+    };
+
+    await engine.triggerSync();
+
+    final snapshot = await (db.select(db.localProjectProgressSnapshots)
+          ..where((t) => t.serverId.equals('server-snapshot-2')))
+        .getSingle();
+    expect(snapshot.projectId, 'server-project-6');
+    expect(snapshot.percent, 75);
+    expect(prefs.lastSyncCursor, 11);
   });
 
   test('a processed document result uploads the pending local file', () async {

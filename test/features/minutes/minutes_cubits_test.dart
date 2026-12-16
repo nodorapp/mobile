@@ -134,6 +134,28 @@ class _FakeProjectsRepository implements ProjectsRepository {
     required String userId,
   }) =>
       throw UnimplementedError();
+
+  @override
+  Future<Result<Empty, AppFailure>> confirmLocation({
+    required Project project,
+    required double latitude,
+    required double longitude,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Stream<List<ProjectProgressSnapshot>> watchProgressSnapshots(
+    String projectId,
+  ) =>
+      const Stream.empty();
+
+  @override
+  Future<Result<Empty, AppFailure>> addProgressSnapshot({
+    required String projectId,
+    required DateTime recordedOn,
+    required int percent,
+  }) =>
+      throw UnimplementedError();
 }
 
 Minute _minute({String? serverId}) => Minute(

@@ -54,6 +54,8 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
     TResult Function(ProjectDetailInitial value)? initial,
     TResult Function(ProjectDetailDeleting value)? deleting,
     TResult Function(ProjectDetailDeleted value)? deleted,
+    TResult Function(ProjectDetailLocationConfirmed value)? locationConfirmed,
+    TResult Function(ProjectDetailProgressLogged value)? progressLogged,
     TResult Function(ProjectDetailFailureState value)? failure,
     required TResult orElse(),
   }) {
@@ -65,6 +67,10 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
         return deleting(_that);
       case ProjectDetailDeleted() when deleted != null:
         return deleted(_that);
+      case ProjectDetailLocationConfirmed() when locationConfirmed != null:
+        return locationConfirmed(_that);
+      case ProjectDetailProgressLogged() when progressLogged != null:
+        return progressLogged(_that);
       case ProjectDetailFailureState() when failure != null:
         return failure(_that);
       case _:
@@ -90,6 +96,9 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
     required TResult Function(ProjectDetailInitial value) initial,
     required TResult Function(ProjectDetailDeleting value) deleting,
     required TResult Function(ProjectDetailDeleted value) deleted,
+    required TResult Function(ProjectDetailLocationConfirmed value)
+        locationConfirmed,
+    required TResult Function(ProjectDetailProgressLogged value) progressLogged,
     required TResult Function(ProjectDetailFailureState value) failure,
   }) {
     final _that = this;
@@ -100,6 +109,10 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
         return deleting(_that);
       case ProjectDetailDeleted():
         return deleted(_that);
+      case ProjectDetailLocationConfirmed():
+        return locationConfirmed(_that);
+      case ProjectDetailProgressLogged():
+        return progressLogged(_that);
       case ProjectDetailFailureState():
         return failure(_that);
       case _:
@@ -124,6 +137,8 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
     TResult? Function(ProjectDetailInitial value)? initial,
     TResult? Function(ProjectDetailDeleting value)? deleting,
     TResult? Function(ProjectDetailDeleted value)? deleted,
+    TResult? Function(ProjectDetailLocationConfirmed value)? locationConfirmed,
+    TResult? Function(ProjectDetailProgressLogged value)? progressLogged,
     TResult? Function(ProjectDetailFailureState value)? failure,
   }) {
     final _that = this;
@@ -134,6 +149,10 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
         return deleting(_that);
       case ProjectDetailDeleted() when deleted != null:
         return deleted(_that);
+      case ProjectDetailLocationConfirmed() when locationConfirmed != null:
+        return locationConfirmed(_that);
+      case ProjectDetailProgressLogged() when progressLogged != null:
+        return progressLogged(_that);
       case ProjectDetailFailureState() when failure != null:
         return failure(_that);
       case _:
@@ -158,6 +177,8 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
     TResult Function()? initial,
     TResult Function()? deleting,
     TResult Function()? deleted,
+    TResult Function()? locationConfirmed,
+    TResult Function()? progressLogged,
     TResult Function(AppFailure failure)? failure,
     required TResult orElse(),
   }) {
@@ -169,6 +190,10 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
         return deleting();
       case ProjectDetailDeleted() when deleted != null:
         return deleted();
+      case ProjectDetailLocationConfirmed() when locationConfirmed != null:
+        return locationConfirmed();
+      case ProjectDetailProgressLogged() when progressLogged != null:
+        return progressLogged();
       case ProjectDetailFailureState() when failure != null:
         return failure(_that.failure);
       case _:
@@ -194,6 +219,8 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
     required TResult Function() initial,
     required TResult Function() deleting,
     required TResult Function() deleted,
+    required TResult Function() locationConfirmed,
+    required TResult Function() progressLogged,
     required TResult Function(AppFailure failure) failure,
   }) {
     final _that = this;
@@ -204,6 +231,10 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
         return deleting();
       case ProjectDetailDeleted():
         return deleted();
+      case ProjectDetailLocationConfirmed():
+        return locationConfirmed();
+      case ProjectDetailProgressLogged():
+        return progressLogged();
       case ProjectDetailFailureState():
         return failure(_that.failure);
       case _:
@@ -228,6 +259,8 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
     TResult? Function()? initial,
     TResult? Function()? deleting,
     TResult? Function()? deleted,
+    TResult? Function()? locationConfirmed,
+    TResult? Function()? progressLogged,
     TResult? Function(AppFailure failure)? failure,
   }) {
     final _that = this;
@@ -238,6 +271,10 @@ extension ProjectDetailStatePatterns on ProjectDetailState {
         return deleting();
       case ProjectDetailDeleted() when deleted != null:
         return deleted();
+      case ProjectDetailLocationConfirmed() when locationConfirmed != null:
+        return locationConfirmed();
+      case ProjectDetailProgressLogged() when progressLogged != null:
+        return progressLogged();
       case ProjectDetailFailureState() when failure != null:
         return failure(_that.failure);
       case _:
@@ -303,6 +340,48 @@ class ProjectDetailDeleted implements ProjectDetailState {
   @override
   String toString() {
     return 'ProjectDetailState.deleted()';
+  }
+}
+
+/// @nodoc
+
+class ProjectDetailLocationConfirmed implements ProjectDetailState {
+  const ProjectDetailLocationConfirmed();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ProjectDetailLocationConfirmed);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'ProjectDetailState.locationConfirmed()';
+  }
+}
+
+/// @nodoc
+
+class ProjectDetailProgressLogged implements ProjectDetailState {
+  const ProjectDetailProgressLogged();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ProjectDetailProgressLogged);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'ProjectDetailState.progressLogged()';
   }
 }
 

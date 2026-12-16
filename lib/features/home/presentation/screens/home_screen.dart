@@ -244,37 +244,72 @@ class _ProjectCard extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: StreamBuilder<int>(
-                      stream: getIt<ProjectsRepository>()
-                          .watchOpenObservationsCount(project.id),
-                      builder: (context, snapshot) => _StatBadge(
-                        label: context.l10n
-                            .projectOpenObservationsCount(snapshot.data ?? 0),
-                        isAttention: (snapshot.data ?? 0) > 0,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: StreamBuilder<int>(
-                      stream: getIt<ProjectsRepository>()
-                          .watchActiveChecklistsCount(project.id),
-                      builder: (context, snapshot) => _StatBadge(
-                        label: context.l10n
-                            .projectActiveChecklistsCount(snapshot.data ?? 0),
-                        isAttention: (snapshot.data ?? 0) > 0,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              _ProjectProgressIndicator(projectId: project.id),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Priority fallback for a project card's single bottom-row signal: the
+/// latest logged progress snapshot (plus a trend arrow once there are at
+/// least two) when one exists — never a checklist-completion ring stuck
+/// at 0% forever for a project that simply never adopted checklists;
+/// else the existing active-checklists count, but only when the project
+/// actually has one; else nothing, same as the card already does for
+/// address/investment/surface area.
+class _ProjectProgressIndicator extends StatelessWidget {
+  const _ProjectProgressIndicator({required this.projectId});
+
+  final String projectId;
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<ProjectProgressSnapshot>>(
+      stream: getIt<ProjectsRepository>().watchProgressSnapshots(projectId),
+      builder: (context, snapshot) {
+        final snapshots = snapshot.data ?? const [];
+        if (snapshots.isNotEmpty) {
+          final latest = snapshots.last;
+          final trend = snapshots.length >= 2
+              ? latest.percent - snapshots[snapshots.length - 2].percent
+              : 0;
+
+          return Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.l10n.projectProgressCardLabel(latest.percent),
+                  style: context.labelMedium,
+                ),
+              ),
+              if (trend != 0)
+                Icon(
+                  trend > 0 ? Icons.trending_up : Icons.trending_down,
+                  size: 16,
+                  color: trend > 0
+                      ? context.successColor
+                      : context.warningColor,
+                ),
+            ],
+          );
+        }
+
+        return StreamBuilder<int>(
+          stream: getIt<ProjectsRepository>()
+              .watchActiveChecklistsCount(projectId),
+          builder: (context, checklistSnapshot) {
+            final count = checklistSnapshot.data ?? 0;
+            if (count == 0) return const SizedBox.shrink();
+            return _StatBadge(
+              label: context.l10n.projectActiveChecklistsCount(count),
+              isAttention: true,
+            );
+          },
+        );
+      },
     );
   }
 }

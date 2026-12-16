@@ -85,6 +85,18 @@ class $LocalProjectsTable extends LocalProjects
       defaultConstraints:
           GeneratedColumn.constraintIsAlways('CHECK ("is_finished" IN (0, 1))'),
       defaultValue: const Constant(false));
+  static const VerificationMeta _locationRecordedAtMeta =
+      const VerificationMeta('locationRecordedAt');
+  @override
+  late final GeneratedColumn<DateTime> locationRecordedAt =
+      GeneratedColumn<DateTime>('location_recorded_at', aliasedName, true,
+          type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _locationRecordedByMeta =
+      const VerificationMeta('locationRecordedBy');
+  @override
+  late final GeneratedColumn<String> locationRecordedBy =
+      GeneratedColumn<String>('location_recorded_by', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdByMeta =
       const VerificationMeta('createdBy');
   @override
@@ -129,6 +141,8 @@ class $LocalProjectsTable extends LocalProjects
         startedAt,
         finishedAt,
         isFinished,
+        locationRecordedAt,
+        locationRecordedBy,
         createdBy,
         createdAt,
         updatedAt,
@@ -210,6 +224,18 @@ class $LocalProjectsTable extends LocalProjects
           isFinished.isAcceptableOrUnknown(
               data['is_finished']!, _isFinishedMeta));
     }
+    if (data.containsKey('location_recorded_at')) {
+      context.handle(
+          _locationRecordedAtMeta,
+          locationRecordedAt.isAcceptableOrUnknown(
+              data['location_recorded_at']!, _locationRecordedAtMeta));
+    }
+    if (data.containsKey('location_recorded_by')) {
+      context.handle(
+          _locationRecordedByMeta,
+          locationRecordedBy.isAcceptableOrUnknown(
+              data['location_recorded_by']!, _locationRecordedByMeta));
+    }
     if (data.containsKey('created_by')) {
       context.handle(_createdByMeta,
           createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta));
@@ -265,6 +291,11 @@ class $LocalProjectsTable extends LocalProjects
           .read(DriftSqlType.dateTime, data['${effectivePrefix}finished_at']),
       isFinished: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_finished'])!,
+      locationRecordedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime,
+          data['${effectivePrefix}location_recorded_at']),
+      locationRecordedBy: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}location_recorded_by']),
       createdBy: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}created_by']),
       createdAt: attachedDatabase.typeMapping
@@ -297,6 +328,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
   final DateTime? startedAt;
   final DateTime? finishedAt;
   final bool isFinished;
+  final DateTime? locationRecordedAt;
+  final String? locationRecordedBy;
   final String? createdBy;
   final DateTime createdAt;
   final DateTime? updatedAt;
@@ -315,6 +348,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       this.startedAt,
       this.finishedAt,
       required this.isFinished,
+      this.locationRecordedAt,
+      this.locationRecordedBy,
       this.createdBy,
       required this.createdAt,
       this.updatedAt,
@@ -349,6 +384,12 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       map['finished_at'] = Variable<DateTime>(finishedAt);
     }
     map['is_finished'] = Variable<bool>(isFinished);
+    if (!nullToAbsent || locationRecordedAt != null) {
+      map['location_recorded_at'] = Variable<DateTime>(locationRecordedAt);
+    }
+    if (!nullToAbsent || locationRecordedBy != null) {
+      map['location_recorded_by'] = Variable<String>(locationRecordedBy);
+    }
     if (!nullToAbsent || createdBy != null) {
       map['created_by'] = Variable<String>(createdBy);
     }
@@ -393,6 +434,12 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           ? const Value.absent()
           : Value(finishedAt),
       isFinished: Value(isFinished),
+      locationRecordedAt: locationRecordedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(locationRecordedAt),
+      locationRecordedBy: locationRecordedBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(locationRecordedBy),
       createdBy: createdBy == null && nullToAbsent
           ? const Value.absent()
           : Value(createdBy),
@@ -425,6 +472,10 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       startedAt: serializer.fromJson<DateTime?>(json['startedAt']),
       finishedAt: serializer.fromJson<DateTime?>(json['finishedAt']),
       isFinished: serializer.fromJson<bool>(json['isFinished']),
+      locationRecordedAt:
+          serializer.fromJson<DateTime?>(json['locationRecordedAt']),
+      locationRecordedBy:
+          serializer.fromJson<String?>(json['locationRecordedBy']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
@@ -448,6 +499,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       'startedAt': serializer.toJson<DateTime?>(startedAt),
       'finishedAt': serializer.toJson<DateTime?>(finishedAt),
       'isFinished': serializer.toJson<bool>(isFinished),
+      'locationRecordedAt': serializer.toJson<DateTime?>(locationRecordedAt),
+      'locationRecordedBy': serializer.toJson<String?>(locationRecordedBy),
       'createdBy': serializer.toJson<String?>(createdBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime?>(updatedAt),
@@ -469,6 +522,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           Value<DateTime?> startedAt = const Value.absent(),
           Value<DateTime?> finishedAt = const Value.absent(),
           bool? isFinished,
+          Value<DateTime?> locationRecordedAt = const Value.absent(),
+          Value<String?> locationRecordedBy = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
           DateTime? createdAt,
           Value<DateTime?> updatedAt = const Value.absent(),
@@ -489,6 +544,12 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
         startedAt: startedAt.present ? startedAt.value : this.startedAt,
         finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
         isFinished: isFinished ?? this.isFinished,
+        locationRecordedAt: locationRecordedAt.present
+            ? locationRecordedAt.value
+            : this.locationRecordedAt,
+        locationRecordedBy: locationRecordedBy.present
+            ? locationRecordedBy.value
+            : this.locationRecordedBy,
         createdBy: createdBy.present ? createdBy.value : this.createdBy,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
@@ -517,6 +578,12 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           data.finishedAt.present ? data.finishedAt.value : this.finishedAt,
       isFinished:
           data.isFinished.present ? data.isFinished.value : this.isFinished,
+      locationRecordedAt: data.locationRecordedAt.present
+          ? data.locationRecordedAt.value
+          : this.locationRecordedAt,
+      locationRecordedBy: data.locationRecordedBy.present
+          ? data.locationRecordedBy.value
+          : this.locationRecordedBy,
       createdBy: data.createdBy.present ? data.createdBy.value : this.createdBy,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -540,6 +607,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           ..write('startedAt: $startedAt, ')
           ..write('finishedAt: $finishedAt, ')
           ..write('isFinished: $isFinished, ')
+          ..write('locationRecordedAt: $locationRecordedAt, ')
+          ..write('locationRecordedBy: $locationRecordedBy, ')
           ..write('createdBy: $createdBy, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -563,6 +632,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
       startedAt,
       finishedAt,
       isFinished,
+      locationRecordedAt,
+      locationRecordedBy,
       createdBy,
       createdAt,
       updatedAt,
@@ -584,6 +655,8 @@ class LocalProject extends DataClass implements Insertable<LocalProject> {
           other.startedAt == this.startedAt &&
           other.finishedAt == this.finishedAt &&
           other.isFinished == this.isFinished &&
+          other.locationRecordedAt == this.locationRecordedAt &&
+          other.locationRecordedBy == this.locationRecordedBy &&
           other.createdBy == this.createdBy &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -604,6 +677,8 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
   final Value<DateTime?> startedAt;
   final Value<DateTime?> finishedAt;
   final Value<bool> isFinished;
+  final Value<DateTime?> locationRecordedAt;
+  final Value<String?> locationRecordedBy;
   final Value<String?> createdBy;
   final Value<DateTime> createdAt;
   final Value<DateTime?> updatedAt;
@@ -623,6 +698,8 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
     this.startedAt = const Value.absent(),
     this.finishedAt = const Value.absent(),
     this.isFinished = const Value.absent(),
+    this.locationRecordedAt = const Value.absent(),
+    this.locationRecordedBy = const Value.absent(),
     this.createdBy = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -643,6 +720,8 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
     this.startedAt = const Value.absent(),
     this.finishedAt = const Value.absent(),
     this.isFinished = const Value.absent(),
+    this.locationRecordedAt = const Value.absent(),
+    this.locationRecordedBy = const Value.absent(),
     this.createdBy = const Value.absent(),
     required DateTime createdAt,
     this.updatedAt = const Value.absent(),
@@ -666,6 +745,8 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
     Expression<DateTime>? startedAt,
     Expression<DateTime>? finishedAt,
     Expression<bool>? isFinished,
+    Expression<DateTime>? locationRecordedAt,
+    Expression<String>? locationRecordedBy,
     Expression<String>? createdBy,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -686,6 +767,10 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
       if (startedAt != null) 'started_at': startedAt,
       if (finishedAt != null) 'finished_at': finishedAt,
       if (isFinished != null) 'is_finished': isFinished,
+      if (locationRecordedAt != null)
+        'location_recorded_at': locationRecordedAt,
+      if (locationRecordedBy != null)
+        'location_recorded_by': locationRecordedBy,
       if (createdBy != null) 'created_by': createdBy,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -708,6 +793,8 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
       Value<DateTime?>? startedAt,
       Value<DateTime?>? finishedAt,
       Value<bool>? isFinished,
+      Value<DateTime?>? locationRecordedAt,
+      Value<String?>? locationRecordedBy,
       Value<String?>? createdBy,
       Value<DateTime>? createdAt,
       Value<DateTime?>? updatedAt,
@@ -727,6 +814,8 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
       startedAt: startedAt ?? this.startedAt,
       finishedAt: finishedAt ?? this.finishedAt,
       isFinished: isFinished ?? this.isFinished,
+      locationRecordedAt: locationRecordedAt ?? this.locationRecordedAt,
+      locationRecordedBy: locationRecordedBy ?? this.locationRecordedBy,
       createdBy: createdBy ?? this.createdBy,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -775,6 +864,13 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
     if (isFinished.present) {
       map['is_finished'] = Variable<bool>(isFinished.value);
     }
+    if (locationRecordedAt.present) {
+      map['location_recorded_at'] =
+          Variable<DateTime>(locationRecordedAt.value);
+    }
+    if (locationRecordedBy.present) {
+      map['location_recorded_by'] = Variable<String>(locationRecordedBy.value);
+    }
     if (createdBy.present) {
       map['created_by'] = Variable<String>(createdBy.value);
     }
@@ -811,10 +907,371 @@ class LocalProjectsCompanion extends UpdateCompanion<LocalProject> {
           ..write('startedAt: $startedAt, ')
           ..write('finishedAt: $finishedAt, ')
           ..write('isFinished: $isFinished, ')
+          ..write('locationRecordedAt: $locationRecordedAt, ')
+          ..write('locationRecordedBy: $locationRecordedBy, ')
           ..write('createdBy: $createdBy, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('syncSeq: $syncSeq, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LocalProjectProgressSnapshotsTable extends LocalProjectProgressSnapshots
+    with
+        TableInfo<$LocalProjectProgressSnapshotsTable,
+            LocalProjectProgressSnapshot> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalProjectProgressSnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _serverIdMeta =
+      const VerificationMeta('serverId');
+  @override
+  late final GeneratedColumn<String> serverId = GeneratedColumn<String>(
+      'server_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _projectIdMeta =
+      const VerificationMeta('projectId');
+  @override
+  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
+      'project_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _recordedOnMeta =
+      const VerificationMeta('recordedOn');
+  @override
+  late final GeneratedColumn<DateTime> recordedOn = GeneratedColumn<DateTime>(
+      'recorded_on', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _percentMeta =
+      const VerificationMeta('percent');
+  @override
+  late final GeneratedColumn<int> percent = GeneratedColumn<int>(
+      'percent', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _syncSeqMeta =
+      const VerificationMeta('syncSeq');
+  @override
+  late final GeneratedColumn<int> syncSeq = GeneratedColumn<int>(
+      'sync_seq', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, serverId, projectId, recordedOn, percent, syncSeq];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_project_progress_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<LocalProjectProgressSnapshot> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('server_id')) {
+      context.handle(_serverIdMeta,
+          serverId.isAcceptableOrUnknown(data['server_id']!, _serverIdMeta));
+    }
+    if (data.containsKey('project_id')) {
+      context.handle(_projectIdMeta,
+          projectId.isAcceptableOrUnknown(data['project_id']!, _projectIdMeta));
+    } else if (isInserting) {
+      context.missing(_projectIdMeta);
+    }
+    if (data.containsKey('recorded_on')) {
+      context.handle(
+          _recordedOnMeta,
+          recordedOn.isAcceptableOrUnknown(
+              data['recorded_on']!, _recordedOnMeta));
+    } else if (isInserting) {
+      context.missing(_recordedOnMeta);
+    }
+    if (data.containsKey('percent')) {
+      context.handle(_percentMeta,
+          percent.isAcceptableOrUnknown(data['percent']!, _percentMeta));
+    } else if (isInserting) {
+      context.missing(_percentMeta);
+    }
+    if (data.containsKey('sync_seq')) {
+      context.handle(_syncSeqMeta,
+          syncSeq.isAcceptableOrUnknown(data['sync_seq']!, _syncSeqMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalProjectProgressSnapshot map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalProjectProgressSnapshot(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      serverId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}server_id']),
+      projectId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}project_id'])!,
+      recordedOn: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}recorded_on'])!,
+      percent: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}percent'])!,
+      syncSeq: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}sync_seq']),
+    );
+  }
+
+  @override
+  $LocalProjectProgressSnapshotsTable createAlias(String alias) {
+    return $LocalProjectProgressSnapshotsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalProjectProgressSnapshot extends DataClass
+    implements Insertable<LocalProjectProgressSnapshot> {
+  final String id;
+  final String? serverId;
+  final String projectId;
+  final DateTime recordedOn;
+  final int percent;
+  final int? syncSeq;
+  const LocalProjectProgressSnapshot(
+      {required this.id,
+      this.serverId,
+      required this.projectId,
+      required this.recordedOn,
+      required this.percent,
+      this.syncSeq});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || serverId != null) {
+      map['server_id'] = Variable<String>(serverId);
+    }
+    map['project_id'] = Variable<String>(projectId);
+    map['recorded_on'] = Variable<DateTime>(recordedOn);
+    map['percent'] = Variable<int>(percent);
+    if (!nullToAbsent || syncSeq != null) {
+      map['sync_seq'] = Variable<int>(syncSeq);
+    }
+    return map;
+  }
+
+  LocalProjectProgressSnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return LocalProjectProgressSnapshotsCompanion(
+      id: Value(id),
+      serverId: serverId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverId),
+      projectId: Value(projectId),
+      recordedOn: Value(recordedOn),
+      percent: Value(percent),
+      syncSeq: syncSeq == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syncSeq),
+    );
+  }
+
+  factory LocalProjectProgressSnapshot.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalProjectProgressSnapshot(
+      id: serializer.fromJson<String>(json['id']),
+      serverId: serializer.fromJson<String?>(json['serverId']),
+      projectId: serializer.fromJson<String>(json['projectId']),
+      recordedOn: serializer.fromJson<DateTime>(json['recordedOn']),
+      percent: serializer.fromJson<int>(json['percent']),
+      syncSeq: serializer.fromJson<int?>(json['syncSeq']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'serverId': serializer.toJson<String?>(serverId),
+      'projectId': serializer.toJson<String>(projectId),
+      'recordedOn': serializer.toJson<DateTime>(recordedOn),
+      'percent': serializer.toJson<int>(percent),
+      'syncSeq': serializer.toJson<int?>(syncSeq),
+    };
+  }
+
+  LocalProjectProgressSnapshot copyWith(
+          {String? id,
+          Value<String?> serverId = const Value.absent(),
+          String? projectId,
+          DateTime? recordedOn,
+          int? percent,
+          Value<int?> syncSeq = const Value.absent()}) =>
+      LocalProjectProgressSnapshot(
+        id: id ?? this.id,
+        serverId: serverId.present ? serverId.value : this.serverId,
+        projectId: projectId ?? this.projectId,
+        recordedOn: recordedOn ?? this.recordedOn,
+        percent: percent ?? this.percent,
+        syncSeq: syncSeq.present ? syncSeq.value : this.syncSeq,
+      );
+  LocalProjectProgressSnapshot copyWithCompanion(
+      LocalProjectProgressSnapshotsCompanion data) {
+    return LocalProjectProgressSnapshot(
+      id: data.id.present ? data.id.value : this.id,
+      serverId: data.serverId.present ? data.serverId.value : this.serverId,
+      projectId: data.projectId.present ? data.projectId.value : this.projectId,
+      recordedOn:
+          data.recordedOn.present ? data.recordedOn.value : this.recordedOn,
+      percent: data.percent.present ? data.percent.value : this.percent,
+      syncSeq: data.syncSeq.present ? data.syncSeq.value : this.syncSeq,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalProjectProgressSnapshot(')
+          ..write('id: $id, ')
+          ..write('serverId: $serverId, ')
+          ..write('projectId: $projectId, ')
+          ..write('recordedOn: $recordedOn, ')
+          ..write('percent: $percent, ')
+          ..write('syncSeq: $syncSeq')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, serverId, projectId, recordedOn, percent, syncSeq);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalProjectProgressSnapshot &&
+          other.id == this.id &&
+          other.serverId == this.serverId &&
+          other.projectId == this.projectId &&
+          other.recordedOn == this.recordedOn &&
+          other.percent == this.percent &&
+          other.syncSeq == this.syncSeq);
+}
+
+class LocalProjectProgressSnapshotsCompanion
+    extends UpdateCompanion<LocalProjectProgressSnapshot> {
+  final Value<String> id;
+  final Value<String?> serverId;
+  final Value<String> projectId;
+  final Value<DateTime> recordedOn;
+  final Value<int> percent;
+  final Value<int?> syncSeq;
+  final Value<int> rowid;
+  const LocalProjectProgressSnapshotsCompanion({
+    this.id = const Value.absent(),
+    this.serverId = const Value.absent(),
+    this.projectId = const Value.absent(),
+    this.recordedOn = const Value.absent(),
+    this.percent = const Value.absent(),
+    this.syncSeq = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalProjectProgressSnapshotsCompanion.insert({
+    required String id,
+    this.serverId = const Value.absent(),
+    required String projectId,
+    required DateTime recordedOn,
+    required int percent,
+    this.syncSeq = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        projectId = Value(projectId),
+        recordedOn = Value(recordedOn),
+        percent = Value(percent);
+  static Insertable<LocalProjectProgressSnapshot> custom({
+    Expression<String>? id,
+    Expression<String>? serverId,
+    Expression<String>? projectId,
+    Expression<DateTime>? recordedOn,
+    Expression<int>? percent,
+    Expression<int>? syncSeq,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (serverId != null) 'server_id': serverId,
+      if (projectId != null) 'project_id': projectId,
+      if (recordedOn != null) 'recorded_on': recordedOn,
+      if (percent != null) 'percent': percent,
+      if (syncSeq != null) 'sync_seq': syncSeq,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalProjectProgressSnapshotsCompanion copyWith(
+      {Value<String>? id,
+      Value<String?>? serverId,
+      Value<String>? projectId,
+      Value<DateTime>? recordedOn,
+      Value<int>? percent,
+      Value<int?>? syncSeq,
+      Value<int>? rowid}) {
+    return LocalProjectProgressSnapshotsCompanion(
+      id: id ?? this.id,
+      serverId: serverId ?? this.serverId,
+      projectId: projectId ?? this.projectId,
+      recordedOn: recordedOn ?? this.recordedOn,
+      percent: percent ?? this.percent,
+      syncSeq: syncSeq ?? this.syncSeq,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (serverId.present) {
+      map['server_id'] = Variable<String>(serverId.value);
+    }
+    if (projectId.present) {
+      map['project_id'] = Variable<String>(projectId.value);
+    }
+    if (recordedOn.present) {
+      map['recorded_on'] = Variable<DateTime>(recordedOn.value);
+    }
+    if (percent.present) {
+      map['percent'] = Variable<int>(percent.value);
+    }
+    if (syncSeq.present) {
+      map['sync_seq'] = Variable<int>(syncSeq.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalProjectProgressSnapshotsCompanion(')
+          ..write('id: $id, ')
+          ..write('serverId: $serverId, ')
+          ..write('projectId: $projectId, ')
+          ..write('recordedOn: $recordedOn, ')
+          ..write('percent: $percent, ')
           ..write('syncSeq: $syncSeq, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -5137,6 +5594,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $LocalProjectsTable localProjects = $LocalProjectsTable(this);
+  late final $LocalProjectProgressSnapshotsTable localProjectProgressSnapshots =
+      $LocalProjectProgressSnapshotsTable(this);
   late final $LocalObservationsTable localObservations =
       $LocalObservationsTable(this);
   late final $LocalDocumentsTable localDocuments = $LocalDocumentsTable(this);
@@ -5157,6 +5616,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
         localProjects,
+        localProjectProgressSnapshots,
         localObservations,
         localDocuments,
         localChecklists,
@@ -5182,6 +5642,8 @@ typedef $$LocalProjectsTableCreateCompanionBuilder = LocalProjectsCompanion
   Value<DateTime?> startedAt,
   Value<DateTime?> finishedAt,
   Value<bool> isFinished,
+  Value<DateTime?> locationRecordedAt,
+  Value<String?> locationRecordedBy,
   Value<String?> createdBy,
   required DateTime createdAt,
   Value<DateTime?> updatedAt,
@@ -5203,6 +5665,8 @@ typedef $$LocalProjectsTableUpdateCompanionBuilder = LocalProjectsCompanion
   Value<DateTime?> startedAt,
   Value<DateTime?> finishedAt,
   Value<bool> isFinished,
+  Value<DateTime?> locationRecordedAt,
+  Value<String?> locationRecordedBy,
   Value<String?> createdBy,
   Value<DateTime> createdAt,
   Value<DateTime?> updatedAt,
@@ -5257,6 +5721,14 @@ class $$LocalProjectsTableFilterComposer
 
   ColumnFilters<bool> get isFinished => $composableBuilder(
       column: $table.isFinished, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get locationRecordedAt => $composableBuilder(
+      column: $table.locationRecordedAt,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get locationRecordedBy => $composableBuilder(
+      column: $table.locationRecordedBy,
+      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get createdBy => $composableBuilder(
       column: $table.createdBy, builder: (column) => ColumnFilters(column));
@@ -5321,6 +5793,14 @@ class $$LocalProjectsTableOrderingComposer
   ColumnOrderings<bool> get isFinished => $composableBuilder(
       column: $table.isFinished, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<DateTime> get locationRecordedAt => $composableBuilder(
+      column: $table.locationRecordedAt,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get locationRecordedBy => $composableBuilder(
+      column: $table.locationRecordedBy,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get createdBy => $composableBuilder(
       column: $table.createdBy, builder: (column) => ColumnOrderings(column));
 
@@ -5382,6 +5862,12 @@ class $$LocalProjectsTableAnnotationComposer
   GeneratedColumn<bool> get isFinished => $composableBuilder(
       column: $table.isFinished, builder: (column) => column);
 
+  GeneratedColumn<DateTime> get locationRecordedAt => $composableBuilder(
+      column: $table.locationRecordedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get locationRecordedBy => $composableBuilder(
+      column: $table.locationRecordedBy, builder: (column) => column);
+
   GeneratedColumn<String> get createdBy =>
       $composableBuilder(column: $table.createdBy, builder: (column) => column);
 
@@ -5436,6 +5922,8 @@ class $$LocalProjectsTableTableManager extends RootTableManager<
             Value<DateTime?> startedAt = const Value.absent(),
             Value<DateTime?> finishedAt = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
+            Value<DateTime?> locationRecordedAt = const Value.absent(),
+            Value<String?> locationRecordedBy = const Value.absent(),
             Value<String?> createdBy = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime?> updatedAt = const Value.absent(),
@@ -5456,6 +5944,8 @@ class $$LocalProjectsTableTableManager extends RootTableManager<
             startedAt: startedAt,
             finishedAt: finishedAt,
             isFinished: isFinished,
+            locationRecordedAt: locationRecordedAt,
+            locationRecordedBy: locationRecordedBy,
             createdBy: createdBy,
             createdAt: createdAt,
             updatedAt: updatedAt,
@@ -5476,6 +5966,8 @@ class $$LocalProjectsTableTableManager extends RootTableManager<
             Value<DateTime?> startedAt = const Value.absent(),
             Value<DateTime?> finishedAt = const Value.absent(),
             Value<bool> isFinished = const Value.absent(),
+            Value<DateTime?> locationRecordedAt = const Value.absent(),
+            Value<String?> locationRecordedBy = const Value.absent(),
             Value<String?> createdBy = const Value.absent(),
             required DateTime createdAt,
             Value<DateTime?> updatedAt = const Value.absent(),
@@ -5496,6 +5988,8 @@ class $$LocalProjectsTableTableManager extends RootTableManager<
             startedAt: startedAt,
             finishedAt: finishedAt,
             isFinished: isFinished,
+            locationRecordedAt: locationRecordedAt,
+            locationRecordedBy: locationRecordedBy,
             createdBy: createdBy,
             createdAt: createdAt,
             updatedAt: updatedAt,
@@ -5525,6 +6019,201 @@ typedef $$LocalProjectsTableProcessedTableManager = ProcessedTableManager<
     ),
     LocalProject,
     PrefetchHooks Function()>;
+typedef $$LocalProjectProgressSnapshotsTableCreateCompanionBuilder
+    = LocalProjectProgressSnapshotsCompanion Function({
+  required String id,
+  Value<String?> serverId,
+  required String projectId,
+  required DateTime recordedOn,
+  required int percent,
+  Value<int?> syncSeq,
+  Value<int> rowid,
+});
+typedef $$LocalProjectProgressSnapshotsTableUpdateCompanionBuilder
+    = LocalProjectProgressSnapshotsCompanion Function({
+  Value<String> id,
+  Value<String?> serverId,
+  Value<String> projectId,
+  Value<DateTime> recordedOn,
+  Value<int> percent,
+  Value<int?> syncSeq,
+  Value<int> rowid,
+});
+
+class $$LocalProjectProgressSnapshotsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalProjectProgressSnapshotsTable> {
+  $$LocalProjectProgressSnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get serverId => $composableBuilder(
+      column: $table.serverId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get projectId => $composableBuilder(
+      column: $table.projectId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get recordedOn => $composableBuilder(
+      column: $table.recordedOn, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get percent => $composableBuilder(
+      column: $table.percent, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get syncSeq => $composableBuilder(
+      column: $table.syncSeq, builder: (column) => ColumnFilters(column));
+}
+
+class $$LocalProjectProgressSnapshotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalProjectProgressSnapshotsTable> {
+  $$LocalProjectProgressSnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get serverId => $composableBuilder(
+      column: $table.serverId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get projectId => $composableBuilder(
+      column: $table.projectId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get recordedOn => $composableBuilder(
+      column: $table.recordedOn, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get percent => $composableBuilder(
+      column: $table.percent, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get syncSeq => $composableBuilder(
+      column: $table.syncSeq, builder: (column) => ColumnOrderings(column));
+}
+
+class $$LocalProjectProgressSnapshotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalProjectProgressSnapshotsTable> {
+  $$LocalProjectProgressSnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get serverId =>
+      $composableBuilder(column: $table.serverId, builder: (column) => column);
+
+  GeneratedColumn<String> get projectId =>
+      $composableBuilder(column: $table.projectId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get recordedOn => $composableBuilder(
+      column: $table.recordedOn, builder: (column) => column);
+
+  GeneratedColumn<int> get percent =>
+      $composableBuilder(column: $table.percent, builder: (column) => column);
+
+  GeneratedColumn<int> get syncSeq =>
+      $composableBuilder(column: $table.syncSeq, builder: (column) => column);
+}
+
+class $$LocalProjectProgressSnapshotsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $LocalProjectProgressSnapshotsTable,
+    LocalProjectProgressSnapshot,
+    $$LocalProjectProgressSnapshotsTableFilterComposer,
+    $$LocalProjectProgressSnapshotsTableOrderingComposer,
+    $$LocalProjectProgressSnapshotsTableAnnotationComposer,
+    $$LocalProjectProgressSnapshotsTableCreateCompanionBuilder,
+    $$LocalProjectProgressSnapshotsTableUpdateCompanionBuilder,
+    (
+      LocalProjectProgressSnapshot,
+      BaseReferences<_$AppDatabase, $LocalProjectProgressSnapshotsTable,
+          LocalProjectProgressSnapshot>
+    ),
+    LocalProjectProgressSnapshot,
+    PrefetchHooks Function()> {
+  $$LocalProjectProgressSnapshotsTableTableManager(
+      _$AppDatabase db, $LocalProjectProgressSnapshotsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalProjectProgressSnapshotsTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalProjectProgressSnapshotsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalProjectProgressSnapshotsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String?> serverId = const Value.absent(),
+            Value<String> projectId = const Value.absent(),
+            Value<DateTime> recordedOn = const Value.absent(),
+            Value<int> percent = const Value.absent(),
+            Value<int?> syncSeq = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              LocalProjectProgressSnapshotsCompanion(
+            id: id,
+            serverId: serverId,
+            projectId: projectId,
+            recordedOn: recordedOn,
+            percent: percent,
+            syncSeq: syncSeq,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            Value<String?> serverId = const Value.absent(),
+            required String projectId,
+            required DateTime recordedOn,
+            required int percent,
+            Value<int?> syncSeq = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              LocalProjectProgressSnapshotsCompanion.insert(
+            id: id,
+            serverId: serverId,
+            projectId: projectId,
+            recordedOn: recordedOn,
+            percent: percent,
+            syncSeq: syncSeq,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$LocalProjectProgressSnapshotsTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $LocalProjectProgressSnapshotsTable,
+        LocalProjectProgressSnapshot,
+        $$LocalProjectProgressSnapshotsTableFilterComposer,
+        $$LocalProjectProgressSnapshotsTableOrderingComposer,
+        $$LocalProjectProgressSnapshotsTableAnnotationComposer,
+        $$LocalProjectProgressSnapshotsTableCreateCompanionBuilder,
+        $$LocalProjectProgressSnapshotsTableUpdateCompanionBuilder,
+        (
+          LocalProjectProgressSnapshot,
+          BaseReferences<_$AppDatabase, $LocalProjectProgressSnapshotsTable,
+              LocalProjectProgressSnapshot>
+        ),
+        LocalProjectProgressSnapshot,
+        PrefetchHooks Function()>;
 typedef $$LocalObservationsTableCreateCompanionBuilder
     = LocalObservationsCompanion Function({
   required String id,
@@ -7590,6 +8279,10 @@ class $AppDatabaseManager {
   $AppDatabaseManager(this._db);
   $$LocalProjectsTableTableManager get localProjects =>
       $$LocalProjectsTableTableManager(_db, _db.localProjects);
+  $$LocalProjectProgressSnapshotsTableTableManager
+      get localProjectProgressSnapshots =>
+          $$LocalProjectProgressSnapshotsTableTableManager(
+              _db, _db.localProjectProgressSnapshots);
   $$LocalObservationsTableTableManager get localObservations =>
       $$LocalObservationsTableTableManager(_db, _db.localObservations);
   $$LocalDocumentsTableTableManager get localDocuments =>

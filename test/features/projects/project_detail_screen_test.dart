@@ -47,6 +47,28 @@ class _FakeProjectsRepository implements ProjectsRepository {
     required String userId,
   }) async =>
       const Result.success(empty);
+
+  @override
+  Future<Result<Empty, AppFailure>> confirmLocation({
+    required Project project,
+    required double latitude,
+    required double longitude,
+  }) async =>
+      const Result.success(empty);
+
+  @override
+  Stream<List<ProjectProgressSnapshot>> watchProgressSnapshots(
+    String projectId,
+  ) =>
+      Stream.value(const []);
+
+  @override
+  Future<Result<Empty, AppFailure>> addProgressSnapshot({
+    required String projectId,
+    required DateTime recordedOn,
+    required int percent,
+  }) async =>
+      const Result.success(empty);
 }
 
 class _FakeObservationsRepository implements ObservationsRepository {

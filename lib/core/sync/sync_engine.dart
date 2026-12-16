@@ -342,6 +342,12 @@ class SyncEngine {
         await (_db.update(_db.localMinutes)
               ..where((t) => t.id.equals(clientUuid)))
             .write(LocalMinutesCompanion(serverId: Value(serverId)));
+      case SyncEntityType.progressSnapshot:
+        await (_db.update(_db.localProjectProgressSnapshots)
+              ..where((t) => t.id.equals(clientUuid)))
+            .write(
+          LocalProjectProgressSnapshotsCompanion(serverId: Value(serverId)),
+        );
     }
   }
 
@@ -447,6 +453,8 @@ class SyncEngine {
         await _upsertPulledChecklist(serverId, syncSeq, payload);
       case SyncEntityType.minute:
         await _upsertPulledMinute(serverId, syncSeq, payload);
+      case SyncEntityType.progressSnapshot:
+        await _upsertPulledProgressSnapshot(serverId, syncSeq, payload);
     }
   }
 
@@ -465,8 +473,40 @@ class SyncEngine {
             serverId: Value(serverId),
             organizationId: Value(p['organization_id'] as String),
             name: Value(p['name'] as String),
+            addressJson: Value(jsonEncode(p['address'] ?? const {})),
+            latitude: Value((p['latitude'] as num?)?.toDouble()),
+            longitude: Value((p['longitude'] as num?)?.toDouble()),
+            investmentAmount: Value((p['investment_amount'] as num?)?.toDouble()),
+            surfaceArea: Value((p['surface_area'] as num?)?.toDouble()),
+            locationRecordedAt: Value(
+              p['location_recorded_at'] == null
+                  ? null
+                  : DateTime.parse(p['location_recorded_at'] as String),
+            ),
+            locationRecordedBy: Value(p['location_recorded_by'] as String?),
             isFinished: Value(p['is_finished'] as bool),
             createdAt: Value(DateTime.parse(p['created_at'] as String)),
+            syncSeq: Value(syncSeq),
+          ),
+        );
+  }
+
+  Future<void> _upsertPulledProgressSnapshot(
+    String serverId,
+    int syncSeq,
+    Map<String, dynamic> s,
+  ) async {
+    final existing = await (_db.select(_db.localProjectProgressSnapshots)
+          ..where((t) => t.serverId.equals(serverId)))
+        .getSingleOrNull();
+    final localId = existing?.id;
+    await _db.into(_db.localProjectProgressSnapshots).insertOnConflictUpdate(
+          LocalProjectProgressSnapshotsCompanion(
+            id: Value(localId ?? serverId),
+            serverId: Value(serverId),
+            projectId: Value(s['project_id'] as String),
+            recordedOn: Value(DateTime.parse(s['recorded_on'] as String)),
+            percent: Value(s['percent'] as int),
             syncSeq: Value(syncSeq),
           ),
         );
