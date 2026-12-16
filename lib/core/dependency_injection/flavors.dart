@@ -21,7 +21,7 @@ class Development implements Flavor {
   // http://10.0.2.2:8080 there instead. Physical device: your machine's
   // LAN IP instead of localhost.
   @override
-  String get apiUrl => 'http://192.168.1.56:8080';
+  String get apiUrl => 'http://192.168.1.68:8080';
 }
 
 @Environments.staging

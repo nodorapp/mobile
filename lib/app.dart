@@ -8,10 +8,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> run(String environment) async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await SentryFlutter.init(
+    (options) {
+      options.dsn = sentryDsn;
+      options.environment = environment;
+      // Outside production, sample every trace so one is always there to
+      // inspect; production starts low to stay within quota.
+      options.tracesSampleRate =
+          environment == Environments.production.name ? 0.1 : 1.0;
+    },
+    appRunner: () => _runApp(environment),
+  );
+}
+
+Future<void> _runApp(String environment) async {
   await Firebase.initializeApp(
     options: FirebaseEnvironmentOptions.forEnvironment(environment),
   );
