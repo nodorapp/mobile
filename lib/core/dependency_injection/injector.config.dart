@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:dio/dio.dart' as _i361;
+import 'package:firebase_analytics/firebase_analytics.dart' as _i398;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
@@ -155,6 +156,9 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i59.FirebaseAuth>(() => modules.firebaseAuth);
+    gh.lazySingleton<_i398.FirebaseAnalytics>(() => modules.analytics);
+    gh.lazySingleton<_i398.FirebaseAnalyticsObserver>(
+        () => modules.analyticsObserver);
     await gh.lazySingletonAsync<_i460.SharedPreferences>(
       () => modules.prefs,
       preResolve: true,

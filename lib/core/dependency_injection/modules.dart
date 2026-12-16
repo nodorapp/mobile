@@ -1,5 +1,6 @@
 import 'package:nodorap/core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
@@ -18,6 +19,16 @@ abstract class Modules {
   // which FirebaseAuth.instance requires.
   @lazySingleton
   FirebaseAuth get firebaseAuth => FirebaseAuth.instance;
+
+  // Same resolved-lazily reasoning as firebaseAuth above.
+  @lazySingleton
+  FirebaseAnalytics get analytics => FirebaseAnalytics.instance;
+
+  // Wired into AppRouter's observers (app_router.dart) for automatic
+  // screen-view tracking, using each GoRoute's existing `name`.
+  @lazySingleton
+  FirebaseAnalyticsObserver get analyticsObserver =>
+      FirebaseAnalyticsObserver(analytics: analytics);
 
   @preResolve
   @lazySingleton

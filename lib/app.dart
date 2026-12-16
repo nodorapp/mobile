@@ -2,6 +2,8 @@ import 'package:nodorap/core/core.dart';
 import 'package:nodorap/core/observers/observers.dart';
 import 'package:nodorap/features/organizations/organizations.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +14,23 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> run(String environment) async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: FirebaseEnvironmentOptions.forEnvironment(environment),
+  );
+
+  // Crashlytics installs its handlers with a plain overwrite, no chaining —
+  // so it must run before SentryFlutter.init, whose own integrations save
+  // whatever handler is already set and call through to it. The other way
+  // around, Crashlytics would silently replace Sentry's handlers instead of
+  // both receiving the crash.
+  FlutterError.onError = (details) {
+    FirebaseCrashlytics.instance.recordFlutterFatalError(details);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
 
   await SentryFlutter.init(
     (options) {
@@ -27,10 +46,6 @@ Future<void> run(String environment) async {
 }
 
 Future<void> _runApp(String environment) async {
-  await Firebase.initializeApp(
-    options: FirebaseEnvironmentOptions.forEnvironment(environment),
-  );
-
   Bloc.observer = const AppBlocObserver();
 
   // Matches whichever of light/dark the OS is in for the brief window

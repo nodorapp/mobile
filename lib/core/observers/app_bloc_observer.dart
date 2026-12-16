@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -36,6 +37,7 @@ class AppBlocObserver extends BlocObserver {
     log('onError -- ${bloc.runtimeType}: $error',
         error: error, stackTrace: stackTrace);
     Sentry.captureException(error, stackTrace: stackTrace);
+    FirebaseCrashlytics.instance.recordError(error, stackTrace, fatal: false);
     super.onError(bloc, error, stackTrace);
   }
 

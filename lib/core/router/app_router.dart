@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:nodorap/core/core.dart';
 import 'package:nodorap/features/features.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -53,7 +54,7 @@ final class AppRouter {
         initialLocation: AppRoutes.home,
         refreshListenable: getIt<AuthNotifier>(),
         redirect: _authGuard,
-        observers: [_AppRouteObserver()],
+        observers: [_AppRouteObserver(), getIt<FirebaseAnalyticsObserver>()],
         routes: _routes,
         errorBuilder: (context, state) => _ErrorScreen(error: state.error),
       );
