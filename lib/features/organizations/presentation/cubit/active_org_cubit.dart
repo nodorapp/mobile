@@ -17,7 +17,7 @@ import 'package:injectable/injectable.dart';
 /// restore, resets on sign-out.
 @lazySingleton
 class ActiveOrgCubit extends Cubit<ActiveOrgState> {
-  ActiveOrgCubit(this._repository, this._authNotifier)
+  ActiveOrgCubit(this._repository, this._authNotifier, this._network)
       : super(const ActiveOrgState.initial()) {
     _authNotifier.addListener(_onAuthChanged);
     if (_authNotifier.isAuthenticated) {
@@ -27,6 +27,8 @@ class ActiveOrgCubit extends Cubit<ActiveOrgState> {
 
   final ProfileRepository _repository;
   final AuthNotifier _authNotifier;
+  final INetworkService _network;
+  StreamSubscription<bool>? _reconnectSubscription;
 
   void _onAuthChanged() {
     if (_authNotifier.isAuthenticated) {
@@ -36,6 +38,7 @@ class ActiveOrgCubit extends Cubit<ActiveOrgState> {
       // user's last-active-project (PreferencesService, local-only,
       // ADR-0037).
       getIt<PreferencesService>().lastActiveProjectId = null;
+      _stopWaitingForReconnect();
       emit(const ActiveOrgState.initial());
     }
   }
@@ -46,10 +49,33 @@ class ActiveOrgCubit extends Cubit<ActiveOrgState> {
 
     final result = await _repository.getMyProfile();
     result.when(
-      success: (profile) =>
-          emit(ActiveOrgState.loaded(profile.currentOrganizationId)),
-      failure: (failure) => emit(ActiveOrgState.failure(failure)),
+      success: (profile) {
+        _stopWaitingForReconnect();
+        emit(ActiveOrgState.loaded(profile.currentOrganizationId));
+      },
+      failure: (failure) {
+        emit(ActiveOrgState.failure(failure));
+        // Unlike every other caller of this cubit, this landing call
+        // runs the instant the app launches — it can race the OS's own
+        // network stack still coming up and see a transient "offline"
+        // before anything is actually wrong. Retry once connectivity is
+        // confirmed, same as SyncEngine's own reconnect trigger.
+        _waitForReconnect();
+      },
     );
+  }
+
+  void _waitForReconnect() {
+    _reconnectSubscription ??= _network.onConnectivityChanged.listen((
+      connected,
+    ) {
+      if (connected) unawaited(initialize());
+    });
+  }
+
+  void _stopWaitingForReconnect() {
+    unawaited(_reconnectSubscription?.cancel());
+    _reconnectSubscription = null;
   }
 
   /// Switches the active organization: `PATCH /me` persists it for the
@@ -70,6 +96,7 @@ class ActiveOrgCubit extends Cubit<ActiveOrgState> {
   @override
   Future<void> close() {
     _authNotifier.removeListener(_onAuthChanged);
+    _stopWaitingForReconnect();
     return super.close();
   }
 }

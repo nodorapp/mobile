@@ -227,6 +227,11 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i516.OrganizationsRepository>(),
           gh<_i516.ProfileRepository>(),
         ));
+    gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
+          gh<_i516.ProfileRepository>(),
+          gh<_i956.AuthNotifier>(),
+          gh<_i956.INetworkService>(),
+        ));
     gh.lazySingleton<_i492.SyncEngine>(() => _i492.SyncEngine(
           gh<_i956.AppDatabase>(),
           gh<_i956.ISyncRemoteDatasource>(),
@@ -252,10 +257,6 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i748.TicketFormCubit(gh<_i16.TicketsRepository>()));
     gh.lazySingleton<_i948.TicketsListCubit>(
         () => _i948.TicketsListCubit(gh<_i16.TicketsRepository>()));
-    gh.lazySingleton<_i575.ActiveOrgCubit>(() => _i575.ActiveOrgCubit(
-          gh<_i516.ProfileRepository>(),
-          gh<_i956.AuthNotifier>(),
-        ));
     gh.lazySingleton<_i85.MinutesRepository>(() => _i819.MinutesRepositoryImpl(
           gh<_i956.AppDatabase>(),
           gh<_i956.SyncEngine>(),

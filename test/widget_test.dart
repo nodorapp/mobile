@@ -55,6 +55,17 @@ class _FakeProfileRepository implements ProfileRepository {
   }
 }
 
+/// Stands in for [INetworkService] so `ActiveOrgCubit`'s reconnect-retry
+/// listener (added once it can see a real failure) never has anything to
+/// subscribe to in these tests — same trick used in sync_engine_test.dart.
+class _FakeNetworkService implements INetworkService {
+  @override
+  Future<bool> get hasConnection async => true;
+
+  @override
+  Stream<bool> get onConnectivityChanged => const Stream.empty();
+}
+
 /// Both screens read strings through `context.l10n`, which null-checks
 /// `AppLocalizations.of(context)` — a bare `MaterialApp(home: ...)` has no
 /// delegates registered, so that throws before the screen ever renders.
@@ -73,7 +84,8 @@ void main() {
   setUp(() async {
     fakeAuthRepository = _FakeAuthRepository();
     SharedPreferences.setMockInitialValues({});
-    final preferences = PreferencesService(await SharedPreferences.getInstance());
+    final preferences =
+        PreferencesService(await SharedPreferences.getInstance());
 
     getIt
       ..registerLazySingleton<AuthCubit>(
@@ -90,7 +102,11 @@ void main() {
         ),
       )
       ..registerLazySingleton<ActiveOrgCubit>(
-        () => ActiveOrgCubit(_FakeProfileRepository(), getIt<AuthNotifier>()),
+        () => ActiveOrgCubit(
+          _FakeProfileRepository(),
+          getIt<AuthNotifier>(),
+          _FakeNetworkService(),
+        ),
       )
       ..registerLazySingleton<ThemeModeCubit>(
         () => ThemeModeCubit(preferences),

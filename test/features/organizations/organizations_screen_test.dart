@@ -49,6 +49,17 @@ class _FakeProfileRepository implements ProfileRepository {
       );
 }
 
+/// Stands in for [INetworkService] so `ActiveOrgCubit`'s reconnect-retry
+/// listener (added once it can see a real failure) never has anything to
+/// subscribe to in these tests — same trick used in sync_engine_test.dart.
+class _FakeNetworkService implements INetworkService {
+  @override
+  Future<bool> get hasConnection async => true;
+
+  @override
+  Stream<bool> get onConnectivityChanged => const Stream.empty();
+}
+
 Widget _wrapWithLocalizations(Widget home) {
   return MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -79,7 +90,11 @@ void main() {
         ),
       )
       ..registerLazySingleton<ActiveOrgCubit>(
-        () => ActiveOrgCubit(fakeProfileRepository, getIt<AuthNotifier>()),
+        () => ActiveOrgCubit(
+          fakeProfileRepository,
+          getIt<AuthNotifier>(),
+          _FakeNetworkService(),
+        ),
       );
   });
 
